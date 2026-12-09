@@ -13,7 +13,11 @@ import {
   type Answers, type Choice, type GuideService,
 } from '../data/serviceGuide';
 
-type Props = { services: GuideService[] };
+type Props = {
+  services: GuideService[];
+  /** 'h2' when a hero above already carries the page's h1. */
+  headingLevel?: 'h1' | 'h2';
+};
 
 // Navigation (64 px) + compact bar + breathing room.
 const OFFSET = 140;
@@ -52,7 +56,8 @@ function ChipGroup({ label, options, value, onPick }: { label: string; options: 
   );
 }
 
-export default function HomeExperience({ services }: Props) {
+export default function HomeExperience({ services, headingLevel = 'h1' }: Props) {
+  const Heading = headingLevel;
   const [a, setA] = useState<Answers>({});
   const [openDef, setOpenDef] = useState<string | null>(null);
   const [openInfo, setOpenInfo] = useState<string | null>(null);
@@ -104,6 +109,23 @@ export default function HomeExperience({ services }: Props) {
     if (target === 'needs') scrollToEl(needsRef.current);
     if (target === 'results') scrollToEl(resultsRef.current);
   });
+
+  // Deep link to an area: /#area-<id> (the hero's screens, or any link from elsewhere), and the hero's
+  // 'guide:select' event when the link is clicked on this page. Selects the area and brings its questions into view.
+  useEffect(() => {
+    const pick = (id: unknown) => {
+      if (typeof id === 'string' && AREAS.some((x) => x.id === id)) chooseArea(id);
+    };
+    const fromHash = () => pick(/^#area-([a-z0-9-]+)$/.exec(window.location.hash)?.[1]);
+    const onSelect = (event: Event) => pick((event as CustomEvent<string>).detail);
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    window.addEventListener('guide:select', onSelect);
+    return () => {
+      window.removeEventListener('hashchange', fromHash);
+      window.removeEventListener('guide:select', onSelect);
+    };
+  }, []);
 
   // Let the static sections below follow the chosen area.
   useEffect(() => {
@@ -184,7 +206,7 @@ export default function HomeExperience({ services }: Props) {
         <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-olive-500/15 blur-3xl" />
         <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-14 lg:px-8 lg:pt-20">
           <p className={eyebrow}>StackSolver UK</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-zinc-900 dark:text-white md:text-6xl">What do you need to solve?</h1>
+          <Heading className="mt-3 text-4xl font-bold tracking-tight text-zinc-900 dark:text-white md:text-6xl">What do you need to solve?</Heading>
           <p className="mt-3 text-lg text-zinc-500">Pick one. The page builds around it.</p>
 
           <div
