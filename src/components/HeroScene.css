@@ -1,0 +1,403 @@
+/* File: src/components/HeroScene.css
+   Layered home hero. Plain CSS (no @apply): the stage, the shared canvas and the three display modes.
+   Modes: screens on the wall (landscape ≥ 768 px with motion) · list (phones, portrait tablets) ·
+   still (reduced motion, no JavaScript). The scene is a photograph: it looks the same in light and dark theme. */
+
+.hero {
+  --nav-h: 4rem;
+  --vh: 1vh;
+  --stage-h: calc(100 * var(--vh) - var(--nav-h));
+  position: relative;
+  height: calc(var(--stage-h) + 130 * var(--vh)); /* the scroll runway the camera travels along */
+  background: #07090d;
+  color: #fafafa;
+}
+/* Small viewport units where supported: the stage does not jump when a phone's toolbar hides. */
+@supports (height: 1svh) {
+  .hero { --vh: 1svh; }
+}
+
+.hero-stage {
+  position: sticky;
+  top: var(--nav-h);
+  height: var(--stage-h);
+  min-height: 30rem;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+}
+
+/* One canvas for every layer. It covers the stage, keeps its aspect, and when the stage crops it,
+   keeps the anchor point (heroScene.ts) in view. */
+.hero-scene {
+  --sw: max(100cqw, calc(100cqh * var(--ar-w) / var(--ar-h)));
+  --sh: calc(var(--sw) * var(--ar-h) / var(--ar-w));
+  position: absolute;
+  width: var(--sw);
+  height: var(--sh);
+  left: clamp(calc(100cqw - var(--sw)), calc(50cqw - var(--sw) * var(--axn) / 100), 0px);
+  top: clamp(calc(100cqh - var(--sh)), calc(50cqh - var(--sh) * var(--ayn) / 100), 0px);
+}
+
+/* Each layer overhangs the canvas by 3 % per side (so the mouse shift never shows an edge), and is laid out
+   --k times larger then scaled down by the same factor: sharp at the end of the zoom, identical at rest.
+   Its focus point lands on the same spot of the canvas whatever --k is. */
+.hero-layer {
+  --box: 106%;
+  position: absolute;
+  left: calc(-3% + var(--fxn) * 1.06% * (1 - var(--k, 1)));
+  top: calc(-3% + var(--fyn) * 1.06% * (1 - var(--k, 1)));
+  width: calc(var(--box) * var(--k, 1));
+  height: calc(var(--box) * var(--k, 1));
+  transform-origin: calc(var(--fxn) * 1%) calc(var(--fyn) * 1%);
+  transform: scale(calc(1 / var(--k, 1)));
+  will-change: transform;
+  backface-visibility: hidden;
+}
+/* The giant wordmark (a text layer between the room and the desk, like a magazine masthead).
+   Sized and centred on the VISIBLE part of the scene, not the whole canvas, so it never runs off-screen.
+   Inside a fadeOut layer (k = 1), so the layer box is the scene box grown 6 % and moved -3 %. */
+.hero-word {
+  --vis-left: calc(-1 * clamp(calc(100cqw - var(--sw)), calc(50cqw - var(--sw) * var(--axn) / 100), 0px));
+  position: absolute;
+  left: calc(var(--vis-left) + 50cqw + var(--sw) * 0.03);
+  top: calc(var(--sh) * (0.03 + var(--bl-narrow, var(--bl)) / 100));
+  transform: translate(-50%, -100%);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  font-variation-settings: 'opsz' 32;
+  font-size: calc(100cqw * 0.088);
+  line-height: 0.78;
+  letter-spacing: -0.035em;
+  word-spacing: 0.32em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.38);
+  text-shadow: 0 0 40px rgba(0, 0, 0, 0.18);
+  mix-blend-mode: screen;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Phones: the headline fills the middle of the screen, so the wordmark moves up to the ceiling. */
+@media (max-width: 767px) {
+  .hero-word { --bl-narrow: 19; font-size: calc(100cqw * 0.1); }
+}
+
+.hero-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Light from the monitor wall, drawn in code; it brightens as the camera arrives. */
+.hero-glow {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgb(155 184 74 / 0.42), rgb(155 184 74 / 0.12) 60%, transparent);
+  transform: scale(1.35);
+  opacity: calc(0.35 + var(--reveal, 0) * 0.5);
+  will-change: opacity;
+}
+
+/* Legibility of the headline (bottom left) and a light vignette. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(5 7 11 / 0.88) 0%, rgb(5 7 11 / 0.55) 28%, rgb(5 7 11 / 0) 60%),
+    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgb(5 7 11 / 0.55) 100%);
+}
+
+/* Phones and portrait tablets: the copy is taller than on desktop, so the scrim reaches higher. */
+@media not all and (min-width: 768px) and (min-aspect-ratio: 6/5) {
+  .hero-scrim {
+    background:
+      linear-gradient(to top, rgb(5 7 11 / 0.94) 0%, rgb(5 7 11 / 0.78) 42%, rgb(5 7 11 / 0) 78%),
+      radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgb(5 7 11 / 0.55) 100%);
+  }
+}
+
+/* ---------------------------------------------------------------- headline and list */
+.hero-bottom {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 1rem 2.75rem; /* 16 px gutters on phones */
+  pointer-events: none;
+}
+.hero-bottom > * { pointer-events: auto; }
+@media (min-width: 768px) { .hero-bottom { padding: 0 2rem 2.5rem; } }
+@media (min-width: 1024px) { .hero-bottom { padding: 0 3rem 3rem; } }
+
+.hero-copy { max-width: 40rem; will-change: transform, opacity; }
+.hero-copy[data-hidden='true'] { pointer-events: none; }
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b5ca6c;
+}
+.hero-title {
+  margin-top: 0.6rem;
+  font-size: clamp(2rem, 1.1rem + 3.4vw, 4rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
+}
+.hero-lede {
+  margin-top: 0.9rem;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgb(228 228 231 / 0.9);
+}
+@media (min-width: 768px) { .hero-lede { font-size: 1.0625rem; } }
+
+.hero-actions { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid #85a03a;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.hero-btn-primary { background: #85a03a; color: #18181b; }
+.hero-btn-primary:hover { background: #9bb84a; }
+.hero-btn-ghost { background: rgb(5 7 12 / 0.4); color: #fff; }
+.hero-btn-ghost:hover { background: rgb(133 160 58 / 0.2); }
+
+/* The areas as a list: phones, portrait tablets, reduced motion and no JavaScript. */
+.hero-list {
+  margin: 1.1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+}
+.hero-chip {
+  display: inline-flex;
+  padding: 0.38rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  color: #e4e4e7;
+  background: rgb(5 7 12 / 0.66);
+  border: 1px solid rgb(133 160 58 / 0.55);
+}
+.hero-chip:hover { border-color: #b5ca6c; color: #fff; }
+
+/* ---------------------------------------------------------------- screens on the wall */
+/* Each screen is a link laid out in its own flat box (its glass size on a 2752 px canvas, set inline) and
+   fitted onto the monitor's four corners by a matrix3d computed per frame (HeroScene.tsx), through the same
+   zoom, pan and mouse shift as the room. Same box as the room layer at rest. */
+.hero-screens {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  inset: -3%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.hero-screen {
+  --power: clamp(0.02, calc(var(--reveal, 0) * 1.3), 1);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  overflow: hidden;
+  transform-origin: 0 0;
+  container-type: size;
+  opacity: var(--reveal, 0);
+  color: #eef2e2;
+  text-decoration: none;
+  pointer-events: none;
+  /* A calm dark monitor: the dashboard behind shows through faintly, fine scanlines, olive light from the corner. */
+  background:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 12% 0%, rgb(133 160 58 / 0.24), transparent 62%),
+    linear-gradient(165deg, rgb(13 18 11 / 0.88), rgb(6 9 8 / 0.92));
+  box-shadow: inset 0 0 0 1px rgb(133 160 58 / 0.4), inset 0 0 22px rgb(133 160 58 / 0.16);
+  transition: box-shadow 180ms ease;
+}
+.hero[data-reveal='on'] .hero-screen { pointer-events: auto; }
+/* Brighter on hover and focus; a focused screen is always visible, even before the camera arrives. */
+.hero-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 80% at 50% 40%, rgb(155 184 74 / 0.22), transparent 75%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+.hero-screen:hover::after,
+.hero-screen:focus-visible::after { opacity: 1; }
+.hero-screen:hover { box-shadow: inset 0 0 0 2px #9bb84a, inset 0 0 26px rgb(155 184 74 / 0.3); }
+.hero-screen:focus-visible {
+  opacity: 1;
+  outline: none;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 3px #d0de9f, inset 0 0 30px rgb(155 184 74 / 0.4);
+}
+
+/* The picture switches on like a monitor: a bright line that opens to the full height. */
+.hero-screen-ui {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4cqh;
+  height: 100%;
+  padding: 8cqh 7cqw;
+  transform: scaleY(var(--power));
+  transform-origin: 50% 50%;
+}
+.hero-screen-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: max(7px, min(4.4cqw, 7.5cqh));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b5ca6c;
+}
+.hero-screen-dot {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 9999px;
+  background: #b5ca6c;
+  box-shadow: 0 0 0.6em rgb(181 202 108 / 0.8);
+  animation: hero-blink 3s ease-in-out infinite;
+}
+.hero-screen-title {
+  font-size: min(11.5cqw, 19cqh);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.hero-screen-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqh;
+  margin-top: auto;
+  font-size: min(6cqw, 10cqh);
+  line-height: 1.25;
+  color: rgb(228 232 216 / 0.86);
+}
+.hero-screen-lines > span {
+  position: relative;
+  padding-left: 0.95em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-screen-lines > span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.4em;
+  height: 0.12em;
+  background: #9bb84a;
+}
+/* Big centre screen: more air. Small screens: bigger type for the area, it wraps if it must. */
+.hero-screen[data-size='l'] .hero-screen-ui { padding: 9cqh 8cqw; }
+.hero-screen[data-size='l'] .hero-screen-title { font-size: min(11cqw, 13cqh); }
+.hero-screen[data-size='l'] .hero-screen-lines { font-size: min(5.6cqw, 6.4cqh); gap: 2.4cqh; margin-top: 4cqh; }
+.hero-screen[data-size='s'] .hero-screen-title { font-size: min(12.5cqw, 15.5cqh); }
+/* A screen with a corner behind something in front keeps its text above the cut (heroScene.ts `clip`). */
+.hero-screen[data-clipped] .hero-screen-ui { padding-bottom: 16cqh; }
+.hero-screen[data-size='s'] .hero-screen-lines { font-size: min(7.4cqw, 10cqh); }
+
+/* ---------------------------------------------------------------- live detail and cue */
+.hero-hud {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  background: rgb(5 7 12 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: rgb(228 228 231 / 0.88);
+}
+@media (min-width: 768px) { .hero-hud { top: 1.25rem; right: 1.5rem; } }
+.hero-hud-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: #9bb84a;
+  animation: hero-blink 3s ease-in-out infinite;
+}
+.hero-hud-sep { opacity: 0.5; }
+@media (max-width: 479.98px) { .hero-hud-sep, .hero-hud-status { display: none; } }
+@keyframes hero-blink { 50% { opacity: 0.35; } }
+
+.hero-cue {
+  position: absolute;
+  z-index: 2;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgb(228 228 231 / 0.8);
+  pointer-events: none;
+}
+.hero-cue-line {
+  width: 1px;
+  height: 1.75rem;
+  background: linear-gradient(to bottom, #b5ca6c, transparent);
+  animation: hero-cue 2s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes hero-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------------------------------------------------------------- modes */
+/* Phones and portrait tablets: shorter runway, scroll only, the list instead of the screens. */
+@media not all and (min-width: 768px) and (min-aspect-ratio: 6/5) {
+  .hero { height: calc(var(--stage-h) + 60 * var(--vh)); }
+}
+
+/* Landscape ≥ 768 px with motion: the screens on the wall replace the list. Keep in step with WALL_MODE (HeroScene.tsx). */
+@media (min-width: 768px) and (min-aspect-ratio: 6/5) and (prefers-reduced-motion: no-preference) {
+  .hero-list { display: none; }
+  .hero-screens { display: block; }
+  .hero-cue { display: flex; }
+}
+
+/* Reduced motion: no runway, a still composed scene, the list, nothing animates. */
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; }
+  .hero-stage { position: relative; top: 0; }
+  .hero-layer, .hero-glow { will-change: auto; }
+  .hero-hud-dot, .hero-screen-dot, .hero-cue-line { animation: none; }
+}
