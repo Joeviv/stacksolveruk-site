@@ -1,0 +1,227 @@
+---
+// /data/uk/ and /data/uk/colour/<indicator>/: the map in one glass panel and, beside it, "Colour by", the legend and
+// the list of regions. No JavaScript: every colouring is a page built in advance.
+import UkMap from './UkMap.astro';
+import MapSources from './MapSources.astro';
+import Dropdown from '../calendar/Dropdown.astro';
+import CountryRow from '../CountryRow.astro';
+import { COLOURABLE, CPI, MAP, breaks, colourPath, format, periodText, regionPath, type Indicator } from '../../data/map';
+
+interface Props {
+  indicator?: Indicator;
+}
+const { indicator } = Astro.props;
+const options = [
+  { href: '/data/uk/', text: 'No colour', current: !indicator },
+  ...COLOURABLE.map((i) => ({ href: colourPath(i), text: i.short, current: i.id === indicator?.id })),
+];
+const b = indicator ? breaks(indicator) : [];
+const list = [...MAP.regions].sort((a, c) => a.name.localeCompare(c.name, 'en-GB'));
+const ranked = indicator
+  ? list.map((r) => ({ r, v: indicator.values[r.code] })).sort((a, c) => (a.v === undefined ? 1 : c.v === undefined ? -1 : c.v - a.v))
+  : [];
+---
+
+<section class="glass-stage mv" aria-labelledby="mv-h1">
+  <div class="mv__grid">
+    <div class="glass mv__panel">
+      <UkMap indicator={indicator} title={indicator ? `Map of the UK: ${indicator.name}` : undefined} />
+    </div>
+    <div class="glass mv__panel mv__side">
+      <CountryRow />
+      <p class="mv__eyebrow">United Kingdom · official data</p>
+      <h1 id="mv-h1" class="mv__title">The UK by nation and region</h1>
+      <p class="mv__lead">
+        Tap a nation or region to see its population, businesses, jobs, pay and output. Every figure comes with its source and date.
+      </p>
+      <div class="mv__colour">
+        <span class="mv__eyebrow">Colour by</span>
+        <Dropdown label="Colour by" options={options} />
+      </div>
+      {
+        indicator && (
+          <div class="mv__legend">
+            <p class="mv__eyebrow">{indicator.name} · {periodText(indicator.period)}</p>
+            <ol class="mv__scale" aria-label="Colour scale, lowest to highest">
+              {[1, 2, 3, 4, 5].map((q) => (
+                <li>
+                  <span class={`mv__swatch q${q}`} aria-hidden="true" />
+                  {format(indicator, b[q - 1])} to {format(indicator, b[q])}
+                </li>
+              ))}
+            </ol>
+            <p class="mv__fine">
+              Source: <a href={indicator.source.href} rel="noopener noreferrer">{indicator.source.text}</a>
+            </p>
+          </div>
+        )
+      }
+      {
+        indicator ? (
+          <nav class="mv__list mv__list--ranked" aria-label={`Regions by ${indicator.name.toLowerCase()}`}>
+            <p class="mv__eyebrow">Highest to lowest</p>
+            <ol>
+              {ranked.map(({ r, v }) => (
+                <li>
+                  <a href={`${regionPath(r)}#${indicator.id}`}>
+                    <span>{r.name}</span>
+                    <span class="mv__value">{format(indicator, v)}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        ) : (
+          <nav class="mv__list" aria-label="Nations and regions">
+            <p class="mv__eyebrow">Nations and regions</p>
+            <ul>
+              {list.map((r) => (
+                <li>
+                  <a href={regionPath(r)}>{r.name}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <p class="mv__cpi">
+        <strong>UK inflation:</strong> {CPI.value}% (CPI, 12 months to {CPI.period}). {CPI.note}
+      </p>
+    </div>
+  </div>
+</section>
+
+<MapSources />
+
+<style>
+  .mv {
+    padding: 1.25rem 1rem 2rem;
+  }
+  .mv__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .mv__panel {
+    padding: 1rem 1.1rem;
+  }
+  .mv__side {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .mv__eyebrow {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .mv__title {
+    margin: -0.4rem 0 0;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .mv__lead,
+  .mv__cpi {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: rgb(244 247 238 / 0.82);
+  }
+  .mv__cpi {
+    font-size: 0.8rem;
+  }
+  .mv__colour {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .mv__legend {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .mv__scale {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .mv__scale li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .mv__swatch {
+    width: 1.4rem;
+    height: 0.8rem;
+    border-radius: 0.25rem;
+    border: 1px solid rgb(255 255 255 / 0.4);
+  }
+  .mv__swatch.q1 { background: rgb(155 184 74 / 0.12); }
+  .mv__swatch.q2 { background: rgb(155 184 74 / 0.28); }
+  .mv__swatch.q3 { background: rgb(155 184 74 / 0.46); }
+  .mv__swatch.q4 { background: rgb(155 184 74 / 0.66); }
+  .mv__swatch.q5 { background: rgb(155 184 74 / 0.9); }
+  .mv__fine {
+    margin: 0;
+    font-size: 0.72rem;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .mv a {
+    color: #f4f7ee;
+  }
+  .mv__fine a {
+    color: var(--color-olive-300);
+  }
+  .mv__list ul,
+  .mv__list ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15rem 0.75rem;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.86rem;
+  }
+  .mv__list--ranked ol {
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+  }
+  .mv__list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.22rem 0.45rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+  }
+  .mv__list a:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .mv__value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 52rem) {
+    .mv__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 30rem) {
+    .mv__list ul,
+    .mv__list--ranked ol {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-flow: row;
+    }
+  }
+</style>

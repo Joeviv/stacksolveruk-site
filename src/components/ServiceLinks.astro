@@ -1,0 +1,42 @@
+---
+// "How we can help": a short line of links to the services that answer a date, a news item or a figure.
+import type { ServiceLink } from '../data/serviceLinks';
+
+interface Props {
+  links: ServiceLink[];
+  class?: string;
+}
+const { links, class: extra } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <p class:list={['sl', extra]}>
+      <span class="sl__label">How we can help:</span>
+      {links.map((l, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true"> · </span>}
+          <a href={l.href}>{l.title}</a>
+        </>
+      ))}
+    </p>
+  )
+}
+
+<style>
+  .sl {
+    margin: 0.35rem 0 0;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: rgb(244 247 238 / 0.7);
+  }
+  .sl__label {
+    font-weight: 600;
+    margin-right: 0.3rem;
+  }
+  .sl a {
+    color: var(--color-olive-300);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

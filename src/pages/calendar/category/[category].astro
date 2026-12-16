@@ -1,0 +1,97 @@
+---
+// /calendar/category/<category>/: every date of one category, each with its anchor, badge and official source.
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/calendar/Icon.astro';
+import ServiceLinks from '../../../components/ServiceLinks.astro';
+import { servicesForEvent } from '../../../data/serviceLinks';
+import {
+  CALENDAR_NOTICE,
+  CATEGORIES,
+  CATEGORY_ICON,
+  EXPECTED_NOTICE,
+  FOOTBALL_NOTICE,
+  isFootball,
+  badge,
+  categoriesWithEvents,
+  categoryPath,
+  filterPath,
+  FIRST_MONTH,
+  MONTHS,
+  iconOf,
+  isExpected,
+  whenText,
+  sorted,
+  whereText,
+  type Category,
+} from '../../../data/agenda';
+
+export function getStaticPaths() {
+  return categoriesWithEvents().map((category) => ({ params: { category }, props: { category } }));
+}
+const { category } = Astro.props as { category: Category };
+// From the first month the calendar shows (up to three months back), so recent events stay readable.
+const from = `${MONTHS[0]}-01`;
+const events = sorted.filter((e) => e.category === category && (e.endDate ?? e.date) >= from);
+const cat = CATEGORIES[category];
+---
+
+<Layout title={`${cat.name}: business calendar for the UK | StackSolver UK`} description={cat.description}>
+  <section class="glass-stage px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-xs font-mono uppercase tracking-widest text-olive-300">
+        <a href={filterPath('all', 'all', FIRST_MONTH)} class="hover:underline">Business calendar</a>
+      </p>
+      <h1 class="mt-2 flex items-center gap-3 text-3xl font-bold text-white">
+        <Icon name={CATEGORY_ICON[category]} category={category} />
+        {cat.name}
+      </h1>
+      <p class="mt-2 text-zinc-300">{cat.description}</p>
+      <nav class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Other categories">
+        {
+          categoriesWithEvents().map((c) => (
+            <a
+              href={categoryPath(c)}
+              aria-current={c === category ? 'page' : undefined}
+              class="rounded-full border border-white/25 px-3 py-1 text-zinc-200 hover:bg-white/10 aria-[current=page]:bg-white/20 aria-[current=page]:text-white"
+            >
+              {CATEGORIES[c].name}
+            </a>
+          ))
+        }
+      </nav>
+      <ol class="mt-6 grid gap-3">
+        {
+          events.map((e) => (
+            <li id={e.id} class:list={['glass p-4 scroll-mt-28 target:ring-2 target:ring-olive-400', { 'border-dashed': isExpected(e) }]}>
+              <p class="text-sm text-zinc-300">
+                {whenText(e)} · {whereText(e)}
+              </p>
+              <h2 class="mt-1 flex items-center gap-2 text-lg font-semibold text-white">
+                <Icon name={iconOf(e)} category={e.category} size="small" />
+                {e.title}
+              </h2>
+              <p class="mt-1 text-sm text-zinc-200">{e.summary}</p>
+              <ServiceLinks links={servicesForEvent(e)} />
+              <p class="mt-2 flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+                <span class:list={['rounded-full px-2 py-0.5', isExpected(e) ? 'border border-dashed border-white/60' : 'bg-olive-500/30 text-olive-100']}>{badge(e)}</span>
+                Source:{' '}
+                <a class="text-olive-300 underline" href={e.source.href} rel="noopener noreferrer">
+                  {e.source.text}
+                </a>
+              </p>
+              {isExpected(e) && (
+                <p class="mt-2 text-xs text-zinc-400">
+                  {EXPECTED_NOTICE} Basis: {e.basis}
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+      {events.some(isFootball) && <p class="mt-6 text-xs text-zinc-400">{FOOTBALL_NOTICE}</p>}
+      <p class="mt-6 text-xs text-zinc-400">
+        {CALENDAR_NOTICE} <a class="text-olive-300 underline" href="mailto:hello@stacksolveruk.com">hello@stacksolveruk.com</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

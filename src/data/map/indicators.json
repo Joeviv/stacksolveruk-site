@@ -1,0 +1,329 @@
+{
+ "generated": "2026-12-16",
+ "raw": "scripts/.map-raw/2026-12-16/",
+ "indicators": [
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "population",
+   "name": "Population",
+   "short": "Population",
+   "description": "Usual residents, mid-year estimate.",
+   "unit": "people",
+   "decimals": 0,
+   "frequency": "annual",
+   "period": "Mid-2025",
+   "published": "2026-07-29",
+   "source": {
+    "text": "Nomis (ONS): Population estimates - local authority based by single year of age",
+    "href": "https://www.nomisweb.co.uk/",
+    "dataset": "NM_2002_1"
+   },
+   "file": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=TYPE480&date=latest&gender=0&c_age=200%2C0&measures=20100",
+   "values": {
+    "TLC": 2762746,
+    "TLD": 7772854,
+    "TLE": 5672166,
+    "TLF": 5085641,
+    "TLG": 6205854,
+    "TLH": 6613801,
+    "TLI": 9122909,
+    "TLJ": 9691844,
+    "TLK": 5906997,
+    "TLL": 3175181,
+    "TLM": 5545500,
+    "TLN": 1928446
+   }
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "enterprises",
+   "name": "Active enterprises",
+   "short": "Enterprises",
+   "description": "VAT or PAYE registered enterprises (UK Business Counts).",
+   "unit": "enterprises",
+   "decimals": 0,
+   "frequency": "annual",
+   "period": "2026 (March snapshot)",
+   "published": "2026-09-24",
+   "source": {
+    "text": "Nomis (ONS): UK Business Counts - enterprises by industry and employment size band",
+    "href": "https://www.nomisweb.co.uk/",
+    "dataset": "NM_142_1"
+   },
+   "file": "https://www.nomisweb.co.uk/api/v01/dataset/NM_142_1.data.csv?geography=TYPE480&date=latest&industry=37748736&employment_sizeband=0%2C10%2C1%2C2%2C20%2C3%2C4%2C30%2C5%2C6%2C40%2C7%2C8%2C9&legal_status=0&measures=20100",
+   "values": {
+    "TLC": 74495,
+    "TLD": 272085,
+    "TLE": 194070,
+    "TLF": 183715,
+    "TLG": 219545,
+    "TLH": 276725,
+    "TLI": 552505,
+    "TLJ": 412080,
+    "TLK": 237935,
+    "TLL": 106170,
+    "TLM": 176000,
+    "TLN": 81660
+   }
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "micro-share",
+   "name": "Share of micro enterprises",
+   "short": "Micro (0 to 9)",
+   "description": "Enterprises with 0 to 9 employees, as a share of all active enterprises. Calculated from UK Business Counts.",
+   "unit": "percent",
+   "decimals": 1,
+   "frequency": "annual",
+   "period": "2026 (March snapshot)",
+   "published": "2026-09-24",
+   "source": {
+    "text": "Nomis (ONS): UK Business Counts - enterprises by industry and employment size band",
+    "href": "https://www.nomisweb.co.uk/",
+    "dataset": "NM_142_1"
+   },
+   "file": "https://www.nomisweb.co.uk/api/v01/dataset/NM_142_1.data.csv?geography=TYPE480&date=latest&industry=37748736&employment_sizeband=0%2C10%2C1%2C2%2C20%2C3%2C4%2C30%2C5%2C6%2C40%2C7%2C8%2C9&legal_status=0&measures=20100",
+   "values": {
+    "TLC": 87.6,
+    "TLD": 88.4,
+    "TLE": 88.2,
+    "TLF": 88.9,
+    "TLG": 88.8,
+    "TLH": 89.7,
+    "TLI": 90.1,
+    "TLJ": 89.6,
+    "TLK": 88.9,
+    "TLL": 89.1,
+    "TLM": 87.6,
+    "TLN": 89.7
+   },
+   "derived": true
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "employment-rate",
+   "name": "Employment rate (16 to 64)",
+   "short": "Employment",
+   "description": "People aged 16 to 64 in work, Annual Population Survey.",
+   "unit": "percent",
+   "decimals": 1,
+   "frequency": "quarterly",
+   "period": "Jul 2025-Jun 2026",
+   "published": "2026-10-20",
+   "source": {
+    "text": "Nomis (ONS): Annual Population Survey",
+    "href": "https://www.nomisweb.co.uk/",
+    "dataset": "NM_17_5"
+   },
+   "file": "https://www.nomisweb.co.uk/api/v01/dataset/NM_17_5.data.csv?geography=TYPE480&date=latest&variable=45%2C83%2C84&measures=20599",
+   "values": {
+    "TLC": 71.8,
+    "TLD": 74.3,
+    "TLE": 74,
+    "TLF": 75.6,
+    "TLG": 73.5,
+    "TLH": 78,
+    "TLI": 74.5,
+    "TLJ": 78.8,
+    "TLK": 79.1,
+    "TLL": 73.3,
+    "TLM": 74.4,
+    "TLN": 73.7
+   }
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "unemployment-rate",
+   "name": "Unemployment rate (16+)",
+   "short": "Unemployment",
+   "description": "Unemployed people as a share of the economically active, Annual Population Survey.",
+   "unit": "percent",
+   "decimals": 1,
+   "frequency": "quarterly",
+   "period": "Jul 2025-Jun 2026",
+   "published": "2026-10-20",
+   "source": {
+    "text": "Nomis (ONS): Annual Population Survey",
+    "href": "https://www.nomisweb.co.uk/",
+    "dataset": "NM_17_5"
+   },
+   "file": "https://www.nomisweb.co.uk/api/v01/dataset/NM_17_5.data.csv?geography=TYPE480&date=latest&variable=45%2C83%2C84&measures=20599",
+   "values": {
+    "TLC": 5,
+    "TLD": 4.3,
+    "TLE": 4.6,
+    "TLF": 4.5,
+    "TLG": 5.5,
+    "TLH": 3.9,
+    "TLI": 6.1,
+    "TLJ": 3.6,
+    "TLK": 3.4,
+    "TLL": 3.9,
+    "TLM": 4,
+    "TLN": 2.1
+   }
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "median-pay",
+   "name": "Median weekly pay, full time",
+   "short": "Weekly pay",
+   "description": "Median gross weekly pay of full-time employees living in the region (ASHE, resident analysis).",
+   "unit": "pounds",
+   "decimals": 0,
+   "frequency": "annual",
+   "period": "2026 (provisional)",
+   "source": {
+    "text": "Nomis (ONS): Annual Survey of Hours and Earnings",
+    "href": "https://www.nomisweb.co.uk/",
+    "dataset": "NM_30_1"
+   },
+   "file": "https://www.nomisweb.co.uk/api/v01/dataset/NM_30_1.data.csv?geography=TYPE480&date=latest&sex=8%2C7&item=2&pay=1%2C7&measures=20100",
+   "values": {
+    "TLC": 732.5,
+    "TLD": 765.8,
+    "TLE": 750.3,
+    "TLF": 753.8,
+    "TLG": 766.6,
+    "TLH": 858.3,
+    "TLI": 967.3,
+    "TLJ": 865.8,
+    "TLK": 782.6,
+    "TLL": 755.5,
+    "TLM": 825.4,
+    "TLN": 760.5
+   }
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "claimant-rate",
+   "name": "Claimant count rate",
+   "short": "Claimants",
+   "description": "People claiming unemployment-related benefits, as a share of residents aged 16 to 64.",
+   "unit": "percent",
+   "decimals": 1,
+   "frequency": "monthly",
+   "period": "November 2026",
+   "published": "2026-12-15",
+   "source": {
+    "text": "Nomis (ONS): Claimant count by sex and age",
+    "href": "https://www.nomisweb.co.uk/",
+    "dataset": "NM_162_1"
+   },
+   "file": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=TYPE480&date=latest&gender=0&age=0&measure=1%2C2%2C3%2C4&measures=20100",
+   "values": {
+    "TLC": 3.7,
+    "TLD": 4.1,
+    "TLE": 4,
+    "TLF": 3.4,
+    "TLG": 5.3,
+    "TLH": 3.2,
+    "TLI": 5.4,
+    "TLJ": 3.1,
+    "TLK": 2.8,
+    "TLL": 3.4,
+    "TLM": 3.1,
+    "TLN": 2.7
+   }
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "gdp",
+   "name": "GDP, current prices",
+   "short": "GDP",
+   "description": "Gross domestic product at current market prices, in pounds.",
+   "unit": "pounds-m",
+   "decimals": 0,
+   "frequency": "annual",
+   "period": "2024",
+   "published": "2026-09-23",
+   "source": {
+    "text": "ONS: Regional gross domestic product, all ITL regions",
+    "href": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductallnutslevelregions"
+   },
+   "file": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductallnutslevelregions/1998to2024/regionalgrossdomesticproductgdpbyallinternationalterritoriallevelitlregions.xlsx",
+   "values": {
+    "TLC": 82703,
+    "TLD": 285709,
+    "TLE": 193115,
+    "TLF": 162343,
+    "TLG": 210173,
+    "TLH": 242942,
+    "TLI": 656291,
+    "TLJ": 416359,
+    "TLK": 222445,
+    "TLL": 100327,
+    "TLM": 218777,
+    "TLN": 67683
+   }
+  },
+  {
+   "retrieved": "2026-12-16",
+   "licence": "ogl-3.0",
+   "colourable": true,
+   "id": "gdp-per-head",
+   "name": "GDP per head",
+   "short": "GDP per head",
+   "description": "Gross domestic product per resident at current market prices.",
+   "unit": "pounds",
+   "decimals": 0,
+   "frequency": "annual",
+   "period": "2024",
+   "published": "2026-09-23",
+   "source": {
+    "text": "ONS: Regional gross domestic product, all ITL regions",
+    "href": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductallnutslevelregions"
+   },
+   "file": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductallnutslevelregions/1998to2024/regionalgrossdomesticproductgdpbyallinternationalterritoriallevelitlregions.xlsx",
+   "values": {
+    "TLC": 29957,
+    "TLD": 36926,
+    "TLE": 34041,
+    "TLF": 32064,
+    "TLG": 33969,
+    "TLH": 36942,
+    "TLI": 72201,
+    "TLJ": 43178,
+    "TLK": 37769,
+    "TLL": 31484,
+    "TLM": 39441,
+    "TLN": 35108
+   }
+  }
+ ],
+ "uk": {
+  "cpi": {
+   "id": "cpi",
+   "name": "Inflation (CPI, 12-month rate)",
+   "value": 3.6,
+   "period": "November 2026",
+   "published": "2026-12-16",
+   "next": "20 January 2027",
+   "retrieved": "2026-12-16",
+   "frequency": "monthly",
+   "note": "UK-wide figure: the ONS does not publish an official CPI by region.",
+   "source": {
+    "text": "ONS: CPI annual rate, all items (D7G7)",
+    "href": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23"
+   },
+   "file": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
+   "licence": "ogl-3.0"
+  }
+ }
+}

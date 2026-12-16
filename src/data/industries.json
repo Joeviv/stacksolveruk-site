@@ -1,0 +1,670 @@
+{
+ "reviewed": "2026-12-16",
+ "crossSector": [
+  {
+   "value": "43%",
+   "label": "of UK businesses identified a cyber breach or attack in the last 12 months (28% of charities)",
+   "source": {
+    "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+    "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+   },
+   "published": "2026-04-30"
+  },
+  {
+   "value": "38%",
+   "label": "of businesses identified phishing attacks, by far the most common type (25% of charities)",
+   "source": {
+    "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+    "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+   },
+   "published": "2026-04-30"
+  },
+  {
+   "value": "31%",
+   "label": "of businesses have a board member or trustee responsible for cyber security (30% of charities)",
+   "source": {
+    "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+    "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+   },
+   "published": "2026-04-30"
+  },
+  {
+   "value": "15%",
+   "label": "of businesses reviewed the cyber risks posed by their immediate suppliers (9% of charities)",
+   "source": {
+    "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+    "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+   },
+   "published": "2026-04-30"
+  }
+ ],
+ "industries": [
+  {
+   "id": "financial-services",
+   "name": "Financial services",
+   "figures": [
+    {
+     "value": "44%",
+     "label": "of finance or insurance businesses identified a cyber breach or attack (43% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "53%",
+     "label": "of finance or insurance businesses have a formal incident response plan (25% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Phishing, smishing and vishing used to steal customer data and commit financial fraud",
+     "source": {
+      "text": "ENISA Threat Landscape: Finance Sector (Feb 2025)",
+      "href": "https://www.enisa.europa.eu/sites/default/files/2025-02/Finance%20TL%202024_Final.pdf"
+     }
+    },
+    {
+     "text": "Denial of service attacks on online banking and payment services, most often aimed at banks",
+     "source": {
+      "text": "ENISA Threat Landscape: Finance Sector (Feb 2025)",
+      "href": "https://www.enisa.europa.eu/sites/default/files/2025-02/Finance%20TL%202024_Final.pdf"
+     }
+    },
+    {
+     "text": "Data breaches and ransomware at suppliers that expose client and financial data",
+     "source": {
+      "text": "ENISA Threat Landscape: Finance Sector (Feb 2025)",
+      "href": "https://www.enisa.europa.eu/sites/default/files/2025-02/Finance%20TL%202024_Final.pdf"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "FCA operational resilience (SYSC 15A): firms in scope must stay within impact tolerances for important business services, since 31 March 2025.",
+     "source": {
+      "text": "FCA, Operational resilience",
+      "href": "https://www.fca.org.uk/firms/operational-resilience"
+     }
+    },
+    {
+     "text": "FCA PS26/2: new operational incident and material third-party reporting rules apply from 18 March 2027.",
+     "source": {
+      "text": "FCA, PS26/2 Operational incident and third party reporting",
+      "href": "https://www.fca.org.uk/publications/policy-statements/ps26-2-operational-incident-third-party-reporting"
+     }
+    },
+    {
+     "text": "DORA applies from 17 January 2025 to EU financial entities, and through contracts to UK firms that supply them with ICT services.",
+     "source": {
+      "text": "ESMA, Digital Operational Resilience Act",
+      "href": "https://www.esma.europa.eu/digital-operational-resilience-act-dora"
+     }
+    }
+   ],
+   "help": "We map your important business services and impact tolerances, test them, and prepare the incident and third-party reporting the FCA now expects.",
+   "services": [
+    "operational-resilience-uk",
+    "dora-readiness",
+    "incident-response",
+    "penetration-testing"
+   ]
+  },
+  {
+   "id": "healthcare",
+   "name": "Healthcare",
+   "figures": [
+    {
+     "value": "33%",
+     "label": "of private health or social care businesses identified a cyber breach or attack (43% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "54%",
+     "label": "of health sector cyber incidents in the EU involved ransomware (January 2021 to March 2023)",
+     "period": "January 2021 to March 2023",
+     "published": "2023-07-05",
+     "source": {
+      "text": "ENISA Threat Landscape: Health Sector",
+      "href": "https://www.enisa.europa.eu/publications/health-threat-landscape"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Ransomware that takes clinical and admin systems offline, so care is postponed or staff go back to paper",
+     "source": {
+      "text": "DHSC, Cyber security strategy for health and adult social care to 2030",
+      "href": "https://www.gov.uk/government/publications/cyber-security-strategy-for-health-and-social-care-2023-to-2030/a-cyber-resilient-health-and-adult-social-care-system-in-england-cyber-security-strategy-to-2030"
+     }
+    },
+    {
+     "text": "Theft of patient data followed by threats to publish it unless a ransom is paid",
+     "source": {
+      "text": "DHSC, Cyber security strategy for health and adult social care to 2030",
+      "href": "https://www.gov.uk/government/publications/cyber-security-strategy-for-health-and-social-care-2023-to-2030/a-cyber-resilient-health-and-adult-social-care-system-in-england-cyber-security-strategy-to-2030"
+     }
+    },
+    {
+     "text": "Attacks on IT and clinical suppliers that disrupt the care providers who depend on them",
+     "source": {
+      "text": "DHSC, Cyber security strategy for health and adult social care to 2030",
+      "href": "https://www.gov.uk/government/publications/cyber-security-strategy-for-health-and-social-care-2023-to-2030/a-cyber-resilient-health-and-adult-social-care-system-in-england-cyber-security-strategy-to-2030"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "NHS Data Security and Protection Toolkit (DSPT), aligned to the NCSC Cyber Assessment Framework, for organisations with access to NHS patient data and systems.",
+     "source": {
+      "text": "NHS England, Data Security and Protection Toolkit",
+      "href": "https://www.dsptoolkit.nhs.uk/"
+     }
+    },
+    {
+     "text": "UK GDPR treats health records as special category data; report notifiable breaches to the ICO within 72 hours.",
+     "source": {
+      "text": "ICO, Personal data breaches: a guide",
+      "href": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/"
+     }
+    }
+   ],
+   "help": "We get you to Cyber Essentials Plus, harden remote access and backups against ransomware, and keep patient data handling UK GDPR compliant.",
+   "services": [
+    "cyber-essentials-plus",
+    "incident-response",
+    "gdpr-uk-gdpr",
+    "iso-27001"
+   ]
+  },
+  {
+   "id": "professional-services",
+   "name": "Professional services (legal, accounting, consultancy)",
+   "figures": [
+    {
+     "value": "54%",
+     "label": "of professional, scientific or technical businesses identified a cyber breach or attack, significantly above the 43% average",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "24%",
+     "label": "of professional, scientific or technical businesses experienced cyber crime (19% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Business email compromise during transactions: a doctored email with new bank details diverts client funds",
+     "source": {
+      "text": "NCSC, Cyber threat report: UK legal sector (2023)",
+      "href": "https://www.ncsc.gov.uk/files/Cyber-Threat-Report_UK-Legal-Sector.pdf"
+     }
+    },
+    {
+     "text": "Ransomware and extortion aimed at firms where downtime costs billable hours and reputation is critical",
+     "source": {
+      "text": "NCSC, Cyber threat report: UK legal sector (2023)",
+      "href": "https://www.ncsc.gov.uk/files/Cyber-Threat-Report_UK-Legal-Sector.pdf"
+     }
+    },
+    {
+     "text": "Weak security at outsourced IT providers exposing confidential client files",
+     "source": {
+      "text": "NCSC, Cyber threat report: UK legal sector (2023)",
+      "href": "https://www.ncsc.gov.uk/files/Cyber-Threat-Report_UK-Legal-Sector.pdf"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "SRA: solicitors must protect client money and information under the Code of Conduct and Accounts Rules, and report cyber incidents.",
+     "source": {
+      "text": "SRA, Information and cyber security",
+      "href": "https://www.sra.org.uk/risk/outlook/priority-risks/information-cyber-security/"
+     }
+    }
+   ],
+   "help": "We stop payment and email fraud with MFA, mailbox controls and staff training, and give clients the evidence they ask for in due diligence.",
+   "services": [
+    "cyber-essentials-plus",
+    "security-awareness",
+    "iso-27001",
+    "gdpr-uk-gdpr"
+   ]
+  },
+  {
+   "id": "technology",
+   "name": "Technology (IT, software, SaaS)",
+   "figures": [
+    {
+     "value": "63%",
+     "label": "of information and communication businesses identified a cyber breach or attack, the highest of any sector",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "22%",
+     "label": "of information and communication businesses experienced cyber crime, down from 43% in 2024/2025",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Attackers compromise IT and managed service providers to reach their customers",
+     "source": {
+      "text": "NCSC, Supply chain security guidance",
+      "href": "https://www.ncsc.gov.uk/collection/supply-chain-security"
+     }
+    },
+    {
+     "text": "Stolen passwords and social engineering used to take over staff, admin and cloud accounts",
+     "source": {
+      "text": "NCSC Annual Review 2026, 7 things learned",
+      "href": "https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/7-things-learned"
+     }
+    },
+    {
+     "text": "Known flaws and weak settings in internet-facing systems and edge devices used as the way in",
+     "source": {
+      "text": "NCSC Annual Review 2026, 7 things learned",
+      "href": "https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/7-things-learned"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "NIS Regulations 2018: medium and large cloud computing services and online marketplaces must register with the ICO and manage security risks.",
+     "source": {
+      "text": "ICO, The Guide to NIS",
+      "href": "https://ico.org.uk/for-organisations/the-guide-to-nis/"
+     }
+    },
+    {
+     "text": "The Cyber Security and Resilience Bill would bring medium and large managed service providers into the NIS rules.",
+     "source": {
+      "text": "DSIT, Cyber Security and Resilience Bill factsheet: relevant managed service providers",
+      "href": "https://www.gov.uk/government/publications/cyber-security-and-resilience-network-and-information-systems-bill-factsheets/relevant-managed-service-providers"
+     }
+    }
+   ],
+   "help": "We test your product and cloud like an attacker would and build the assurance your customers' procurement teams require.",
+   "services": [
+    "penetration-testing",
+    "soc-2",
+    "iso-27001",
+    "security-architecture"
+   ]
+  },
+  {
+   "id": "corporate-services",
+   "name": "Corporate and business services",
+   "figures": [
+    {
+     "value": "48%",
+     "label": "of administration or real estate businesses identified a cyber breach or attack (43% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "19%",
+     "label": "of administration or real estate businesses hold personal data not protected by anonymisation or encryption (14% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Fake invoices and requests to pay into a different bank account, sent as a trusted contact",
+     "source": {
+      "text": "NCSC, Business payment fraud",
+      "href": "https://www.ncsc.gov.uk/section/respond-recover/ml-business-payment-fraud"
+     }
+    },
+    {
+     "text": "Emails impersonating the organisation or its staff, the second most common attack type",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "text": "Attackers go through weaker suppliers to reach the clients they serve",
+     "source": {
+      "text": "NCSC, Supply chain security guidance",
+      "href": "https://www.ncsc.gov.uk/collection/supply-chain-security"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "Central government contracts that handle personal data or deliver some ICT services require Cyber Essentials (PPN 014).",
+     "source": {
+      "text": "Cabinet Office, PPN 014: Cyber Essentials scheme",
+      "href": "https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme"
+     }
+    }
+   ],
+   "help": "We lock down the accounts and suppliers that move money and personal data, and prepare you for contracts that require Cyber Essentials.",
+   "services": [
+    "cyber-essentials-plus",
+    "tprm-programme",
+    "security-awareness",
+    "dpo-as-service"
+   ]
+  },
+  {
+   "id": "retail",
+   "name": "Retail and e-commerce",
+   "figures": [
+    {
+     "value": "31%",
+     "label": "of retail or wholesale businesses identified a cyber breach or attack, among the lowest of any sector",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "20%",
+     "label": "of retail or wholesale businesses have a board member responsible for cyber security (31% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Attackers pose as staff to get IT help desks to reset passwords and multi-factor authentication",
+     "source": {
+      "text": "NCSC, Incidents impacting retailers (May 2025)",
+      "href": "https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers"
+     }
+    },
+    {
+     "text": "Ransomware that disrupts stores, online orders and logistics, with long recovery times",
+     "source": {
+      "text": "NCSC, Incidents impacting retailers (May 2025)",
+      "href": "https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers"
+     }
+    },
+    {
+     "text": "Attackers log in with genuine staff accounts on networks and cloud services, so misuse is hard to spot",
+     "source": {
+      "text": "NCSC, Incidents impacting retailers (May 2025)",
+      "href": "https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "PCI DSS: card security standard required by the card schemes through contracts with banks, not UK law.",
+     "source": {
+      "text": "PCI Security Standards Council",
+      "href": "https://www.pcisecuritystandards.org/"
+     }
+    }
+   ],
+   "help": "We test your online shop and help desk processes, train staff against impersonation, and rehearse how to keep trading during an incident.",
+   "services": [
+    "penetration-testing",
+    "security-awareness",
+    "incident-response",
+    "gdpr-uk-gdpr"
+   ]
+  },
+  {
+   "id": "manufacturing",
+   "name": "Manufacturing",
+   "figures": [
+    {
+     "value": "49%",
+     "label": "of utilities or production businesses (including manufacturing) identified a cyber breach or attack (43% of all businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "33%",
+     "label": "of utilities or production businesses have a board member responsible for cyber security",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Ransomware that stops production; recovering operational technology is slower than recovering office IT",
+     "source": {
+      "text": "NCSC, Disruptive cyber activity and internet-exposed systems (Aug 2026)",
+      "href": "https://www.ncsc.gov.uk/news/disruptive-cyber-activity-highlights-risk-from-internet-exposed-systems-and-edge-devices"
+     }
+    },
+    {
+     "text": "Control systems and edge devices left reachable from the internet, often with default passwords",
+     "source": {
+      "text": "NCSC, Disruptive cyber activity and internet-exposed systems (Aug 2026)",
+      "href": "https://www.ncsc.gov.uk/news/disruptive-cyber-activity-highlights-risk-from-internet-exposed-systems-and-edge-devices"
+     }
+    },
+    {
+     "text": "Attackers target weaknesses in common OT products, then reuse the same method across many sites",
+     "source": {
+      "text": "NCSC, Help selecting secure OT products (Jan 2025)",
+      "href": "https://www.ncsc.gov.uk/news/help-selecting-secure-ot-products-face-cyber-threat"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "No single cyber regulator. Connected consumer products must meet the PSTI security rules, in force since 29 April 2024.",
+     "source": {
+      "text": "DSIT, Regulations: consumer connectable product security",
+      "href": "https://www.gov.uk/guidance/regulations-consumer-connectable-product-security"
+     }
+    },
+    {
+     "text": "Defence suppliers must meet Def Stan 05-138 cyber controls set by the Ministry of Defence.",
+     "source": {
+      "text": "MOD, Cyber security for defence suppliers (Def Stan 05-138)",
+      "href": "https://www.gov.uk/government/publications/cyber-security-for-defence-suppliers-def-stan-05-138"
+     }
+    }
+   ],
+   "help": "We separate office and production networks, plan how to keep lines running during an attack, and check the suppliers who connect to you.",
+   "services": [
+    "security-architecture",
+    "iso-22301-bcm",
+    "incident-response",
+    "tprm-programme"
+   ]
+  },
+  {
+   "id": "education",
+   "name": "Education",
+   "figures": [
+    {
+     "value": "98%",
+     "label": "of higher education institutions identified a cyber breach or attack (88% of further education colleges, 73% of secondary schools)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026: education institutions findings, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026-education-institutions-findings"
+     }
+    },
+    {
+     "value": "14%",
+     "label": "of further and higher education institutions that were breached faced ransomware (3% of breached businesses)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026: education institutions findings, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026-education-institutions-findings"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Phishing is overwhelmingly the main threat to schools, colleges and universities",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026: education institutions findings",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026-education-institutions-findings"
+     }
+    },
+    {
+     "text": "Impersonation emails posing as the institution or its staff, reported by 79% of breached colleges and universities",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026: education institutions findings",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026-education-institutions-findings"
+     }
+    },
+    {
+     "text": "Ransomware and other malware hitting colleges and universities more than businesses",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026: education institutions findings",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026-education-institutions-findings"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "DfE cyber security standards for schools and colleges; Cyber Essentials is a requirement for colleges under their funding agreement.",
+     "source": {
+      "text": "DfE, Cyber security standards for schools and colleges",
+      "href": "https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/cyber-security-standards-for-schools-and-colleges"
+     }
+    },
+    {
+     "text": "A cyber response plan is a condition of the DfE risk protection arrangement (RPA) cover.",
+     "source": {
+      "text": "DfE, Cyber security standards for schools and colleges",
+      "href": "https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/cyber-security-standards-for-schools-and-colleges"
+     }
+    }
+   ],
+   "help": "We prepare you for the DfE standards and Cyber Essentials, train staff and students against phishing, and write the response plan your cover needs.",
+   "services": [
+    "cyber-essentials-plus",
+    "security-awareness",
+    "incident-response",
+    "dpo-as-service"
+   ]
+  },
+  {
+   "id": "charities",
+   "name": "Charities",
+   "figures": [
+    {
+     "value": "28%",
+     "label": "of UK charities identified a cyber breach or attack (57% of charities with income of £500,000 or more)",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    },
+    {
+     "value": "14%",
+     "label": "of charities experienced cyber crime, rising to 34% of high-income charities",
+     "period": "Last 12 months, fieldwork August to December 2025",
+     "published": "2026-04-30",
+     "source": {
+      "text": "Cyber security breaches survey 2025/2026, DSIT and Home Office",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+     }
+    }
+   ],
+   "patterns": [
+    {
+     "text": "Phishing emails and texts, sometimes pretending to be a trustee or the charity's bank",
+     "source": {
+      "text": "Charity Commission, Protect your charity from cyber crime",
+      "href": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime"
+     }
+    },
+    {
+     "text": "Fake websites that copy a real charity to steal donations",
+     "source": {
+      "text": "Charity Commission, Protect your charity from cyber crime",
+      "href": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime"
+     }
+    },
+    {
+     "text": "Ransomware that locks files and threatens to destroy or sell the charity's data",
+     "source": {
+      "text": "Charity Commission, Protect your charity from cyber crime",
+      "href": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime"
+     }
+    }
+   ],
+   "regulation": [
+    {
+     "text": "Trustees remain responsible for protecting the charity from cyber crime and may need to report a serious incident to the Charity Commission.",
+     "source": {
+      "text": "Charity Commission, How to report a serious incident in your charity",
+      "href": "https://www.gov.uk/guidance/how-to-report-a-serious-incident-in-your-charity"
+     }
+    }
+   ],
+   "help": "We give trustees a clear picture of the risk, reach Cyber Essentials on a small budget, and train staff and volunteers.",
+   "services": [
+    "cyber-essentials-plus",
+    "security-awareness",
+    "dpo-as-service",
+    "gap-analysis"
+   ]
+  }
+ ]
+}

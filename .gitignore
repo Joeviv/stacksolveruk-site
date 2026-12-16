@@ -27,3 +27,6 @@ pnpm-debug.log*
 .claude/
 
 .claude-design-handoffs/
+
+# raw files downloaded by scripts/map-fetch.mjs (rebuilt each month; the manifest records their sha256)
+scripts/.map-raw/

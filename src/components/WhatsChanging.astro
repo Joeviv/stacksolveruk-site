@@ -1,0 +1,157 @@
+---
+// "What's changing for your business": a glass side panel next to the home page calendar.
+// Today's reference rates and a few verified changes, each with its source. No JavaScript.
+import { NEWS, RATES } from '../data/news';
+import { longDate } from '../data/agenda';
+import ServiceLinks from './ServiceLinks.astro';
+import { servicesForNews } from '../data/serviceLinks';
+
+const fmt = (v: number, unit: string, id: string) =>
+  id === 'btcgbp'
+    ? `£${Math.round(v).toLocaleString('en-GB')}`
+    : `${unit}${v.toLocaleString('en-GB', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`;
+const ratesDate = RATES.list.find((r) => r.id === 'eurgbp')?.date ?? RATES.updated;
+---
+
+<aside class="glass wc" aria-labelledby="wc-title">
+  <p class="wc__eyebrow">UK · Europe · World</p>
+  <h2 id="wc-title" class="wc__title">What's changing for your business</h2>
+
+  <ul class="wc__rates" aria-label="Reference rates">
+    {
+      RATES.list.map((r) => (
+        <li>
+          <span class="wc__rate-name">{r.name}</span>
+          <span class="wc__rate-value">{fmt(r.value, r.unit, r.id)}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="wc__fine">
+    {longDate(ratesDate)} · <a href={RATES.list[0].source.href} rel="noopener noreferrer">ECB reference rates</a>; bitcoin is a{' '}
+    <a href={RATES.list[2].source.href} rel="noopener noreferrer">reference price</a>, not an official rate.
+  </p>
+
+  <ol class="wc__news">
+    {
+      NEWS.map((n) => (
+        <li>
+          <p class="wc__meta">
+            {n.scope === 'uk' ? 'UK' : 'World'} · {n.when ?? longDate(n.date)}
+            {n.announced && <span class="wc__tag">Announced</span>}
+          </p>
+          <p class="wc__news-title">{n.title}</p>
+          <p class="wc__summary">{n.summary}</p>
+          <a class="wc__source" href={n.source.href} rel="noopener noreferrer">
+            {n.source.text}
+          </a>
+          <ServiceLinks links={servicesForNews(n.id)} />
+        </li>
+      ))
+    }
+  </ol>
+  <p class="wc__fine">For information only, not advice. Check the source before you act.</p>
+</aside>
+
+<style>
+  .wc {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1rem 1.05rem;
+    max-height: 44rem;
+    overflow-y: auto;
+  }
+  .wc__eyebrow {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .wc__title {
+    margin: -0.3rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+  .wc__rates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wc__rates li {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 0.8rem;
+    background: rgb(255 255 255 / 0.08);
+  }
+  .wc__rate-name {
+    font-size: 0.66rem;
+    color: rgb(244 247 238 / 0.65);
+  }
+  .wc__rate-value {
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+  .wc__fine {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .wc a {
+    color: var(--color-olive-300);
+  }
+  .wc__news {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wc__news li {
+    padding-top: 0.55rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .wc__news p {
+    margin: 0;
+  }
+  .wc__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .wc__tag {
+    padding: 0 0.4rem;
+    border: 1px dashed rgb(255 255 255 / 0.5);
+    border-radius: 999px;
+  }
+  .wc__news-title {
+    margin-top: 0.15rem !important;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #ffffff;
+  }
+  .wc__summary {
+    margin-top: 0.2rem !important;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: rgb(244 247 238 / 0.82);
+  }
+  .wc__source {
+    display: inline-block;
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+  }
+</style>

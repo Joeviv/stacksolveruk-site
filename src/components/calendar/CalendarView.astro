@@ -1,0 +1,625 @@
+---
+// Month calendar with city, category and month filters, in liquid glass over a blurred still of the hero scene.
+// No JavaScript: every combination of filters is a page built in advance and the filters are links.
+// Tapping an event opens its category page at that entry.
+import {
+  CALENDAR_NOTICE,
+  FOOTBALL_NOTICE,
+  isFootball,
+  CATEGORIES,
+  CATEGORY_ICON,
+  CITY_FILTERS,
+  MONTHS,
+  categoriesWithEvents,
+  filterEvents,
+  filterPath,
+  eventPath,
+  iconOf,
+  isExpected,
+  isPast,
+  isoDay,
+  whenText,
+  markForDay,
+  monthName,
+  weeksOf,
+  whereText,
+  badge,
+  type Category,
+  type CityFilter,
+} from '../../data/agenda';
+import Dropdown from './Dropdown.astro';
+import Icon from './Icon.astro';
+import CountryRow from '../CountryRow.astro';
+
+interface Props {
+  city: CityFilter;
+  category: Category | 'all';
+  month: string;
+  home?: boolean; // on the home page: h2 heading and the side panel from the "aside" slot
+}
+const { city, category, month, home = false } = Astro.props;
+const events = filterEvents({ city, category, month });
+const weeks = weeksOf(month);
+const i = MONTHS.indexOf(month);
+const prev = i > 0 ? MONTHS[i - 1] : null;
+const next = i < MONTHS.length - 1 ? MONTHS[i + 1] : null;
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MAX_PER_DAY = 2;
+const cityOptions = CITY_FILTERS.map((c) => ({ href: filterPath(c.id, category, month), text: c.label, current: c.id === city }));
+const monthOptions = MONTHS.map((m) => ({ href: filterPath(city, category, m), text: monthName(m), current: m === month }));
+const cats = categoriesWithEvents();
+const categoryOptions = [
+  { href: filterPath(city, 'all', month), text: 'All categories', current: category === 'all', id: 'all' as const },
+  ...cats.map((c) => ({ href: filterPath(city, c, month), text: CATEGORIES[c].name, current: c === category, id: c })),
+];
+const Heading = home ? 'h2' : 'h1';
+const hasFootball = events.some(isFootball);
+const markText = { starts: 'starts', due: 'due', ends: 'ends', continues: 'continues' } as const;
+---
+
+<section class:list={['cal', { 'cal--home': home }]} aria-labelledby="cal-heading">
+  <div class="cal__countries"><CountryRow compact /></div>
+  <div class="cal__inner">
+    <div class="cal__rail">
+      <nav class="cal__cats" aria-label="Filter by category">
+        <p class="cal__eyebrow">Categories</p>
+        <ul>
+          {
+            categoryOptions.map((o) => (
+              <li>
+                <a href={o.href} aria-current={o.current ? 'true' : undefined}>
+                  <Icon name={o.id === 'all' ? 'all' : CATEGORY_ICON[o.id]} category={o.id} />
+                  {o.id === 'all' ? 'All' : o.text}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="cal__key"><span class="cal__swatch" aria-hidden="true"></span> Dashed border: expected date, not yet official.</p>
+      </nav>
+    </div>
+
+    <div class="cal__panel">
+      <Heading id="cal-heading" class="cal__sr">{home ? 'Business calendar for the UK' : `Business calendar: ${monthName(month)}`}</Heading>
+      <div class="cal__bar">
+        {
+          prev ? (
+            <a class="cal__arrow" href={filterPath(city, category, prev)} aria-label={`Previous month: ${monthName(prev)}`}>‹</a>
+          ) : (
+            <span class="cal__arrow cal__arrow--off" aria-hidden="true">‹</span>
+          )
+        }
+        <Dropdown label="Month" options={monthOptions} variant="title" />
+        {
+          next ? (
+            <a class="cal__arrow" href={filterPath(city, category, next)} aria-label={`Next month: ${monthName(next)}`}>›</a>
+          ) : (
+            <span class="cal__arrow cal__arrow--off" aria-hidden="true">›</span>
+          )
+        }
+        <div class="cal__filters">
+          <a class="cal__map" href="/data/uk/" title="United Kingdom by region: official data">
+            <CountryRow iconOnly />
+            <span class="cal__sr">Map of the United Kingdom by region</span>
+          </a>
+          <Dropdown label="City" options={cityOptions} align="right" />
+          <Dropdown label="Category" options={categoryOptions} align="right" class="cal__cat-dd" />
+        </div>
+      </div>
+
+      <table class="calgrid">
+        <caption class="cal__sr">Calendar for {monthName(month)}</caption>
+        <thead>
+          <tr>{DAYS.map((d) => <th scope="col">{d}</th>)}</tr>
+        </thead>
+        <tbody>
+          {
+            weeks.map((week) => (
+              <tr>
+                {week.map((d) => {
+                  if (d === null) return <td class="calgrid__empty" />;
+                  const day = isoDay(month, d);
+                  const today = day === new Date().toISOString().slice(0, 10);
+                  const ofDay = events.map((e) => ({ e, mark: markForDay(e, day, month) })).filter((x) => x.mark !== null);
+                  return (
+                    <td class:list={['calgrid__day', { 'calgrid__day--today': today }]}>
+                      <span class="calgrid__num">{d}</span>
+                      {ofDay.length > 0 && (
+                        <ul class="calgrid__events">
+                          {ofDay.slice(0, MAX_PER_DAY).map(({ e, mark }) => (
+                            <li>
+                              <a
+                                class:list={['chip', { 'chip--expected': isExpected(e), 'chip--past': isPast(e) }]}
+                                href={eventPath(e)}
+                                title={e.title}
+                                aria-label={`${e.time ? `${e.time} ` : ''}${e.title}${mark ? ` (${markText[mark]})` : ''}${isExpected(e) ? ' (expected date)' : ''}`}
+                              >
+                                <Icon name={iconOf(e)} category={e.category} size="small" />
+                                <span class="chip__text">
+                                  {e.time && <span class="chip__time">{e.time} </span>}
+                                  {e.title}
+                                  {mark && <span class="chip__mark"> · {markText[mark]}</span>}
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                          {ofDay.length > MAX_PER_DAY && <li class="calgrid__more">+{ofDay.length - MAX_PER_DAY}</li>}
+                        </ul>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      {home && <p class="cal__all"><a href={filterPath('all', 'all', month)}>Open the full calendar <span aria-hidden="true">→</span></a></p>}
+      {hasFootball && <p class="cal__fine">{FOOTBALL_NOTICE}</p>}
+    </div>
+
+    {home && <div class="cal__aside"><slot name="aside" /></div>}
+  </div>
+  {home && <div class="cal__below"><slot name="below" /></div>}
+
+  {
+    !home && (
+      <div class="cal__list">
+        <h2>In {monthName(month)}</h2>
+        {events.length === 0 ? (
+          <p class="cal__muted">No dates for this filter in {monthName(month)}.</p>
+        ) : (
+          <ul>
+            {events.map((e) => (
+              <li>
+                <a class="row" href={eventPath(e)}>
+                  <span class="row__date">{whenText(e)}</span>
+                  <span class="row__title">{e.title}</span>
+                  <span class="row__meta">
+                    <Icon name={iconOf(e)} category={e.category} size="small" />
+                    {CATEGORIES[e.category].name} · {whereText(e)}
+                    <span class:list={['badge', { 'badge--expected': isExpected(e) }]}>{badge(e)}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p class="cal__notice">
+          {CALENDAR_NOTICE} <a href="mailto:hello@stacksolveruk.com">hello@stacksolveruk.com</a>.
+        </p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .cal {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.25rem 1rem 1.75rem;
+    background: #0b0f0a;
+    color: #f4f7ee;
+  }
+  /* The hero scene, mirrored and blurred, behind the glass: the calendar sits on the same picture as the hero. */
+  .cal::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    z-index: -2;
+    background-image: url('/images/hero/layer-bg-1376.webp');
+    background-size: cover;
+    background-position: center top;
+    transform: scaleY(-1);
+    filter: blur(20px) saturate(110%);
+  }
+  .cal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgb(10 14 9 / 0.88) 0%, rgb(10 14 9 / 0.6) 55%, rgb(10 14 9 / 0.92) 100%);
+  }
+  .cal__below {
+    max-width: 80rem;
+    margin: 1rem auto 0;
+  }
+  .cal__below:empty {
+    display: none;
+  }
+  .cal__countries {
+    max-width: 80rem;
+    margin: 0 auto 0.75rem;
+  }
+  .cal__countries :global(.cr) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .cal__countries :global(.cr__label) {
+    margin: 0;
+  }
+  .cal__countries :global(.cr ul) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .cal__inner {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: 1rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .cal--home .cal__inner {
+    grid-template-columns: 11.5rem minmax(0, 1fr) 19rem;
+  }
+  .cal__panel,
+  .cal__aside :global(.glass),
+  .cal__cats {
+    border-radius: 1.5rem;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05));
+    border: 1px solid rgb(255 255 255 / 0.2);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 24px 60px rgb(0 0 0 / 0.35);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+  }
+  .cal__panel {
+    padding: 0.75rem 0.9rem 0.9rem;
+  }
+  .cal__rail {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .cal__cats {
+    padding: 0.8rem 0.6rem;
+  }
+  .cal__eyebrow {
+    margin: 0 0 0.4rem 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .cal__cats ul {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cal__cats a {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.45rem;
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+    color: rgb(244 247 238 / 0.88);
+    text-decoration: none;
+  }
+  .cal__cats a:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #ffffff;
+  }
+  .cal__cats a[aria-current='true'] {
+    background: rgb(255 255 255 / 0.16);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .cal__key {
+    display: flex;
+    gap: 0.4rem;
+    align-items: flex-start;
+    margin: 0.6rem 0.4rem 0;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .cal__swatch {
+    flex: none;
+    width: 1rem;
+    height: 0.65rem;
+    margin-top: 0.15rem;
+    border: 1px dashed rgb(255 255 255 / 0.7);
+    border-radius: 0.2rem;
+  }
+  .cal__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .cal__arrow {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .cal__arrow:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .cal__arrow--off {
+    opacity: 0.3;
+  }
+  .cal__filters {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: auto;
+  }
+  .cal__map {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 999px;
+    color: #ffffff;
+  }
+  .cal__map:hover,
+  .cal__map:focus-visible {
+    background: rgb(255 255 255 / 0.12);
+    color: var(--color-olive-300);
+  }
+  .calgrid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 3px;
+  }
+  .calgrid th {
+    padding: 0.2rem 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(244 247 238 / 0.55);
+  }
+  .calgrid__day {
+    overflow: hidden;
+    height: 4.6rem;
+    padding: 0.25rem;
+    vertical-align: top;
+    border-radius: 0.6rem;
+    background: rgb(255 255 255 / 0.04);
+  }
+  .calgrid__day--today {
+    box-shadow: inset 0 0 0 1.5px var(--color-olive-400);
+  }
+  .calgrid__num {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: rgb(244 247 238 / 0.75);
+  }
+  .calgrid__events li {
+    min-width: 0;
+  }
+  .calgrid__events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin: 0.15rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    padding: 0.12rem 0.3rem 0.12rem 0.15rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    font-size: 0.68rem;
+    line-height: 1.25;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .chip:hover,
+  .chip:focus-visible {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .chip--expected {
+    background: transparent;
+    outline: 1px dashed rgb(255 255 255 / 0.55);
+    outline-offset: -1px;
+  }
+  .chip--past {
+    opacity: 0.55;
+  }
+  .chip__time {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chip__mark {
+    color: rgb(244 247 238 / 0.65);
+  }
+  .calgrid__more {
+    padding-left: 0.3rem;
+    font-size: 0.66rem;
+    color: rgb(244 247 238 / 0.7);
+  }
+  .cal__fine {
+    margin: 0.5rem 0.2rem 0;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: rgb(244 247 238 / 0.55);
+  }
+  .cal__all {
+    margin: 0.6rem 0.2rem 0;
+    font-size: 0.82rem;
+    text-align: right;
+  }
+  .cal__all a {
+    color: var(--color-olive-300);
+    text-decoration: none;
+  }
+  .cal__all a:hover {
+    text-decoration: underline;
+  }
+  .cal__list {
+    max-width: 80rem;
+    margin: 1.5rem auto 0;
+    padding: 1.2rem 1.3rem;
+    border-radius: 1.5rem;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.15);
+  }
+  .cal__list h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .cal__list ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 0.8rem;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .row:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .row__date {
+    grid-row: span 2;
+    font-size: 0.85rem;
+    color: rgb(244 247 238 / 0.7);
+  }
+  .row__title {
+    font-weight: 600;
+  }
+  .row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: rgb(244 247 238 / 0.7);
+  }
+  .badge {
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: rgb(133 160 58 / 0.3);
+    color: #e7eecf;
+    font-size: 0.72rem;
+  }
+  .badge--expected {
+    background: transparent;
+    outline: 1px dashed rgb(255 255 255 / 0.55);
+    color: #ffffff;
+  }
+  .cal__muted,
+  .cal__notice {
+    font-size: 0.82rem;
+    color: rgb(244 247 238 / 0.7);
+  }
+  .cal__notice a {
+    color: var(--color-olive-300);
+  }
+  .cal__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cal__cat-dd {
+    display: none;
+  }
+
+  /* The side panel is exactly as tall as the calendar; its content scrolls inside. */
+  .cal--home .cal__aside {
+    position: relative;
+    align-self: stretch;
+    min-height: 20rem;
+  }
+  .cal--home .cal__aside :global(.wc) {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+  }
+  @media (max-width: 80rem) {
+    .cal--home .cal__inner {
+      grid-template-columns: 11.5rem minmax(0, 1fr);
+    }
+    .cal--home .cal__aside {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+    .cal--home .cal__aside :global(.wc) {
+      position: static;
+      max-height: 28rem;
+    }
+  }
+  @media (max-width: 56rem) {
+    .cal__inner,
+    .cal--home .cal__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cal__cats {
+      display: none;
+    }
+    .cal__cat-dd {
+      display: block;
+    }
+    .calgrid__day {
+      height: 3.2rem;
+    }
+    .chip {
+      padding: 0;
+      background: transparent;
+    }
+    .chip__text {
+      display: none;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .row__date {
+      grid-row: auto;
+    }
+  }
+  @media (max-width: 30rem) {
+    .cal {
+      padding-inline: 0.5rem;
+    }
+    .cal__bar {
+      flex-wrap: wrap;
+    }
+    .cal__filters {
+      width: 100%;
+      margin-left: 0;
+    }
+    .calgrid {
+      border-spacing: 2px;
+    }
+  }
+</style>
