@@ -1,0 +1,535 @@
+{
+  "issued": "2026-12-16T20:07:02.289Z",
+  "source": {
+    "text": "MET Norway Locationforecast",
+    "href": "https://api.met.no/weatherapi/locationforecast/2.0/documentation"
+  },
+  "licence": {
+    "text": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "cities": {
+    "london": [
+      {
+        "day": "2026-12-16",
+        "low": 6,
+        "high": 10,
+        "mm": 5.3,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 5,
+        "high": 10,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 7,
+        "high": 10,
+        "mm": 3.3,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 8,
+        "high": 10,
+        "mm": 5.3,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 7,
+        "high": 9,
+        "mm": 3.1,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 5,
+        "high": 7,
+        "mm": 2.1,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 5,
+        "high": 6,
+        "mm": 0.1,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 2,
+        "high": 4,
+        "mm": 0,
+        "sky": "cloudy"
+      }
+    ],
+    "manchester": [
+      {
+        "day": "2026-12-16",
+        "low": 5,
+        "high": 6,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 4,
+        "high": 8,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 6,
+        "high": 9,
+        "mm": 6.1,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 7,
+        "high": 8,
+        "mm": 3.9,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 6,
+        "high": 7,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 4,
+        "high": 6,
+        "mm": 5,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 0,
+        "high": 4,
+        "mm": 0.2,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 1,
+        "high": 6,
+        "mm": 0.4,
+        "sky": "cloudy"
+      }
+    ],
+    "birmingham": [
+      {
+        "day": "2026-12-16",
+        "low": 5,
+        "high": 6,
+        "mm": 0.1,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 4,
+        "high": 8,
+        "mm": 0.5,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 6,
+        "high": 8,
+        "mm": 10.6,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 6,
+        "high": 8,
+        "mm": 2.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 5,
+        "high": 7,
+        "mm": 0.9,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 3,
+        "high": 6,
+        "mm": 2.4,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 3,
+        "high": 6,
+        "mm": 0.1,
+        "sky": "clear"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 2,
+        "high": 6,
+        "mm": 0,
+        "sky": "cloudy"
+      }
+    ],
+    "edinburgh": [
+      {
+        "day": "2026-12-16",
+        "low": 4,
+        "high": 5,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 4,
+        "high": 7,
+        "mm": 1.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 5,
+        "high": 8,
+        "mm": 1.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 4,
+        "high": 7,
+        "mm": 1.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 4,
+        "high": 5,
+        "mm": 0.1,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 0,
+        "high": 2,
+        "mm": 4.7,
+        "sky": "snow"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 1,
+        "high": 2,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 0,
+        "high": 6,
+        "mm": 0.2,
+        "sky": "cloudy"
+      }
+    ],
+    "glasgow": [
+      {
+        "day": "2026-12-16",
+        "low": 4,
+        "high": 5,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 4,
+        "high": 8,
+        "mm": 2.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 4,
+        "high": 7,
+        "mm": 5.6,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 4,
+        "high": 7,
+        "mm": 1.9,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 3,
+        "high": 5,
+        "mm": 0,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 0,
+        "high": 1,
+        "mm": 7.4,
+        "sky": "snow"
+      },
+      {
+        "day": "2026-12-22",
+        "low": -1,
+        "high": 1,
+        "mm": 0,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 0,
+        "high": 6,
+        "mm": 0.6,
+        "sky": "snow"
+      }
+    ],
+    "leeds": [
+      {
+        "day": "2026-12-16",
+        "low": 5,
+        "high": 6,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 4,
+        "high": 8,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 5,
+        "high": 9,
+        "mm": 3.1,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 6,
+        "high": 8,
+        "mm": 4.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 4,
+        "high": 7,
+        "mm": 0,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 3,
+        "high": 5,
+        "mm": 4.2,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 0,
+        "high": 3,
+        "mm": 0.2,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 1,
+        "high": 5,
+        "mm": 0,
+        "sky": "partly"
+      }
+    ],
+    "bristol": [
+      {
+        "day": "2026-12-16",
+        "low": 7,
+        "high": 8,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 5,
+        "high": 10,
+        "mm": 2,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 7,
+        "high": 10,
+        "mm": 9.2,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 7,
+        "high": 10,
+        "mm": 4.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 6,
+        "high": 9,
+        "mm": 0.1,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 5,
+        "high": 7,
+        "mm": 1.1,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 5,
+        "high": 8,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 3,
+        "high": 6,
+        "mm": 0,
+        "sky": "cloudy"
+      }
+    ],
+    "cardiff": [
+      {
+        "day": "2026-12-16",
+        "low": 5,
+        "high": 7,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 5,
+        "high": 10,
+        "mm": 3.1,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 6,
+        "high": 10,
+        "mm": 9.7,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 7,
+        "high": 10,
+        "mm": 9,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 6,
+        "high": 9,
+        "mm": 0.8,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 3,
+        "high": 7,
+        "mm": 2.5,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 4,
+        "high": 9,
+        "mm": 0,
+        "sky": "partly"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 3,
+        "high": 7,
+        "mm": 0,
+        "sky": "cloudy"
+      }
+    ],
+    "belfast": [
+      {
+        "day": "2026-12-16",
+        "low": 4,
+        "high": 5,
+        "mm": 0,
+        "sky": "clear"
+      },
+      {
+        "day": "2026-12-17",
+        "low": 4,
+        "high": 9,
+        "mm": 5.9,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-18",
+        "low": 6,
+        "high": 8,
+        "mm": 6,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-19",
+        "low": 3,
+        "high": 8,
+        "mm": 4.6,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-20",
+        "low": 4,
+        "high": 7,
+        "mm": 0.2,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-21",
+        "low": 2,
+        "high": 6,
+        "mm": 3.8,
+        "sky": "rain"
+      },
+      {
+        "day": "2026-12-22",
+        "low": 2,
+        "high": 5,
+        "mm": 0.1,
+        "sky": "cloudy"
+      },
+      {
+        "day": "2026-12-23",
+        "low": 3,
+        "high": 8,
+        "mm": 0.2,
+        "sky": "partly"
+      }
+    ]
+  }
+}

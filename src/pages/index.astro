@@ -10,7 +10,6 @@ import { SERVICES_MENU } from '../data/menuData';
 import { AREAS, HIDDEN_SERVICES, servicesForArea, validateGuide, type GuideService } from '../data/serviceGuide';
 import CalendarView from '../components/calendar/CalendarView.astro';
 import WhatsChanging from '../components/WhatsChanging.astro';
-import CyberStats from '../components/CyberStats.astro';
 import { FIRST_MONTH } from '../data/agenda';
 
 const seoTitle = "StackSolver UK | Cyber Security, Governance, Risk & Compliance Consultancy";
@@ -59,7 +58,6 @@ const columns = AREAS.map((area) => ({
   <!-- Business calendar, right under the menu and before the hero: liquid glass, no JavaScript. -->
   <CalendarView city="all" category="all" month={FIRST_MONTH} home>
     <WhatsChanging slot="aside" />
-    <CyberStats slot="below" />
   </CalendarView>
   <HeroScene
     client:load

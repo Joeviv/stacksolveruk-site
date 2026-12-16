@@ -182,7 +182,7 @@
      }
     }
    ],
-   "help": "We get you to Cyber Essentials Plus, harden remote access and backups against ransomware, and keep patient data handling UK GDPR compliant.",
+   "help": "We prepare you for Cyber Essentials Plus, harden remote access and backups against ransomware, and help you handle patient data in line with UK GDPR.",
    "services": [
     "cyber-essentials-plus",
     "incident-response",
@@ -247,7 +247,7 @@
      }
     }
    ],
-   "help": "We stop payment and email fraud with MFA, mailbox controls and staff training, and give clients the evidence they ask for in due diligence.",
+   "help": "We reduce the risk of payment and email fraud with MFA, mailbox controls and staff training, and give clients the evidence they ask for in due diligence.",
    "services": [
     "cyber-essentials-plus",
     "security-awareness",
@@ -658,7 +658,7 @@
      }
     }
    ],
-   "help": "We give trustees a clear picture of the risk, reach Cyber Essentials on a small budget, and train staff and volunteers.",
+   "help": "We give trustees a clear picture of the risk, prepare for Cyber Essentials on a small budget, and train staff and volunteers.",
    "services": [
     "cyber-essentials-plus",
     "security-awareness",

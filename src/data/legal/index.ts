@@ -97,7 +97,7 @@ This statement is reviewed annually and updated as appropriate. It is approved b
     title: 'Privacy Policy',
     shortTitle: 'Privacy',
     category: 'Policy',
-    reviewDate: LAST_REVIEWED,
+    reviewDate: '16 December 2026',
     nextReview: NEXT_REVIEW_ANNUAL,
     body: `## 1. About this Privacy Policy
 
@@ -124,8 +124,7 @@ We may collect and process the following categories of personal data:
 - **Identity** — name, job title, employer (you provide directly).
 - **Contact** — email, phone, postal address (you provide directly).
 - **Professional** — industry, role, organisation size (you provide directly).
-- **Technical** — IP address, browser type, device, operating system (automatically when you visit).
-- **Usage** — pages visited, time spent, referrer (automatically through analytics).
+- **Technical** — IP address, browser type, pages requested and time of request (automatically, in our hosting provider's server logs).
 - **Communications** — messages exchanged, meeting notes (when you communicate with us).
 - **Marketing preferences** — opt-in / opt-out status (you provide directly).
 
@@ -135,7 +134,7 @@ We do not knowingly collect special category data (UK GDPR Art. 9) such as healt
 
 We process personal data on one or more of the following lawful bases (UK GDPR Art. 6):
 
-- **Consent (Art. 6(1)(a))** — for marketing communications and non-essential cookies.
+- **Consent (Art. 6(1)(a))** — for marketing communications.
 - **Contract (Art. 6(1)(b))** — to perform a contract with you or take pre-contract steps you have requested.
 - **Legal obligation (Art. 6(1)(c))** — to comply with HMRC, Companies House, ICO or other regulatory requirements.
 - **Legitimate interests (Art. 6(1)(f))** — to operate our business, prevent fraud, secure our systems and respond to enquiries. We have assessed these interests against your rights and freedoms.
@@ -149,14 +148,14 @@ We use personal data for the following purposes:
 3. To manage our supplier and subcontractor relationships.
 4. To send relevant business communications where you have consented or where there is a legitimate interest.
 5. To maintain accurate financial and corporate records as required by law.
-6. To improve our website and services through aggregated analytics.
+6. To keep our website secure and working, using our hosting provider's server logs. We do not use analytics or advertising tools on this website.
 7. To comply with any legal, regulatory or audit requirement.
 
 ## 6. Sharing Your Personal Data
 
 We do not sell personal data. We may share your data with:
 
-- **Cloud and software providers** acting as data processors on our behalf (Google Workspace, AWS, our analytics provider). All such processors are bound by Article 28 data processing agreements.
+- **Cloud and software providers** acting as data processors on our behalf: Google Workspace (email) and Amazon Web Services (website hosting, and our contact form, which runs in AWS's London region and emails your message to us without storing it). All such processors are bound by Article 28 data processing terms.
 - **Professional advisors** (legal, accounting, insurance) where necessary.
 - **Regulators and law enforcement** where required by law.
 - **Subcontractors** engaged on a specific client project, only to the extent strictly necessary.
@@ -172,7 +171,6 @@ We retain personal data only as long as necessary for the purposes for which it 
 - Enquiry data (no engagement): 24 months from last contact.
 - Client engagement data: duration of contract + 7 years (HMRC requirement).
 - Marketing preferences: until you withdraw consent or opt out.
-- Website analytics (aggregated): 26 months.
 - Financial records: 7 years (Companies Act / HMRC).
 
 ## 9. Your Rights
@@ -202,7 +200,7 @@ We review this policy at least annually and update it when our practices or appl
     title: 'Cookie Policy',
     shortTitle: 'Cookies',
     category: 'Policy',
-    reviewDate: LAST_REVIEWED,
+    reviewDate: '16 December 2026',
     nextReview: NEXT_REVIEW_ANNUAL,
     body: `## 1. About Cookies
 
@@ -212,25 +210,17 @@ This Cookie Policy explains the cookies we use on stacksolveruk.com, why we use 
 
 ## 2. Categories of Cookies
 
-### Strictly Necessary Cookies
-Required for the basic function of the website. These cannot be switched off.
+### What we use
+This website sets no cookies. We do not use analytics, advertising or tracking tools.
 
-- \`cookie_consent\` — stores your cookie preferences (12 months).
-- \`session_id\` — maintains your session (session only).
+If you switch between the light and dark theme, your browser remembers that choice in its local storage under the key \`theme\`. It stays on your device, is not sent to us and is strictly necessary to provide the feature you asked for, so it needs no consent under PECR.
 
-### Analytics Cookies (require consent)
-Help us understand how visitors use the site so we can improve it. Data is aggregated and does not identify individuals.
-
-- \`_ga\`, \`_ga_*\` — Google Analytics 4 (or equivalent), distinguishes unique users (14 months).
-
-### Marketing Cookies (require consent)
-We do not currently use marketing cookies. If we add any in the future, this policy will be updated and consent re-collected.
+### Analytics and marketing
+We do not use analytics or marketing cookies. If we ever add any, we will update this policy and ask for your consent before setting them.
 
 ## 3. Your Choices
 
-When you visit our site for the first time, a cookie banner appears. You may accept all cookies (including analytics), reject non-essential cookies (only strictly necessary will be set), or customise your preferences for each category.
-
-You may change your preferences at any time via the "Cookie Preferences" link in the footer. You may also block or delete cookies through your browser settings — note that blocking strictly necessary cookies may impair site functionality.
+You can clear the stored theme choice, and block cookies in general, through your browser settings.
 
 ## 4. Third-Party Cookies
 

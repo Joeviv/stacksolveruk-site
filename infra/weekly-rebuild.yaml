@@ -1,0 +1,56 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Rebuilds www.stacksolveruk.com every Sunday morning (UK time) so the calendar's weather estimate covers Sunday to
+  Sunday. EventBridge Scheduler calls Amplify StartJob (RELEASE = the latest commit on main) directly: no webhook URL,
+  no secret, no new code. The role can start jobs on this one branch and nothing else.
+
+Parameters:
+  AppId:
+    Type: String
+    Default: d2ooynvlixwx16
+  BranchName:
+    Type: String
+    Default: main
+
+Resources:
+  RebuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: stacksolveruk-weekly-rebuild
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref AWS::AccountId }
+      Policies:
+        - PolicyName: start-amplify-job-main-only
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: amplify:StartJob
+                Resource:
+                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${AppId}/branches/${BranchName}
+                  - !Sub arn:aws:amplify:${AWS::Region}:${AWS::AccountId}:apps/${AppId}/branches/${BranchName}/jobs/*
+
+  WeeklyRebuild:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: stacksolveruk-weekly-rebuild
+      Description: Sunday rebuild for the calendar weather estimate (MET Norway).
+      ScheduleExpression: cron(15 5 ? * SUN *)
+      ScheduleExpressionTimezone: Europe/London
+      FlexibleTimeWindow: { Mode: FLEXIBLE, MaximumWindowInMinutes: 30 }
+      State: ENABLED
+      Target:
+        Arn: arn:aws:scheduler:::aws-sdk:amplify:startJob
+        RoleArn: !GetAtt RebuildRole.Arn
+        Input: !Sub '{"AppId":"${AppId}","BranchName":"${BranchName}","JobType":"RELEASE","JobReason":"Weekly rebuild: weather estimate"}'
+        RetryPolicy: { MaximumRetryAttempts: 2, MaximumEventAgeInSeconds: 3600 }
+
+Outputs:
+  Schedule:
+    Value: !Ref WeeklyRebuild

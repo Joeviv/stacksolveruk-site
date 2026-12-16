@@ -29,9 +29,9 @@ for (const s of all) if (!allowed(s.href)) throw new Error(`threats-by-industry:
 >
   <section class="glass-stage px-4 py-10">
     <div class="max-w-6xl mx-auto">
-      <p class="text-xs font-mono uppercase tracking-widest text-olive-300">Cyber security · UK</p>
-      <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white">How attacks show up in your industry</h1>
-      <p class="mt-3 max-w-3xl text-zinc-300">
+      <p class="text-xs font-mono uppercase tracking-widest text-olive-700 dark:text-olive-300">Cyber security · UK</p>
+      <h1 class="mt-2 text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white">How attacks show up in your industry</h1>
+      <p class="mt-3 max-w-3xl text-zinc-600 dark:text-zinc-300">
         Official UK figures by sector, the patterns attackers use, the rules that apply and what we would do about it. Every figure
         links to its source. Reviewed {longDate(data.reviewed)}.
       </p>
@@ -40,10 +40,10 @@ for (const s of all) if (!allowed(s.href)) throw new Error(`threats-by-industry:
         {
           data.crossSector.map((c) => (
             <li class="glass p-4">
-              <p class="text-2xl font-bold text-white">{c.value}</p>
-              <p class="mt-1 text-sm text-zinc-200">{c.label}</p>
-              <p class="mt-2 text-xs text-zinc-400">
-                <a class="text-olive-300 underline" href={c.source.href} rel="noopener noreferrer">{c.source.text}</a>
+              <p class="text-2xl font-bold text-zinc-900 dark:text-white">{c.value}</p>
+              <p class="mt-1 text-sm text-zinc-700 dark:text-zinc-200">{c.label}</p>
+              <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <a class="text-olive-700 dark:text-olive-300 underline" href={c.source.href} rel="noopener noreferrer">{c.source.text}</a>
               </p>
             </li>
           ))
@@ -51,45 +51,45 @@ for (const s of all) if (!allowed(s.href)) throw new Error(`threats-by-industry:
       </ul>
 
       <nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Industries">
-        {data.industries.map((i) => <a href={`#${i.id}`} class="rounded-full border border-white/25 px-3 py-1 text-zinc-200 hover:bg-white/10">{i.name}</a>)}
+        {data.industries.map((i) => <a href={`#${i.id}`} class="rounded-full border border-zinc-900/15 dark:border-white/25 px-3 py-1 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-900/5 dark:hover:bg-white/10">{i.name}</a>)}
       </nav>
 
       <div class="mt-6 grid gap-4">
         {
           data.industries.map((i) => (
             <article id={i.id} class="glass p-5 scroll-mt-28 target:ring-2 target:ring-olive-400">
-              <h2 class="text-xl font-bold text-white">{i.name}</h2>
+              <h2 class="text-xl font-bold text-zinc-900 dark:text-white">{i.name}</h2>
               <div class="mt-3 grid gap-4 lg:grid-cols-3">
                 <div class="grid gap-2 content-start">
                   {i.figures.map((f) => (
                     <div>
-                      <p class="text-2xl font-bold text-white">{f.value}</p>
-                      <p class="text-sm text-zinc-200">{f.label}</p>
-                      <p class="text-xs text-zinc-400">
+                      <p class="text-2xl font-bold text-zinc-900 dark:text-white">{f.value}</p>
+                      <p class="text-sm text-zinc-700 dark:text-zinc-200">{f.label}</p>
+                      <p class="text-xs text-zinc-500 dark:text-zinc-400">
                         {f.period} ·{' '}
-                        <a class="text-olive-300 underline" href={f.source.href} rel="noopener noreferrer">{f.source.text}</a>
+                        <a class="text-olive-700 dark:text-olive-300 underline" href={f.source.href} rel="noopener noreferrer">{f.source.text}</a>
                       </p>
                     </div>
                   ))}
                 </div>
                 <div>
-                  <p class="text-xs font-mono uppercase tracking-widest text-zinc-400">How attacks show up</p>
-                  <ul class="mt-2 grid gap-2 text-sm text-zinc-200">
+                  <p class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">How attacks show up</p>
+                  <ul class="mt-2 grid gap-2 text-sm text-zinc-700 dark:text-zinc-200">
                     {i.patterns.map((p) => (
                       <li>
                         {p.text}{' '}
-                        <a class="text-xs text-olive-300 underline" href={p.source.href} rel="noopener noreferrer">{p.source.text}</a>
+                        <a class="text-xs text-olive-700 dark:text-olive-300 underline" href={p.source.href} rel="noopener noreferrer">{p.source.text}</a>
                       </li>
                     ))}
                   </ul>
                   {i.regulation.length > 0 && (
                     <>
-                      <p class="mt-3 text-xs font-mono uppercase tracking-widest text-zinc-400">Rules that apply</p>
-                      <ul class="mt-2 grid gap-2 text-sm text-zinc-300">
+                      <p class="mt-3 text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Rules that apply</p>
+                      <ul class="mt-2 grid gap-2 text-sm text-zinc-600 dark:text-zinc-300">
                         {i.regulation.map((r) => (
                           <li>
                             {r.text}{' '}
-                            <a class="text-xs text-olive-300 underline" href={r.source.href} rel="noopener noreferrer">{r.source.text}</a>
+                            <a class="text-xs text-olive-700 dark:text-olive-300 underline" href={r.source.href} rel="noopener noreferrer">{r.source.text}</a>
                           </li>
                         ))}
                       </ul>
@@ -97,8 +97,8 @@ for (const s of all) if (!allowed(s.href)) throw new Error(`threats-by-industry:
                   )}
                 </div>
                 <div class="self-start rounded-2xl bg-olive-500/15 border border-olive-500/40 p-4">
-                  <p class="text-xs font-mono uppercase tracking-widest text-olive-200">What we would do</p>
-                  <p class="mt-2 text-sm text-white">{i.help}</p>
+                  <p class="text-xs font-mono uppercase tracking-widest text-olive-800 dark:text-olive-200">What we would do</p>
+                  <p class="mt-2 text-sm text-zinc-900 dark:text-white">{i.help}</p>
                   <ServiceLinks links={serviceLinksFor(i.services)} />
                   <a href="/contact" class="mt-3 inline-flex items-center gap-1 rounded-lg bg-olive-500 px-3 py-1.5 text-sm font-semibold text-zinc-900 hover:bg-olive-400">
                     Talk to us <span aria-hidden="true">→</span>
@@ -110,7 +110,7 @@ for (const s of all) if (!allowed(s.href)) throw new Error(`threats-by-industry:
         }
       </div>
 
-      <p class="mt-6 text-xs text-zinc-400">
+      <p class="mt-6 text-xs text-zinc-500 dark:text-zinc-400">
         UK GDPR applies to every sector: notifiable personal data breaches must be reported to the ICO within 72 hours of becoming aware.
         Sector figures come from the UK Government Cyber security breaches survey 2025/2026, whose sector groups are broader than the
         names above (for example, manufacturing sits within utilities and production). For information only, not advice.

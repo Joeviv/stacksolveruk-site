@@ -11,6 +11,8 @@ frontend:
         - pnpm audit --audit-level=high || true
     build:
       commands:
+        # Weekly weather estimate (MET Norway). It never fails the build: if the fetch fails, the calendar hides the weather.
+        - node scripts/weather.mjs
         - pnpm run build
   artifacts:
     baseDirectory: dist

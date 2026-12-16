@@ -1956,23 +1956,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "spring-fair-2027",
-    "date": "2027-02-07",
-    "endDate": "2027-02-10",
-    "city": "birmingham",
-    "category": "fairs",
-    "title": "Spring Fair, NEC Birmingham",
-    "summary": "The UK's biggest home and gift trade fair. Expect heavy demand for hotels and transport around the NEC across the four days.",
-    "by": "the organiser",
-    "source": {
-      "text": "Spring Fair",
-      "href": "https://www.springfair.com/"
-    },
-    "isEvent": true,
-    "icon": "fair",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "safer-internet-day-2027",
     "date": "2027-02-09",
     "city": "uk",
@@ -2219,23 +2202,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "olivia-rodrigo-o2-2027",
-    "date": "2027-04-05",
-    "endDate": "2027-05-10",
-    "city": "london",
-    "category": "concerts",
-    "title": "Olivia Rodrigo at The O2",
-    "summary": "UK-exclusive residency of 11 nights in April and May (5 April to 20 April, then 9 and 10 May). Evening crowds in Greenwich and busy Jubilee line services.",
-    "by": "the venue",
-    "source": {
-      "text": "Olivia Rodrigo 2027 (theo2.co.uk)",
-      "href": "https://www.theo2.co.uk/events/detail/olivia-rodrigo-2027"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "rsac-2027",
     "date": "2027-04-05",
     "endDate": "2027-04-08",
@@ -2404,40 +2370,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "dtx-manchester-2027",
-    "date": "2027-04-28",
-    "endDate": "2027-04-29",
-    "city": "manchester",
-    "category": "fairs",
-    "title": "DTX Manchester, Manchester Central",
-    "summary": "Digital Transformation Expo, the flagship of Manchester Tech Week. Two days on IT strategy, cloud, data, AI and security for northern businesses.",
-    "by": "the organiser",
-    "source": {
-      "text": "DTX Manchester",
-      "href": "https://dtxevents.io/manchester"
-    },
-    "isEvent": true,
-    "icon": "fair",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "land-of-song-bocelli-2027",
-    "date": "2027-05-08",
-    "endDate": "2027-05-09",
-    "city": "cardiff",
-    "category": "concerts",
-    "title": "Land of Song Festival with Andrea Bocelli",
-    "summary": "Andrea Bocelli's first headline show in Wales on Saturday 8 May, then a mass choir event on Sunday 9 May at the Principality Stadium.",
-    "by": "the venue",
-    "source": {
-      "text": "Andrea Bocelli, Principality Stadium",
-      "href": "https://www.principalitystadium.wales/event/andrea-bocelli/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "cyberuk-2027",
     "date": "2027-05-11",
     "endDate": "2027-05-13",
@@ -2452,23 +2384,6 @@
     },
     "isEvent": true,
     "icon": "shield",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "all-energy-2027",
-    "date": "2027-05-12",
-    "endDate": "2027-05-13",
-    "city": "glasgow",
-    "category": "fairs",
-    "title": "All-Energy, SEC Glasgow",
-    "summary": "The UK's largest low-carbon energy and renewables exhibition and conference. Busy dates for Glasgow venues and hotels.",
-    "by": "the organiser",
-    "source": {
-      "text": "All-Energy",
-      "href": "https://www.all-energy.co.uk/"
-    },
-    "isEvent": true,
-    "icon": "fair",
     "verified": "2026-12-16"
   },
   {
@@ -2487,23 +2402,6 @@
     },
     "isEvent": true,
     "icon": "golf",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "oasis-celtic-park-2027",
-    "date": "2027-05-21",
-    "endDate": "2027-05-29",
-    "city": "glasgow",
-    "category": "concerts",
-    "title": "Oasis at Celtic Park",
-    "summary": "Five sold-out stadium nights (21, 23, 25, 28 and 29 May). Expect east end road closures, packed trains and hotels full across Glasgow.",
-    "by": "Oasis (official site)",
-    "source": {
-      "text": "Oasis Live '27 dates (oasisinet.com)",
-      "href": "https://oasisinet.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
     "verified": "2026-12-16"
   },
   {
@@ -2577,40 +2475,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "oasis-etihad-2027",
-    "date": "2027-06-04",
-    "endDate": "2027-06-26",
-    "city": "manchester",
-    "category": "concerts",
-    "title": "Oasis at the Etihad Stadium",
-    "summary": "An 11-night homecoming residency through June (4, 6, 8, 11, 12, 15, 18, 19, 22, 25, 26). A month of very high hotel, transport and hospitality demand in Manchester.",
-    "by": "Oasis (official site)",
-    "source": {
-      "text": "Oasis Live '27 dates (oasisinet.com)",
-      "href": "https://oasisinet.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "belsonic-2027",
-    "date": "2027-06-05",
-    "endDate": "2027-07-02",
-    "city": "belfast",
-    "category": "concerts",
-    "title": "Belsonic at Ormeau Park",
-    "summary": "Nine open-air nights, including Take That, Shania Twain, Dermot Kennedy and The Corrs. Busy evenings for south Belfast hospitality, taxis and hotels.",
-    "by": "the organiser",
-    "source": {
-      "text": "Belsonic 2027 line-up (belsonic.com)",
-      "href": "https://www.belsonic.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "champions-league-final-2027",
     "date": "2027-06-05",
     "city": "world",
@@ -2628,40 +2492,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "london-tech-week-2027",
-    "date": "2027-06-07",
-    "endDate": "2027-06-11",
-    "city": "london",
-    "category": "fairs",
-    "title": "London Tech Week",
-    "summary": "Expo and content stages at Olympia London on 7 to 9 June, with fringe events across the city until 11 June. Major gathering for UK tech, investors and government.",
-    "by": "the organiser",
-    "source": {
-      "text": "London Tech Week",
-      "href": "https://londontechweek.com/"
-    },
-    "isEvent": true,
-    "icon": "fair",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "backstreet-boys-o2-june-2027",
-    "date": "2027-06-08",
-    "endDate": "2027-06-20",
-    "city": "london",
-    "category": "concerts",
-    "title": "Backstreet Boys at The O2 (June)",
-    "summary": "First run of a 20-night residency: ten shows between 8 and 20 June. A second run follows in August.",
-    "by": "the venue",
-    "source": {
-      "text": "Backstreet Boys 2027 (theo2.co.uk)",
-      "href": "https://www.theo2.co.uk/events/detail/backstreet-boys-2027"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "infosecurity-europe-2027",
     "date": "2027-06-08",
     "endDate": "2027-06-10",
@@ -2676,23 +2506,6 @@
     },
     "isEvent": true,
     "icon": "shield",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "sam-fender-cardiff-2027",
-    "date": "2027-06-10",
-    "endDate": "2027-06-12",
-    "city": "cardiff",
-    "category": "concerts",
-    "title": "Sam Fender at the Principality Stadium",
-    "summary": "Two stadium nights (Thursday 10 and Saturday 12 June) on the Proper Massive Stadium Tour. Busy city-centre evenings and hotels.",
-    "by": "Sam Fender (official site)",
-    "source": {
-      "text": "Sam Fender tour dates (samfender.com)",
-      "href": "https://www.samfender.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
     "verified": "2026-12-16"
   },
   {
@@ -2732,74 +2545,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "sam-fender-wembley-2027",
-    "date": "2027-06-18",
-    "endDate": "2027-09-02",
-    "city": "london",
-    "category": "concerts",
-    "title": "Sam Fender at Wembley Stadium",
-    "summary": "Three stadium nights: Friday 18 and Sunday 20 June, plus Thursday 2 September. Not a continuous run; each night brings around 90,000 people to Wembley.",
-    "by": "the venue",
-    "source": {
-      "text": "Sam Fender, Proper Massive Stadium Tour 27 (Wembley Stadium)",
-      "href": "https://help.wembleystadium.com/support/solutions/articles/7000101366-sam-fender-proper-massive-stadium-tour-27-friday-18-june-sunday-20-june-thursday-2-september-2"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "u2-tottenham-2027",
-    "date": "2027-06-18",
-    "endDate": "2027-06-25",
-    "city": "london",
-    "category": "concerts",
-    "title": "U2 at Tottenham Hotspur Stadium",
-    "summary": "Four sold-out stadium nights (18, 19, 22 and 25 June), U2's first stadium tour since 2019. Heavy demand on north London transport and hotels.",
-    "by": "U2 (official site)",
-    "source": {
-      "text": "U2 tour dates (u2.com)",
-      "href": "https://www.u2.com/tour"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "blackweir-live-2027",
-    "date": "2027-06-19",
-    "endDate": "2027-06-29",
-    "city": "cardiff",
-    "category": "concerts",
-    "title": "Blackweir Live in Bute Park",
-    "summary": "Open-air shows at Blackweir Fields: Manic Street Preachers, Alex Warren, Shania Twain, Muse and Fontaines D.C. Busy evenings around the castle and city centre.",
-    "by": "the organiser",
-    "source": {
-      "text": "Blackweir Live 2027 line-up",
-      "href": "https://www.blackweirlive.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "bst-hyde-park-2027",
-    "date": "2027-06-24",
-    "endDate": "2027-07-11",
-    "city": "london",
-    "category": "concerts",
-    "title": "BST Hyde Park",
-    "summary": "Headline shows from Bon Jovi, Muse, The Strokes, Billie Eilish, Céline Dion and RAYE. Large evening crowds in central London across several weeks.",
-    "by": "the organiser",
-    "source": {
-      "text": "BST Hyde Park 2027 line-up",
-      "href": "https://www.bst-hydepark.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "womens-world-cup-2027",
     "date": "2027-06-24",
     "endDate": "2027-07-25",
@@ -2815,23 +2560,6 @@
     },
     "isEvent": true,
     "icon": "football",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "roundhay-festival-2027",
-    "date": "2027-06-26",
-    "endDate": "2027-06-27",
-    "city": "leeds",
-    "category": "concerts",
-    "title": "Roundhay Festival",
-    "summary": "The Strokes (Saturday 26 June) and Muse (Sunday 27 June) headline Roundhay Park. Big crowds for north Leeds roads, buses and hotels.",
-    "by": "the organiser",
-    "source": {
-      "text": "Roundhay Festival 2027",
-      "href": "https://www.roundhayfestival.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
     "verified": "2026-12-16"
   },
   {
@@ -2886,22 +2614,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "slipknot-wembley-2027",
-    "date": "2027-07-03",
-    "city": "london",
-    "category": "concerts",
-    "title": "Slipknot at Wembley Stadium",
-    "summary": "The band's first Wembley Stadium show and only UK date of the tour. Falls on a weekend already busy with Wimbledon and BST Hyde Park.",
-    "by": "the venue",
-    "source": {
-      "text": "Slipknot (sic)est Stadium Tour, Saturday 3 July 2027 (Wembley Stadium)",
-      "href": "https://help.wembleystadium.com/support/solutions/articles/7000101077-slipknot-sic-est-stadium-tour-saturday-3-july-2027"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "tour-de-france-liverpool-2027",
     "date": "2027-07-03",
     "city": "england",
@@ -2953,23 +2665,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "sam-fender-murrayfield-2027",
-    "date": "2027-07-08",
-    "endDate": "2027-07-10",
-    "city": "edinburgh",
-    "category": "concerts",
-    "title": "Sam Fender at Murrayfield",
-    "summary": "Two stadium nights (Thursday 8 and Saturday 10 July). Busy west Edinburgh trams, roads and hotels.",
-    "by": "Sam Fender (official site)",
-    "source": {
-      "text": "Sam Fender tour dates (samfender.com)",
-      "href": "https://www.samfender.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "invictus-games-birmingham-2027",
     "date": "2027-07-10",
     "endDate": "2027-07-17",
@@ -3005,39 +2700,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "noah-kahan-hampden-2027",
-    "date": "2027-07-13",
-    "city": "glasgow",
-    "category": "concerts",
-    "title": "Noah Kahan at Hampden Park",
-    "summary": "Opening night of his UK and Ireland stadium dates, on a Tuesday. South side road closures and busy evening transport.",
-    "by": "the venue",
-    "source": {
-      "text": "Noah Kahan (hampdenpark.co.uk)",
-      "href": "https://www.hampdenpark.co.uk/whats-on/noah-kahan.html"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "sam-fender-etihad-2027",
-    "date": "2027-07-15",
-    "endDate": "2027-07-17",
-    "city": "manchester",
-    "category": "concerts",
-    "title": "Sam Fender at the Etihad Stadium",
-    "summary": "Two stadium nights (Thursday 15 and Saturday 17 July). East Manchester road closures and high hotel demand.",
-    "by": "Sam Fender (official site)",
-    "source": {
-      "text": "Sam Fender tour dates (samfender.com)",
-      "href": "https://www.samfender.com/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "oracle-cpu-2027-07",
     "date": "2027-07-20",
     "city": "world",
@@ -3070,23 +2732,6 @@
     },
     "isEvent": false,
     "icon": "document",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "noah-kahan-wembley-2027",
-    "date": "2027-07-23",
-    "endDate": "2027-07-25",
-    "city": "london",
-    "category": "concerts",
-    "title": "Noah Kahan at Wembley Stadium",
-    "summary": "Three stadium nights, Friday to Sunday. A weekend of heavy demand on Wembley Park transport and north-west London hotels.",
-    "by": "the venue",
-    "source": {
-      "text": "Noah Kahan, The Last of the Bugs World Tour (Wembley Stadium)",
-      "href": "https://wembleystadium.com/events/2027/Noah-Kahan"
-    },
-    "isEvent": true,
-    "icon": "music",
     "verified": "2026-12-16"
   },
   {
@@ -3192,23 +2837,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "backstreet-boys-o2-august-2027",
-    "date": "2027-08-04",
-    "endDate": "2027-08-17",
-    "city": "london",
-    "category": "concerts",
-    "title": "Backstreet Boys at The O2 (August)",
-    "summary": "Second run of the residency: ten shows between 4 and 17 August. Evening crowds in Greenwich during the summer holidays.",
-    "by": "the venue",
-    "source": {
-      "text": "Backstreet Boys 2027 (theo2.co.uk)",
-      "href": "https://www.theo2.co.uk/events/detail/backstreet-boys-2027"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "def-con-35-2027",
     "date": "2027-08-05",
     "endDate": "2027-08-08",
@@ -3224,58 +2852,6 @@
     },
     "isEvent": true,
     "icon": "fair",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "edinburgh-festival-fringe-2027",
-    "date": "2027-08-06",
-    "endDate": "2027-08-30",
-    "city": "edinburgh",
-    "category": "fairs",
-    "title": "Edinburgh Festival Fringe (80th edition)",
-    "summary": "The world's largest arts festival fills Edinburgh for most of August. Book travel and hotels early and expect busy streets and slower meetings in the city centre.",
-    "by": "the organiser",
-    "source": {
-      "text": "Edinburgh Festival Fringe",
-      "href": "https://www.edfringe.com/"
-    },
-    "isEvent": true,
-    "icon": "fair",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "harry-styles-wembley-2027",
-    "date": "2027-08-25",
-    "endDate": "2027-08-28",
-    "city": "london",
-    "category": "concerts",
-    "title": "Harry Styles at Wembley Stadium",
-    "summary": "Three sold-out nights (25, 27 and 28 August) closing the Together, Together tour, around the August bank holiday weekend.",
-    "by": "the venue",
-    "source": {
-      "text": "Harry Styles, Together, Together, 25, 27 and 28 August 2027 (Wembley Stadium)",
-      "href": "https://help.wembleystadium.com/support/solutions/articles/7000100868-harry-styles-together-together-25-27-28-august-2027"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "leeds-festival-2027",
-    "date": "2027-08-26",
-    "endDate": "2027-08-29",
-    "city": "leeds",
-    "place": "Bramham Park",
-    "category": "concerts",
-    "title": "Leeds Festival",
-    "summary": "Four-day festival at Bramham Park over the August bank holiday weekend, with campers arriving from Wednesday. Heavy traffic on the A1(M) and busy Leeds rail stations.",
-    "by": "the organiser",
-    "source": {
-      "text": "Leeds Festival: the essentials",
-      "href": "https://www.leedsfestival.com/info"
-    },
-    "isEvent": true,
-    "icon": "music",
     "verified": "2026-12-16"
   },
   {
@@ -3297,39 +2873,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "foo-fighters-wembley-2027",
-    "date": "2027-09-09",
-    "endDate": "2027-09-11",
-    "city": "london",
-    "category": "concerts",
-    "title": "Foo Fighters at Wembley Stadium",
-    "summary": "Two stadium nights (Thursday 9 and Saturday 11 September) on the Take Cover Tour.",
-    "by": "the venue",
-    "source": {
-      "text": "Foo Fighters, Take Cover Tour, 9 and 11 September 2027 (Wembley Stadium)",
-      "href": "https://help.wembleystadium.com/support/solutions/articles/7000101833-foo-fighters-take-cover-tour-thursday-9-saturday-11-september-2027"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "foo-fighters-murrayfield-2027",
-    "date": "2027-09-16",
-    "city": "edinburgh",
-    "category": "concerts",
-    "title": "Foo Fighters at Murrayfield",
-    "summary": "Thursday stadium show, the band's only Scottish date of 2027. Busy evening for west Edinburgh transport and hotels.",
-    "by": "the venue",
-    "source": {
-      "text": "Scottish Rugby: Foo Fighters to play at Scottish Gas Murrayfield",
-      "href": "https://scottishrugby.org/news-and-features/foo-fighters-to-play-at-scottish-gas-murrayfield/"
-    },
-    "isEvent": true,
-    "icon": "music",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "ryder-cup-2027",
     "date": "2027-09-17",
     "endDate": "2027-09-19",
@@ -3345,23 +2888,6 @@
     },
     "isEvent": true,
     "icon": "golf",
-    "verified": "2026-12-16"
-  },
-  {
-    "id": "big-data-ldn-2027",
-    "date": "2027-09-22",
-    "endDate": "2027-09-23",
-    "city": "london",
-    "category": "fairs",
-    "title": "Big Data LDN, Olympia London",
-    "summary": "Free two-day data, analytics and AI conference and exhibition. Strong on data governance and data protection topics alongside the technology.",
-    "by": "the organiser",
-    "source": {
-      "text": "Big Data LDN",
-      "href": "https://www.bigdataldn.com/"
-    },
-    "isEvent": true,
-    "icon": "fair",
     "verified": "2026-12-16"
   },
   {
@@ -3458,23 +2984,6 @@
     "verified": "2026-12-16"
   },
   {
-    "id": "dtx-london-2027",
-    "date": "2027-11-03",
-    "endDate": "2027-11-04",
-    "city": "london",
-    "category": "fairs",
-    "title": "The Enterprise Tech Show by DTX, London",
-    "summary": "DTX London moves to the Old Truman Brewery under a new name. Two days on enterprise IT, digital transformation, AI and security, co-located with UCX.",
-    "by": "the organiser",
-    "source": {
-      "text": "DTX London",
-      "href": "https://dtxevents.io/london"
-    },
-    "isEvent": true,
-    "icon": "fair",
-    "verified": "2026-12-16"
-  },
-  {
     "id": "eu-cra-main-obligations-2027",
     "date": "2027-12-11",
     "city": "world",
@@ -3490,5 +2999,552 @@
     "isEvent": false,
     "icon": "document",
     "verified": "2026-12-16"
+  },
+  {
+    "id": "dtx-manchester-2027",
+    "date": "2027-04-28",
+    "endDate": "2027-04-29",
+    "city": "manchester",
+    "category": "tech",
+    "title": "DTX Manchester, Manchester Central",
+    "summary": "Digital Transformation Expo, the flagship of Manchester Tech Week. Two days on IT strategy, cloud, data, AI and security for northern businesses.",
+    "by": "the organiser",
+    "source": {
+      "text": "DTX Manchester",
+      "href": "https://dtxevents.io/manchester"
+    },
+    "isEvent": true,
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "london-tech-week-2027",
+    "date": "2027-06-07",
+    "endDate": "2027-06-11",
+    "city": "london",
+    "category": "tech",
+    "title": "London Tech Week",
+    "summary": "Expo and content stages at Olympia London on 7 to 9 June, with fringe events across the city until 11 June. Major gathering for UK tech, investors and government.",
+    "by": "the organiser",
+    "source": {
+      "text": "London Tech Week",
+      "href": "https://londontechweek.com/"
+    },
+    "isEvent": true,
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "edinburgh-festival-fringe-2027",
+    "date": "2027-08-06",
+    "endDate": "2027-08-30",
+    "city": "edinburgh",
+    "category": "events",
+    "title": "Edinburgh Festival Fringe (80th edition)",
+    "summary": "The world's largest arts festival fills Edinburgh for most of August. Book travel and hotels early and expect busy streets and slower meetings in the city centre.",
+    "by": "the organiser",
+    "source": {
+      "text": "Edinburgh Festival Fringe",
+      "href": "https://www.edfringe.com/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "big-data-ldn-2027",
+    "date": "2027-09-22",
+    "endDate": "2027-09-23",
+    "city": "london",
+    "category": "tech",
+    "title": "Big Data LDN, Olympia London",
+    "summary": "Free two-day data, analytics and AI conference and exhibition. Strong on data governance and data protection topics alongside the technology.",
+    "by": "the organiser",
+    "source": {
+      "text": "Big Data LDN",
+      "href": "https://www.bigdataldn.com/"
+    },
+    "isEvent": true,
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "dtx-london-2027",
+    "date": "2027-11-03",
+    "endDate": "2027-11-04",
+    "city": "london",
+    "category": "tech",
+    "title": "The Enterprise Tech Show by DTX, London",
+    "summary": "DTX London moves to the Old Truman Brewery under a new name. Two days on enterprise IT, digital transformation, AI and security, co-located with UCX.",
+    "by": "the organiser",
+    "source": {
+      "text": "DTX London",
+      "href": "https://dtxevents.io/london"
+    },
+    "isEvent": true,
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "royal-mail-last-2nd-class-2026",
+    "date": "2026-12-18",
+    "city": "uk",
+    "category": "events",
+    "title": "Last 2nd Class post for Christmas",
+    "summary": "Royal Mail's recommended last day to post 2nd Class and 2nd Class Signed For items inside the UK so they arrive before Christmas. Plan customer orders and cards around it.",
+    "by": "Royal Mail",
+    "source": {
+      "text": "Royal Mail: Christmas last posting dates",
+      "href": "https://www.royalmail.com/christmas/last-posting-dates"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "royal-mail-last-1st-class-2026",
+    "date": "2026-12-21",
+    "city": "uk",
+    "category": "events",
+    "title": "Last 1st Class post for Christmas",
+    "summary": "Royal Mail's recommended last day for 1st Class, 1st Class Signed For and Tracked 24 inside the UK. Tracked 48 closes on Saturday 19 December.",
+    "by": "Royal Mail",
+    "source": {
+      "text": "Royal Mail: Christmas last posting dates",
+      "href": "https://www.royalmail.com/christmas/last-posting-dates"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "royal-mail-last-special-delivery-2026",
+    "date": "2026-12-23",
+    "city": "uk",
+    "category": "events",
+    "title": "Last Special Delivery for Christmas",
+    "summary": "Royal Mail's last recommended day for Special Delivery Guaranteed inside the UK to arrive before Christmas.",
+    "by": "Royal Mail",
+    "source": {
+      "text": "Royal Mail: Christmas last posting dates",
+      "href": "https://www.royalmail.com/christmas/last-posting-dates"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "small-business-saturday-2026",
+    "date": "2026-12-05",
+    "city": "uk",
+    "category": "events",
+    "title": "Small Business Saturday",
+    "summary": "The UK's yearly campaign to shop with small and local businesses, held on the first Saturday in December.",
+    "by": "Small Business Saturday UK",
+    "source": {
+      "text": "Small Business Saturday UK",
+      "href": "https://smallbusinesssaturdayuk.com/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "small-business-saturday-2027",
+    "date": "2027-12-04",
+    "city": "uk",
+    "category": "events",
+    "title": "Small Business Saturday",
+    "summary": "The UK's yearly campaign to shop with small and local businesses.",
+    "status": "expected",
+    "basis": "The campaign is held on the first Saturday in December; the 2027 date is not announced yet.",
+    "source": {
+      "text": "Small Business Saturday UK",
+      "href": "https://smallbusinesssaturdayuk.com/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "microsoft-claude-copilot-eu-data-boundary-2026",
+    "date": "2026-11-05",
+    "city": "world",
+    "place": "Redmond, United States",
+    "category": "tech",
+    "title": "Claude models in Microsoft Copilot move into the EU Data Boundary",
+    "summary": "Microsoft said Anthropic's Claude models in Copilot will be processed inside its EU Data Boundary for eligible EU and EFTA organisations by the end of 2026, with EU hosting live from 9 December. It matters to firms with European data residency requirements; the post does not cover UK tenants.",
+    "by": "Microsoft",
+    "source": {
+      "text": "Microsoft Copilot Blog: Bringing Claude models in Microsoft Copilot into the EU Data Boundary",
+      "href": "https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "anthropic-claude-fable-mythos-5-2-2026",
+    "date": "2026-11-09",
+    "city": "world",
+    "place": "San Francisco, United States",
+    "category": "tech",
+    "title": "Anthropic releases Claude Fable 5.2 and Claude Mythos 5.2",
+    "summary": "Anthropic upgraded its top models with better coding, reasoning and vision, making Fable 5.2 generally available through its API and the major clouds while Mythos 5.2 stays limited to vetted cyber and life sciences organisations. Teams building on Claude can test the new model for complex technical work.",
+    "by": "Anthropic",
+    "source": {
+      "text": "Anthropic: Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "href": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "arm-cortex-m42-edge-ai-2026",
+    "date": "2026-11-10",
+    "city": "uk",
+    "place": "Cambridge, United Kingdom",
+    "category": "tech",
+    "title": "Arm adds Cortex-M42 for low-cost edge AI chips",
+    "summary": "Cambridge-based Arm added the Cortex-M42 processor design to its Flexible Access and Total Access programmes, giving chipmakers an easier upgrade path for microcontrollers that run small machine learning tasks. Expect smarter sensors and devices for monitoring and automation in future product cycles.",
+    "by": "Arm",
+    "source": {
+      "text": "Arm Newsroom: Arm expands Arm Flexible Access and Arm Total Access portfolios with new Arm Cortex-M42",
+      "href": "https://newsroom.arm.com/news/arm-cortex-m42-accelerate-edge-ai-innovation"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "apple-homeview-on-sale-2026",
+    "date": "2026-11-13",
+    "city": "world",
+    "place": "Cupertino, United States",
+    "category": "tech",
+    "title": "Apple HomeView smart home display goes on sale, including in the UK",
+    "summary": "Apple launched HomeView, a 7-inch smart home display with Siri AI for calls, media and home control, in tabletop and wall-mounted versions. It is sold in the UK and several other markets but not in the EU.",
+    "by": "Apple",
+    "source": {
+      "text": "Apple Newsroom: Apple HomeView available today",
+      "href": "https://www.apple.com/newsroom/2026/11/apple-homeview-available-today/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "microsoft-ignite-office-in-copilot-2026",
+    "date": "2026-11-17",
+    "city": "world",
+    "place": "San Francisco, United States",
+    "category": "tech",
+    "title": "Microsoft Ignite: Word, Excel and PowerPoint arrive inside the Copilot app",
+    "summary": "At Ignite 2026 Microsoft made Office in Copilot generally available, bringing Word, Excel and PowerPoint editing into the Copilot app, with Copilot Code and the Autopilot agent to follow. Microsoft 365 admins may want to review licensing and governance before staff start using the new tools.",
+    "by": "Microsoft",
+    "source": {
+      "text": "Microsoft Copilot Blog: Copilot at Microsoft Ignite: Expanding what's possible with intelligence built for work",
+      "href": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "google-gemini-4-neon-2026",
+    "date": "2026-11-18",
+    "city": "world",
+    "place": "Mountain View, United States",
+    "category": "tech",
+    "title": "Google launches Gemini 4 Neon",
+    "summary": "Google released Gemini 4 Neon, a fast reasoning model with a one million token context window, across the Gemini API, Gemini for Workspace and the Gemini app. It joined Gemini 4 Carbon and Hydrogen in a busy month of model launches.",
+    "by": "Google",
+    "source": {
+      "text": "Google: Introducing Gemini 4 Neon",
+      "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "esa-bepicolombo-mercury-orbit-2026",
+    "date": "2026-11-21",
+    "city": "world",
+    "place": "Darmstadt, Germany",
+    "category": "tech",
+    "title": "BepiColombo enters orbit around Mercury",
+    "summary": "The European and Japanese BepiColombo mission entered orbit around Mercury after an eight-year journey, and its two orbiters separated successfully on 9 to 10 December. Science operations are due to begin in 2027.",
+    "by": "ESA",
+    "source": {
+      "text": "ESA: Latest updates: BepiColombo's arrival at Mercury",
+      "href": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "amazon-ergo-open-weights-model-2026",
+    "date": "2026-12-01",
+    "city": "world",
+    "place": "Las Vegas, United States",
+    "category": "tech",
+    "title": "Amazon releases Ergo, its first open-weights AI model",
+    "summary": "At AWS re:Invent, Amazon released Ergo, an open-weights model aimed at software development and long-running agent tasks, alongside new Trainium chips and agent tools. Open weights let organisations run and tune the model on their own infrastructure.",
+    "by": "Amazon",
+    "source": {
+      "text": "About Amazon: Introducing Amazon Ergo: A fast, cost-effective open-weights model",
+      "href": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "esa-gaia-data-release-4-2026",
+    "date": "2026-12-02",
+    "city": "world",
+    "place": "Paris, France",
+    "category": "tech",
+    "title": "ESA publishes Gaia Data Release 4",
+    "summary": "ESA released the fourth Gaia catalogue, around 500 TB of data on roughly two billion stars and other objects, the largest map of the Milky Way to date. It is a major open dataset for researchers and data science teams.",
+    "by": "ESA",
+    "source": {
+      "text": "ESA Gaia: News 2026",
+      "href": "https://www.cosmos.esa.int/web/gaia/news-2026"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "ncsc-post-quantum-migration-advice-2026",
+    "date": "2026-12-02",
+    "city": "london",
+    "category": "tech",
+    "title": "NCSC urges organisations to keep to post-quantum migration timelines",
+    "summary": "The NCSC said organisations with high-value data or critical systems should aim to complete their top-priority post-quantum cryptography actions by 1 January 2031. A practical first step is to adopt its recommended PQC profiles for TLS and ask cloud providers about their PQC plans.",
+    "by": "NCSC",
+    "source": {
+      "text": "NCSC: NCSC advises urgent action on migration to post-quantum cryptography",
+      "href": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "tech-firms-joint-statement-post-quantum-2026",
+    "date": "2026-12-02",
+    "city": "world",
+    "place": "San Francisco, United States",
+    "category": "tech",
+    "title": "Nine tech companies back faster move to post-quantum cryptography",
+    "summary": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle jointly called on organisations to adopt NIST's post-quantum standards and speed up migration. Expect suppliers to start asking about crypto inventories and upgrade plans.",
+    "by": "Anthropic",
+    "source": {
+      "text": "Anthropic: Joint statement on transition to post-quantum cryptography",
+      "href": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "eu-product-liability-directive-applies-2026",
+    "date": "2026-12-09",
+    "city": "world",
+    "place": "Brussels, Belgium",
+    "category": "tech",
+    "title": "New EU product liability rules start to apply, covering software",
+    "summary": "The revised EU Product Liability Directive applies to products placed on the EU market from 9 December 2026, and it now treats software as a product. UK firms selling software or connected devices into the EU should check their contracts and update processes.",
+    "by": "European Parliament",
+    "source": {
+      "text": "European Parliament Legislative Train: New Product Liability Directive",
+      "href": "https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-new-product-liability-directive"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "openai-gpt-6-3-astra-2026",
+    "date": "2026-12-11",
+    "city": "world",
+    "place": "San Francisco, United States",
+    "category": "tech",
+    "title": "OpenAI launches GPT-6.3 Astra",
+    "summary": "OpenAI released GPT-6.3 Astra, its top model, with gains in coding, visual design and professional work plus direct handling of motion and sound. It is available in ChatGPT business plans and the API at unchanged prices.",
+    "by": "OpenAI",
+    "source": {
+      "text": "OpenAI: Introducing GPT-6.3 Astra",
+      "href": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "apple-27-3-siri-ai-updates-2026",
+    "date": "2026-12-14",
+    "city": "world",
+    "place": "Cupertino, United States",
+    "category": "tech",
+    "title": "Apple 27.3 updates expand Siri AI across devices",
+    "summary": "Apple's free 27.3 software updates extend Siri AI across apps and add a redesigned Health app on iPhone and iPad. IT teams managing Apple fleets may want to plan the update, and some features vary by region and language.",
+    "by": "Apple",
+    "source": {
+      "text": "Apple Newsroom: Apple expands Siri AI to be even more helpful with 27.3 software updates",
+      "href": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "arm-anthropic-model-hardware-standard-2026",
+    "date": "2026-12-16",
+    "city": "world",
+    "place": "San Francisco, United States",
+    "category": "tech",
+    "title": "Anthropic and Arm expand the Model Hardware Standard",
+    "summary": "Anthropic, Arm and HHMI Janelia announced progress on the Model Hardware Standard, a specification that lets AI agents safely operate physical devices from sensors to robots, with plans to open source it. It points to AI agents moving from screens into equipment and facilities.",
+    "by": "Anthropic",
+    "source": {
+      "text": "Anthropic: Advancing the Model Hardware Standard with Arm",
+      "href": "https://www.anthropic.com/news/model-hardware-standard-arm"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "google-gemini-titanium-cyber-defence-2026",
+    "date": "2026-12-16",
+    "city": "world",
+    "place": "Mountain View, United States",
+    "category": "tech",
+    "title": "Google introduces Gemini Titanium for cyber defence",
+    "summary": "Google unveiled Gemini Titanium, its top model for defensive security work, available only to vetted partners such as critical infrastructure operators and approved security researchers. Security teams should expect AI-assisted defence tools to reach more vendors over time.",
+    "by": "Google",
+    "source": {
+      "text": "Google: Advancing frontier cyber defense with Gemini Titanium",
+      "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
+  },
+  {
+    "id": "ces-2027",
+    "date": "2027-01-06",
+    "endDate": "2027-01-09",
+    "city": "world",
+    "place": "Las Vegas, United States",
+    "category": "tech",
+    "title": "CES 2027",
+    "summary": "The year's first big consumer tech show, where brands preview devices, AI features and connected car tech for 2027. Media days run from 4 January.",
+    "by": "CTA",
+    "source": {
+      "text": "CES: Dates and Hours",
+      "href": "https://www.ces.tech/About-CES/Dates-and-Hours.aspx"
+    },
+    "verified": "2026-12-16",
+    "isEvent": true
+  },
+  {
+    "id": "mwc-barcelona-2027",
+    "date": "2027-03-01",
+    "endDate": "2027-03-04",
+    "city": "world",
+    "place": "Barcelona, Spain",
+    "category": "tech",
+    "title": "MWC Barcelona 2027",
+    "summary": "The GSMA's mobile and connectivity show at Fira Gran Via, where new phones, chips and network services are announced. Useful for anyone tracking 5G, devices and telecoms pricing.",
+    "by": "GSMA",
+    "source": {
+      "text": "MWC Barcelona: MWC - The Largest And Most Influential Connectivity Event",
+      "href": "https://www.mwcbarcelona.com/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": true
+  },
+  {
+    "id": "computex-2027",
+    "date": "2027-06-01",
+    "endDate": "2027-06-04",
+    "city": "world",
+    "place": "Taipei, Taiwan",
+    "category": "tech",
+    "title": "COMPUTEX 2027",
+    "summary": "Asia's largest computing and AI hardware show, where PC, chip and server makers set out their products for the year ahead.",
+    "by": "TAITRA",
+    "source": {
+      "text": "COMPUTEX TAIPEI: Join the World's Largest AI Exhibition!",
+      "href": "https://www.computextaipei.com.tw/en/index.html"
+    },
+    "verified": "2026-12-16",
+    "isEvent": true
+  },
+  {
+    "id": "vivatech-2027",
+    "date": "2027-06-16",
+    "endDate": "2027-06-19",
+    "city": "world",
+    "place": "Paris, France",
+    "category": "tech",
+    "title": "VivaTech 2027",
+    "summary": "Europe's largest startup and tech event, at Paris Expo Porte de Versailles, mixing big tech keynotes with startups and investors.",
+    "by": "VivaTech",
+    "source": {
+      "text": "VivaTech: About VivaTech: Europe's Largest Startup and Tech Event",
+      "href": "https://vivatech.com/about"
+    },
+    "verified": "2026-12-16",
+    "isEvent": true
+  },
+  {
+    "id": "ifa-berlin-2027",
+    "date": "2027-09-03",
+    "endDate": "2027-09-07",
+    "city": "world",
+    "place": "Berlin, Germany",
+    "category": "tech",
+    "title": "IFA Berlin 2027",
+    "summary": "Europe's big consumer electronics and home appliance show at Messe Berlin, often the launch point for autumn devices. The trade-only IFA Global Markets runs 4 to 6 September.",
+    "by": "IFA",
+    "source": {
+      "text": "IFA Berlin: IFA Berlin 2027 - Innovation For All",
+      "href": "https://www.ifa-berlin.com/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": true
+  },
+  {
+    "id": "web-summit-lisbon-2027",
+    "date": "2027-11-08",
+    "endDate": "2027-11-11",
+    "city": "world",
+    "place": "Lisbon, Portugal",
+    "category": "tech",
+    "title": "Web Summit 2027",
+    "summary": "One of Europe's largest tech conferences, bringing founders, investors and tech leaders to Lisbon for four days.",
+    "by": "Web Summit",
+    "source": {
+      "text": "Web Summit: The best tech conference on the planet",
+      "href": "https://websummit.com/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": true
+  },
+  {
+    "id": "slush-helsinki-2027",
+    "date": "2027-12-01",
+    "endDate": "2027-12-02",
+    "city": "world",
+    "place": "Helsinki, Finland",
+    "category": "tech",
+    "title": "Slush 2027",
+    "summary": "The Nordic startup and investor gathering in Helsinki, known for early-stage tech and venture deals.",
+    "by": "Slush",
+    "source": {
+      "text": "Slush: Slush 2027 | Helsinki, Dec 1-2",
+      "href": "https://slush.org/"
+    },
+    "verified": "2026-12-16",
+    "isEvent": true
+  },
+  {
+    "id": "eu-ai-act-high-risk-rules-apply-2027",
+    "date": "2027-12-02",
+    "city": "world",
+    "place": "Brussels, Belgium",
+    "category": "tech",
+    "title": "EU AI Act rules for stand-alone high-risk AI start to apply",
+    "summary": "Following the AI Omnibus amendment, AI Act obligations for stand-alone high-risk systems, such as AI used in recruitment, education or critical infrastructure, apply from 2 December 2027. Firms using or selling such tools in the EU have a year to prepare.",
+    "by": "European Commission",
+    "source": {
+      "text": "European Commission: AI Act | Shaping Europe's digital future",
+      "href": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+    },
+    "verified": "2026-12-16",
+    "isEvent": false
   }
 ]
