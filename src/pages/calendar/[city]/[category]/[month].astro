@@ -1,0 +1,24 @@
+---
+// /calendar/<city>/<category>/<month>/: one page per filter combination, so the filters work with no JavaScript.
+import Layout from '../../../../layouts/Layout.astro';
+import CalendarView from '../../../../components/calendar/CalendarView.astro';
+import { CATEGORIES, CITY_FILTERS, MONTHS, categoriesWithEvents, monthName, type Category, type CityFilter } from '../../../../data/agenda';
+
+export function getStaticPaths() {
+  const cats: (Category | 'all')[] = ['all', ...categoriesWithEvents()];
+  return CITY_FILTERS.flatMap((c) =>
+    cats.flatMap((category) => MONTHS.map((month) => ({ params: { city: c.id, category, month }, props: { city: c.id, category, month } }))),
+  );
+}
+const { city, category, month } = Astro.props as { city: CityFilter; category: Category | 'all'; month: string };
+const cityLabel = CITY_FILTERS.find((c) => c.id === city)?.label ?? '';
+const catLabel = category === 'all' ? 'All categories' : CATEGORIES[category].name;
+---
+
+<Layout
+  title={`${monthName(month)}: ${catLabel}, ${cityLabel} | StackSolver UK calendar`}
+  description={`Business calendar for ${monthName(month)} (${catLabel.toLowerCase()}, ${cityLabel.toLowerCase()}), each date with its official source.`}
+  robots={city === 'all' && category === 'all' ? 'index, follow' : 'noindex, follow'}
+>
+  <CalendarView city={city} category={category} month={month} />
+</Layout>

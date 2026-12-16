@@ -1,0 +1,3494 @@
+[
+  {
+    "id": "eu-cra-reporting-starts-2026",
+    "date": "2026-09-11",
+    "city": "world",
+    "place": "European Union",
+    "category": "cyber",
+    "title": "EU Cyber Resilience Act: vulnerability reporting starts",
+    "summary": "Makers of digital products sold in the EU must now report actively exploited vulnerabilities and severe incidents via ENISA's Single Reporting Platform. UK suppliers to the EU are in scope.",
+    "by": "ENISA",
+    "source": {
+      "text": "ENISA: The CRA Single Reporting Platform is launched",
+      "href": "https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ncsc-citrix-netscaler-patch-2026-09",
+    "date": "2026-09-28",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "Citrix NetScaler ADC and Gateway: patch now",
+    "summary": "The NCSC confirmed active exploitation of two NetScaler flaws among eight fixed by Citrix. Update on-premises appliances, check for signs of compromise and report incidents.",
+    "by": "the NCSC",
+    "source": {
+      "text": "NCSC: Exploitation of vulnerabilities affecting Citrix NetScaler ADC and Citrix NetScaler Gateway",
+      "href": "https://www.ncsc.gov.uk/news/exploitation-of-vulnerabilities-affecting-citrix-netscaler-adc-and-citrix-netscaler-gateway"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "international-cyber-expo-2026",
+    "date": "2026-09-29",
+    "endDate": "2026-09-30",
+    "city": "london",
+    "place": "Olympia London",
+    "category": "cyber",
+    "title": "International Cyber Expo, Olympia",
+    "summary": "Two-day cyber security exhibition and conference, co-located with International Security Expo. Good for meeting suppliers and catching up on public and private sector practice.",
+    "by": "the organiser",
+    "source": {
+      "text": "Olympia London: International Cyber Expo",
+      "href": "https://www.olympia.co.uk/events/international-cyber-expo"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ico-dsg-retail-appeal-concluded-2026",
+    "date": "2026-10-07",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "ICO cyber penalty case against DSG Retail concludes",
+    "summary": "DSG Retail Limited will pay £200,000 to end its appeal over a cyber attack. The courts confirmed firms must secure personal data even if stolen data alone does not identify people.",
+    "by": "the ICO",
+    "source": {
+      "text": "ICO: ICO wins Court of Appeal case in DSG Retail ruling (update of 7 October 2026)",
+      "href": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/02/ico-wins-court-of-appeal-case-in-dsg-retail-ruling/"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ico-test-account-reprimand-2026-10",
+    "date": "2026-10-20",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "ICO: a forgotten test account let ransomware in",
+    "summary": "The ICO reprimanded Ogi Networks Limited and Data Cymru after a 12-year-old test account with a weak password was abused. Remove dormant accounts, block weak passwords, use MFA.",
+    "by": "the ICO",
+    "source": {
+      "text": "ICO: 'Password1' is not an appropriate password",
+      "href": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/password1-is-not-an-appropriate-password/"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "oracle-cpu-2026-10",
+    "date": "2026-10-20",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Oracle October Critical Patch Update",
+    "summary": "Oracle's last quarterly update of 2026 shipped about 1,295 security patches, over 100 of them critical. If you run Oracle software, check it has been applied.",
+    "by": "Oracle",
+    "source": {
+      "text": "Oracle Critical Patch Update Advisory, October 2026",
+      "href": "https://www.oracle.com/security-alerts/cpuoct2026.html"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ncsc-php-patch-2026-10",
+    "date": "2026-10-21",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "PHP: update all installations now",
+    "summary": "The NCSC urged immediate updates for two critical PHP flaws allowing remote code execution. Find every PHP install, internet-facing first, update, and watch for vendor patches to bundled PHP.",
+    "by": "the NCSC",
+    "source": {
+      "text": "NCSC: Critical security issue affecting PHP",
+      "href": "https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cyber-essentials-funding-package-2026",
+    "date": "2026-11-03",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "Cyber Essentials: 75% discount for SMEs announced",
+    "summary": "New First Step Fund gives eligible SMEs 75% off a first Cyber Essentials assessment, plus fully funded certification for some suppliers of Pledge signatories. Funding is limited.",
+    "by": "the UK Government",
+    "source": {
+      "text": "GOV.UK: Cyber Essentials funding package",
+      "href": "https://www.gov.uk/government/publications/cyber-essentials-funding-package/cyber-essentials-funding-package"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ncsc-annual-review-2026",
+    "date": "2026-11-03",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "NCSC Annual Review 2026 published",
+    "summary": "The NCSC handled 1,831 incident reports in its tenth year, 80 nationally significant. Its message: the controls already exist, the job now is to put them in place at scale.",
+    "by": "the NCSC",
+    "source": {
+      "text": "NCSC Annual Review 2026",
+      "href": "https://www.ncsc.gov.uk/collection/annual-review-2026"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "dotnet-8-9-end-of-support-2026",
+    "date": "2026-11-10",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": ".NET 8 and .NET 9 reach end of support",
+    "summary": "Microsoft stopped security updates for .NET 8 and .NET 9. Apps still run but are no longer patched. Plan the move to .NET 10, supported to November 2028.",
+    "by": "Microsoft",
+    "source": {
+      "text": "Microsoft .NET Blog: .NET 8 and .NET 9 end of support",
+      "href": "https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "black-hat-europe-2026",
+    "date": "2026-12-07",
+    "endDate": "2026-12-10",
+    "city": "london",
+    "place": "ExCeL London",
+    "category": "cyber",
+    "title": "Black Hat Europe, ExCeL London",
+    "summary": "Trainings, summits and over 40 research briefings, with the business hall open 8 to 10 December. Useful for seeing which new attack techniques may reach business systems next.",
+    "by": "the organiser",
+    "source": {
+      "text": "Black Hat press release, 22 October 2026",
+      "href": "https://www.blackhat.com/html/press/2026-10-22.html"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ncsc-aspnet-patch-2026-12",
+    "date": "2026-12-09",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "Microsoft .NET Framework ASP.NET: patch now",
+    "summary": "The NCSC warned of active exploitation of a critical ASP.NET flaw affecting IIS servers. Install Microsoft's December updates, restrict exposed servers, and rotate machine keys if in doubt.",
+    "by": "the NCSC",
+    "source": {
+      "text": "NCSC: Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
+      "href": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "bsides-london-2026",
+    "date": "2026-12-12",
+    "city": "london",
+    "place": "Novotel London West, Hammersmith",
+    "category": "cyber",
+    "title": "BSides London",
+    "summary": "Free, volunteer-run community security conference with talks and hands-on workshops. A low-cost way for in-house IT staff to build skills and contacts.",
+    "by": "the organiser",
+    "source": {
+      "text": "Security BSides London",
+      "href": "https://bsides.london/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ico-fine-weak-passwords-no-mfa-2026-12",
+    "date": "2026-12-16",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "ICO fines NHS Dumfries and Galloway £102,900",
+    "summary": "Five-character passwords, no MFA on remote and admin access, excess privileges and weak monitoring led to the fine. The ICO says basic controls cannot be treated as optional.",
+    "by": "the ICO",
+    "source": {
+      "text": "ICO: £102,900 fine issued to NHS Dumfries and Galloway following major cyber attack",
+      "href": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/102-900-fine-issued-to-nhs-dumfries-and-galloway-following-major-cyber-attack/"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-19-bou-cov",
+    "date": "2026-12-19",
+    "time": "15:00",
+    "city": "england",
+    "place": "Bournemouth",
+    "category": "sport",
+    "title": "Bournemouth v Coventry",
+    "summary": "Premier League, matchweek 16, at the Vitality Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-19-bre-new",
+    "date": "2026-12-19",
+    "time": "12:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Brentford v Newcastle",
+    "summary": "Premier League, matchweek 16, at the Gtech Community Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-19-lee-ful",
+    "date": "2026-12-19",
+    "time": "15:00",
+    "city": "leeds",
+    "category": "sport",
+    "title": "Leeds v Fulham",
+    "summary": "Premier League, matchweek 16, at Elland Road. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-19-liv-tot",
+    "date": "2026-12-19",
+    "time": "17:30",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Liverpool v Tottenham",
+    "summary": "Premier League, matchweek 16, at Anfield. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-19-mci-hul",
+    "date": "2026-12-19",
+    "time": "15:00",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man City v Hull",
+    "summary": "Premier League, matchweek 16, at the Etihad Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-20-ars-mun",
+    "date": "2026-12-20",
+    "time": "16:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Arsenal v Man Utd",
+    "summary": "Premier League, matchweek 16, at Emirates Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-20-bri-ips",
+    "date": "2026-12-20",
+    "time": "14:00",
+    "city": "england",
+    "place": "Brighton",
+    "category": "sport",
+    "title": "Brighton v Ipswich",
+    "summary": "Premier League, matchweek 16, at the American Express Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-20-nfo-eve",
+    "date": "2026-12-20",
+    "time": "14:00",
+    "city": "england",
+    "place": "Nottingham",
+    "category": "sport",
+    "title": "Nottingham Forest v Everton",
+    "summary": "Premier League, matchweek 16, at the City Ground. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: Nottingham Forest v Everton rescheduled",
+      "href": "https://www.premierleague.com/en/news/4756414/nottingham-forest-v-everton-rescheduled-due-to-efl-cup-tie/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-20-sun-cry",
+    "date": "2026-12-20",
+    "time": "14:00",
+    "city": "england",
+    "place": "Sunderland",
+    "category": "sport",
+    "title": "Sunderland v Crystal Palace",
+    "summary": "Premier League, matchweek 16, at the Stadium of Light. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-21-che-avl",
+    "date": "2026-12-21",
+    "time": "20:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Chelsea v Aston Villa",
+    "summary": "Premier League, matchweek 16, at Stamford Bridge. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for December",
+      "href": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-26-avl-lee",
+    "date": "2026-12-26",
+    "time": "12:30",
+    "city": "birmingham",
+    "category": "sport",
+    "title": "Aston Villa v Leeds",
+    "summary": "Premier League, matchweek 17, at Villa Park. Boxing Day: rail services are very limited, so allow extra time on the roads.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-26-eve-sun",
+    "date": "2026-12-26",
+    "time": "15:00",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Everton v Sunderland",
+    "summary": "Premier League, matchweek 17, at Hill Dickinson Stadium. Boxing Day: rail services are very limited, so allow extra time on the roads.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-26-ful-bri",
+    "date": "2026-12-26",
+    "time": "15:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Fulham v Brighton",
+    "summary": "Premier League, matchweek 17, at Craven Cottage. Boxing Day: rail services are very limited, so allow extra time on the roads.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-26-hul-liv",
+    "date": "2026-12-26",
+    "time": "17:30",
+    "city": "england",
+    "place": "Hull",
+    "category": "sport",
+    "title": "Hull v Liverpool",
+    "summary": "Premier League, matchweek 17, at the MKM Stadium. Boxing Day: rail services are very limited, so allow extra time on the roads.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-26-ips-bre",
+    "date": "2026-12-26",
+    "time": "15:00",
+    "city": "england",
+    "place": "Ipswich",
+    "category": "sport",
+    "title": "Ipswich v Brentford",
+    "summary": "Premier League, matchweek 17, at Portman Road. Boxing Day: rail services are very limited, so allow extra time on the roads.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-26-new-mci",
+    "date": "2026-12-26",
+    "time": "20:00",
+    "city": "england",
+    "place": "Newcastle upon Tyne",
+    "category": "sport",
+    "title": "Newcastle v Man City",
+    "summary": "Premier League, matchweek 17, at St James' Park. Boxing Day: rail services are very limited, so allow extra time on the roads.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-26-tot-bou",
+    "date": "2026-12-26",
+    "time": "15:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Tottenham v Bournemouth",
+    "summary": "Premier League, matchweek 17, at Tottenham Hotspur Stadium. Boxing Day: rail services are very limited, so allow extra time on the roads.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-27-cov-che",
+    "date": "2026-12-27",
+    "time": "14:00",
+    "city": "england",
+    "place": "Coventry",
+    "category": "sport",
+    "title": "Coventry v Chelsea",
+    "summary": "Premier League, matchweek 17, at the Coventry Building Society Arena. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-27-cry-ars",
+    "date": "2026-12-27",
+    "time": "19:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Crystal Palace v Arsenal",
+    "summary": "Premier League, matchweek 17, at Selhurst Park. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-27-mun-nfo",
+    "date": "2026-12-27",
+    "time": "16:30",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man Utd v Nottingham Forest",
+    "summary": "Premier League, matchweek 17, at Old Trafford. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-29-eve-mci",
+    "date": "2026-12-29",
+    "time": "20:15",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Everton v Man City",
+    "summary": "Premier League, matchweek 18, at Hill Dickinson Stadium. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-29-hul-lee",
+    "date": "2026-12-29",
+    "time": "19:30",
+    "city": "england",
+    "place": "Hull",
+    "category": "sport",
+    "title": "Hull v Leeds",
+    "summary": "Premier League, matchweek 18, at the MKM Stadium. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-29-tot-bri",
+    "date": "2026-12-29",
+    "time": "19:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Tottenham v Brighton",
+    "summary": "Premier League, matchweek 18, at Tottenham Hotspur Stadium. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-30-avl-liv",
+    "date": "2026-12-30",
+    "time": "20:15",
+    "city": "birmingham",
+    "category": "sport",
+    "title": "Aston Villa v Liverpool",
+    "summary": "Premier League, matchweek 18, at Villa Park. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-30-cov-bre",
+    "date": "2026-12-30",
+    "time": "19:30",
+    "city": "england",
+    "place": "Coventry",
+    "category": "sport",
+    "title": "Coventry v Brentford",
+    "summary": "Premier League, matchweek 18, at the Coventry Building Society Arena. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-30-cry-bou",
+    "date": "2026-12-30",
+    "time": "19:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Crystal Palace v Bournemouth",
+    "summary": "Premier League, matchweek 18, at Selhurst Park. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-30-ful-ars",
+    "date": "2026-12-30",
+    "time": "19:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Fulham v Arsenal",
+    "summary": "Premier League, matchweek 18, at Craven Cottage. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-30-ips-che",
+    "date": "2026-12-30",
+    "time": "20:15",
+    "city": "england",
+    "place": "Ipswich",
+    "category": "sport",
+    "title": "Ipswich v Chelsea",
+    "summary": "Premier League, matchweek 18, at Portman Road. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-30-mun-sun",
+    "date": "2026-12-30",
+    "time": "19:30",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man Utd v Sunderland",
+    "summary": "Premier League, matchweek 18, at Old Trafford. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2026-12-30-new-nfo",
+    "date": "2026-12-30",
+    "time": "19:30",
+    "city": "england",
+    "place": "Newcastle upon Tyne",
+    "category": "sport",
+    "title": "Newcastle v Nottingham Forest",
+    "summary": "Premier League, matchweek 18, at St James' Park. Festive week: some transport runs holiday timetables, check before travelling.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-01-lee-eve",
+    "date": "2027-01-01",
+    "time": "20:00",
+    "city": "leeds",
+    "category": "sport",
+    "title": "Leeds v Everton",
+    "summary": "Premier League, matchweek 19, at Elland Road. New Year's Day: public transport runs a reduced timetable, plan the journey home.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-02-ars-ips",
+    "date": "2027-01-02",
+    "time": "15:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Arsenal v Ipswich",
+    "summary": "Premier League, matchweek 19, at Emirates Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-02-bou-avl",
+    "date": "2027-01-02",
+    "time": "17:30",
+    "city": "england",
+    "place": "Bournemouth",
+    "category": "sport",
+    "title": "Bournemouth v Aston Villa",
+    "summary": "Premier League, matchweek 19, at the Vitality Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-02-bre-cry",
+    "date": "2027-01-02",
+    "time": "15:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Brentford v Crystal Palace",
+    "summary": "Premier League, matchweek 19, at the Gtech Community Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-02-bri-mun",
+    "date": "2027-01-02",
+    "time": "12:30",
+    "city": "england",
+    "place": "Brighton",
+    "category": "sport",
+    "title": "Brighton v Man Utd",
+    "summary": "Premier League, matchweek 19, at the American Express Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-02-liv-cov",
+    "date": "2027-01-02",
+    "time": "15:00",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Liverpool v Coventry",
+    "summary": "Premier League, matchweek 19, at Anfield. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-02-nfo-ful",
+    "date": "2027-01-02",
+    "time": "15:00",
+    "city": "england",
+    "place": "Nottingham",
+    "category": "sport",
+    "title": "Nottingham Forest v Fulham",
+    "summary": "Premier League, matchweek 19, at the City Ground. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-02-sun-hul",
+    "date": "2027-01-02",
+    "time": "15:00",
+    "city": "england",
+    "place": "Sunderland",
+    "category": "sport",
+    "title": "Sunderland v Hull",
+    "summary": "Premier League, matchweek 19, at the Stadium of Light. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-03-che-new",
+    "date": "2027-01-03",
+    "time": "14:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Chelsea v Newcastle",
+    "summary": "Premier League, matchweek 19, at Stamford Bridge. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-03-mci-tot",
+    "date": "2027-01-03",
+    "time": "16:30",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man City v Tottenham",
+    "summary": "Premier League, matchweek 19, at the Etihad Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-05-ars-bre",
+    "date": "2027-01-05",
+    "time": "19:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Arsenal v Brentford",
+    "summary": "Premier League, matchweek 20, at Emirates Stadium. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-05-bri-bou",
+    "date": "2027-01-05",
+    "time": "19:30",
+    "city": "england",
+    "place": "Brighton",
+    "category": "sport",
+    "title": "Brighton v Bournemouth",
+    "summary": "Premier League, matchweek 20, at the American Express Stadium. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-05-eve-avl",
+    "date": "2027-01-05",
+    "time": "19:30",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Everton v Aston Villa",
+    "summary": "Premier League, matchweek 20, at Hill Dickinson Stadium. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-05-nfo-hul",
+    "date": "2027-01-05",
+    "time": "19:30",
+    "city": "england",
+    "place": "Nottingham",
+    "category": "sport",
+    "title": "Nottingham Forest v Hull",
+    "summary": "Premier League, matchweek 20, at the City Ground. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-05-sun-liv",
+    "date": "2027-01-05",
+    "time": "20:15",
+    "city": "england",
+    "place": "Sunderland",
+    "category": "sport",
+    "title": "Sunderland v Liverpool",
+    "summary": "Premier League, matchweek 20, at the Stadium of Light. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-06-cry-che",
+    "date": "2027-01-06",
+    "time": "19:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Crystal Palace v Chelsea",
+    "summary": "Premier League, matchweek 20, at Selhurst Park. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-06-ful-tot",
+    "date": "2027-01-06",
+    "time": "19:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Fulham v Tottenham",
+    "summary": "Premier League, matchweek 20, at Craven Cottage. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-06-ips-cov",
+    "date": "2027-01-06",
+    "time": "19:30",
+    "city": "england",
+    "place": "Ipswich",
+    "category": "sport",
+    "title": "Ipswich v Coventry",
+    "summary": "Premier League, matchweek 20, at Portman Road. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-06-lee-mci",
+    "date": "2027-01-06",
+    "time": "20:15",
+    "city": "leeds",
+    "category": "sport",
+    "title": "Leeds v Man City",
+    "summary": "Premier League, matchweek 20, at Elland Road. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-07-mun-new",
+    "date": "2027-01-07",
+    "time": "20:00",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man Utd v Newcastle",
+    "summary": "Premier League, matchweek 20, at Old Trafford. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: festive fixtures and TV selections",
+      "href": "https://www.premierleague.com/en/news/4713230/seven-boxing-day-matches-confirmed-as-festive-fixtures-are-released/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "windows-server-2016-end-of-support-2027",
+    "date": "2027-01-12",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Windows Server 2016 reaches end of support",
+    "summary": "No more free security updates for Windows Server 2016, IIS 10 on it and .NET Framework 4.6.2. Upgrade now; unsupported software cannot stay in Cyber Essentials scope.",
+    "by": "Microsoft",
+    "source": {
+      "text": "Microsoft Learn: Ending Support in 2027",
+      "href": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-16-avl-mun",
+    "date": "2027-01-16",
+    "time": "17:30",
+    "city": "birmingham",
+    "category": "sport",
+    "title": "Aston Villa v Man Utd",
+    "summary": "Premier League, matchweek 21, at Villa Park. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-16-che-sun",
+    "date": "2027-01-16",
+    "time": "15:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Chelsea v Sunderland",
+    "summary": "Premier League, matchweek 21, at Stamford Bridge. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-16-cov-eve",
+    "date": "2027-01-16",
+    "time": "12:30",
+    "city": "england",
+    "place": "Coventry",
+    "category": "sport",
+    "title": "Coventry v Everton",
+    "summary": "Premier League, matchweek 21, at the Coventry Building Society Arena. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-16-hul-ars",
+    "date": "2027-01-16",
+    "time": "15:00",
+    "city": "england",
+    "place": "Hull",
+    "category": "sport",
+    "title": "Hull v Arsenal",
+    "summary": "Premier League, matchweek 21, at the MKM Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-16-liv-cry",
+    "date": "2027-01-16",
+    "time": "15:00",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Liverpool v Crystal Palace",
+    "summary": "Premier League, matchweek 21, at Anfield. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-16-mci-nfo",
+    "date": "2027-01-16",
+    "time": "15:00",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man City v Nottingham Forest",
+    "summary": "Premier League, matchweek 21, at the Etihad Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-16-new-ful",
+    "date": "2027-01-16",
+    "time": "15:00",
+    "city": "england",
+    "place": "Newcastle upon Tyne",
+    "category": "sport",
+    "title": "Newcastle v Fulham",
+    "summary": "Premier League, matchweek 21, at St James' Park. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "australian-open-2027",
+    "date": "2027-01-17",
+    "endDate": "2027-01-31",
+    "city": "world",
+    "place": "Melbourne, Australia",
+    "category": "sport",
+    "title": "Australian Open",
+    "summary": "First tennis Grand Slam of the year. Matches fall overnight and early morning UK time, so expect late-night audiences and quieter mornings for teams following British players.",
+    "by": "Tennis Australia",
+    "source": {
+      "text": "Australian Open 2027 dates announced (ausopen.com)",
+      "href": "https://ausopen.com/node/261931"
+    },
+    "isEvent": true,
+    "icon": "tennis",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-17-bou-ips",
+    "date": "2027-01-17",
+    "time": "14:00",
+    "city": "england",
+    "place": "Bournemouth",
+    "category": "sport",
+    "title": "Bournemouth v Ipswich",
+    "summary": "Premier League, matchweek 21, at the Vitality Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-17-tot-lee",
+    "date": "2027-01-17",
+    "time": "16:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Tottenham v Leeds",
+    "summary": "Premier League, matchweek 21, at Tottenham Hotspur Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-18-bre-bri",
+    "date": "2027-01-18",
+    "time": "20:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Brentford v Brighton",
+    "summary": "Premier League, matchweek 21, at the Gtech Community Stadium. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "oracle-cpu-2027-01",
+    "date": "2027-01-19",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Oracle Critical Patch Update (January)",
+    "summary": "Quarterly Oracle security release covering databases, Java, middleware and business apps. Book a patch window; Oracle posts a pre-release notice the Thursday before.",
+    "by": "Oracle",
+    "source": {
+      "text": "Oracle: Critical Patch Updates, Security Alerts and Bulletins",
+      "href": "https://www.oracle.com/security-alerts/"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-19-avl-bvb",
+    "date": "2027-01-19",
+    "time": "20:00",
+    "city": "birmingham",
+    "category": "sport",
+    "title": "Aston Villa v Borussia Dortmund",
+    "summary": "Champions League, league phase matchday 7, at Villa Park. Expect heavy traffic around Aston and Witton on a weekday evening.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-19-int-liv",
+    "date": "2027-01-19",
+    "time": "20:00",
+    "city": "world",
+    "place": "Milan, Italy",
+    "category": "sport",
+    "title": "Inter v Liverpool",
+    "summary": "Champions League, league phase matchday 7, at San Siro, Milan. Kick-off 21:00 local time. Shown live in the UK, expect busy pubs and bars.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-20-bet-ars",
+    "date": "2027-01-20",
+    "time": "20:00",
+    "city": "world",
+    "place": "Seville, Spain",
+    "category": "sport",
+    "title": "Real Betis v Arsenal",
+    "summary": "Champions League, league phase matchday 7, in Seville. Kick-off 21:00 local time. Shown live in the UK, expect busy pubs and bars.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-20-mun-bay",
+    "date": "2027-01-20",
+    "time": "20:00",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man Utd v Bayern Munich",
+    "summary": "Champions League, league phase matchday 7, at Old Trafford. Expect heavy traffic and busy trams around Trafford on a weekday evening.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-20-rcl-mci",
+    "date": "2027-01-20",
+    "time": "20:00",
+    "city": "world",
+    "place": "Lens, France",
+    "category": "sport",
+    "title": "Lens v Man City",
+    "summary": "Champions League, league phase matchday 7, at the Stade Bollaert-Delelis, Lens. Kick-off 21:00 local time. Shown live in the UK, expect busy pubs and bars.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-23-ars-new",
+    "date": "2027-01-23",
+    "time": "17:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Arsenal v Newcastle",
+    "summary": "Premier League, matchweek 22, at Emirates Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-23-bri-mci",
+    "date": "2027-01-23",
+    "time": "20:00",
+    "city": "england",
+    "place": "Brighton",
+    "category": "sport",
+    "title": "Brighton v Man City",
+    "summary": "Premier League, matchweek 22, at the American Express Stadium. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-23-ful-avl",
+    "date": "2027-01-23",
+    "time": "15:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Fulham v Aston Villa",
+    "summary": "Premier League, matchweek 22, at Craven Cottage. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-23-ips-hul",
+    "date": "2027-01-23",
+    "time": "15:00",
+    "city": "england",
+    "place": "Ipswich",
+    "category": "sport",
+    "title": "Ipswich v Hull",
+    "summary": "Premier League, matchweek 22, at Portman Road. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-24-cry-tot",
+    "date": "2027-01-24",
+    "time": "14:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Crystal Palace v Tottenham",
+    "summary": "Premier League, matchweek 22, at Selhurst Park. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-24-eve-bre",
+    "date": "2027-01-24",
+    "time": "14:00",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Everton v Brentford",
+    "summary": "Premier League, matchweek 22, at Hill Dickinson Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-24-mun-liv",
+    "date": "2027-01-24",
+    "time": "16:30",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man Utd v Liverpool",
+    "summary": "Premier League, matchweek 22, at Old Trafford. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-24-nfo-bou",
+    "date": "2027-01-24",
+    "time": "14:00",
+    "city": "england",
+    "place": "Nottingham",
+    "category": "sport",
+    "title": "Nottingham Forest v Bournemouth",
+    "summary": "Premier League, matchweek 22, at the City Ground. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-24-sun-cov",
+    "date": "2027-01-24",
+    "time": "14:00",
+    "city": "england",
+    "place": "Sunderland",
+    "category": "sport",
+    "title": "Sunderland v Coventry",
+    "summary": "Premier League, matchweek 22, at the Stadium of Light. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-25-lee-che",
+    "date": "2027-01-25",
+    "time": "20:00",
+    "city": "leeds",
+    "category": "sport",
+    "title": "Leeds v Chelsea",
+    "summary": "Premier League, matchweek 22, at Elland Road. Evening kick-off: expect heavy traffic and busy transport around the ground after work.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-27-ars-sab",
+    "date": "2027-01-27",
+    "time": "20:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Arsenal v Sabah",
+    "summary": "Champions League, league phase matchday 8, at the Emirates Stadium. Final league phase night. Expect busy Tube stations around Holloway and Highbury.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-27-liv-rcl",
+    "date": "2027-01-27",
+    "time": "20:00",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Liverpool v Lens",
+    "summary": "Champions League, league phase matchday 8, at Anfield. Final league phase night. Expect heavy traffic around Anfield on a weekday evening.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-27-mci-scp",
+    "date": "2027-01-27",
+    "time": "20:00",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man City v Sporting CP",
+    "summary": "Champions League, league phase matchday 8, at the Etihad Stadium. Final league phase night. Expect heavy traffic around east Manchester.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-27-sla-avl",
+    "date": "2027-01-27",
+    "time": "20:00",
+    "city": "world",
+    "place": "Prague, Czech Republic",
+    "category": "sport",
+    "title": "Slavia Prague v Aston Villa",
+    "summary": "Champions League, league phase matchday 8, in Prague. Kick-off 21:00 local time. Shown live in the UK, expect busy pubs and bars.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-27-vil-mun",
+    "date": "2027-01-27",
+    "time": "20:00",
+    "city": "world",
+    "place": "Villarreal, Spain",
+    "category": "sport",
+    "title": "Villarreal v Man Utd",
+    "summary": "Champions League, league phase matchday 8, at the Estadio de la Cerámica, Villarreal. Kick-off 21:00 local time. Shown live in the UK, expect busy pubs and bars.",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League league phase fixtures",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "data-protection-day-2027",
+    "date": "2027-01-28",
+    "city": "uk",
+    "category": "cyber",
+    "title": "Data Protection Day",
+    "summary": "Marks the opening of Convention 108 for signature in 1981. A good prompt to review privacy notices, retention schedules and UK GDPR records of processing.",
+    "status": "expected",
+    "basis": "The Council of Europe designated 28 January as Data Protection Day in 2006; it is held on that date every year. No 2027 programme published yet.",
+    "by": "the Council of Europe",
+    "source": {
+      "text": "Council of Europe: 28 January, Data Protection Day",
+      "href": "https://www.coe.int/en/web/portal/28-january-data-protection-day"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-01-29-playoff-draw",
+    "date": "2027-01-29",
+    "city": "world",
+    "place": "Nyon, Switzerland",
+    "category": "sport",
+    "title": "Champions League knockout play-off draw",
+    "summary": "Clubs finishing 9th to 24th in the league phase learn their February play-off opponents. Draw held at UEFA headquarters in Nyon.",
+    "status": "expected",
+    "basis": "Date confirmed by UEFA; start time not yet announced (recent draws began at 12:00 CET, 11:00 UK)",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League teams, dates, draws, format, final",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-30-avl-ips",
+    "date": "2027-01-30",
+    "time": "15:00",
+    "city": "birmingham",
+    "category": "sport",
+    "title": "Aston Villa v Ipswich",
+    "summary": "Premier League, matchweek 23, at Villa Park. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-30-che-nfo",
+    "date": "2027-01-30",
+    "time": "17:30",
+    "city": "london",
+    "category": "sport",
+    "title": "Chelsea v Nottingham Forest",
+    "summary": "Premier League, matchweek 23, at Stamford Bridge. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-30-liv-eve",
+    "date": "2027-01-30",
+    "time": "12:30",
+    "city": "england",
+    "place": "Liverpool",
+    "category": "sport",
+    "title": "Liverpool v Everton",
+    "summary": "Premier League, matchweek 23, at Anfield. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-30-new-bri",
+    "date": "2027-01-30",
+    "time": "15:00",
+    "city": "england",
+    "place": "Newcastle upon Tyne",
+    "category": "sport",
+    "title": "Newcastle v Brighton",
+    "summary": "Premier League, matchweek 23, at St James' Park. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-31-bou-ful",
+    "date": "2027-01-31",
+    "time": "14:00",
+    "city": "england",
+    "place": "Bournemouth",
+    "category": "sport",
+    "title": "Bournemouth v Fulham",
+    "summary": "Premier League, matchweek 23, at the Vitality Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-31-cov-lee",
+    "date": "2027-01-31",
+    "time": "14:00",
+    "city": "england",
+    "place": "Coventry",
+    "category": "sport",
+    "title": "Coventry v Leeds",
+    "summary": "Premier League, matchweek 23, at the Coventry Building Society Arena. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-31-hul-cry",
+    "date": "2027-01-31",
+    "time": "14:00",
+    "city": "england",
+    "place": "Hull",
+    "category": "sport",
+    "title": "Hull v Crystal Palace",
+    "summary": "Premier League, matchweek 23, at the MKM Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-31-mci-ars",
+    "date": "2027-01-31",
+    "time": "16:30",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Man City v Arsenal",
+    "summary": "Premier League, matchweek 23, at the Etihad Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pl-2027-01-31-tot-sun",
+    "date": "2027-01-31",
+    "time": "14:00",
+    "city": "london",
+    "category": "sport",
+    "title": "Tottenham v Sunderland",
+    "summary": "Premier League, matchweek 23, at Tottenham Hotspur Stadium. Expect heavy traffic and busy public transport around the ground.",
+    "by": "the Premier League",
+    "source": {
+      "text": "Premier League: fixture amendments for January and early February",
+      "href": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "self-assessment-deadline-2027",
+    "date": "2027-01-31",
+    "city": "uk",
+    "category": "finance",
+    "title": "Self Assessment online return and payment deadline",
+    "summary": "Online returns for 2025 to 2026 and any tax owed are due by 11:59pm. The first payment on account for 2026 to 2027 is due the same day. 31 January 2027 is a Sunday, so pay early.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: Self Assessment tax returns, deadlines",
+      "href": "https://www.gov.uk/self-assessment-tax-returns/deadlines"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cyber-security-cloud-expo-global-2027",
+    "date": "2027-02-03",
+    "endDate": "2027-02-04",
+    "city": "london",
+    "category": "cyber",
+    "title": "Cyber Security & Cloud Expo Global, Olympia",
+    "summary": "Two-day exhibition and conference on cyber security and cloud, part of TechEx Global at Olympia London. Useful for vendor scouting and peer networking.",
+    "by": "the organiser",
+    "source": {
+      "text": "Cyber Security & Cloud Expo Global",
+      "href": "https://www.cybersecuritycloudexpo.com/global/"
+    },
+    "isEvent": true,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "six-nations-2027",
+    "date": "2027-02-05",
+    "endDate": "2027-03-13",
+    "city": "uk",
+    "place": "London, Cardiff and Edinburgh, plus Dublin, Paris and Rome",
+    "category": "sport",
+    "title": "Guinness Men's Six Nations",
+    "summary": "Five rounds over six weekends, ending on Super Saturday, 13 March. Home matches fill hotels, pubs and trains in London, Cardiff and Edinburgh.",
+    "by": "Six Nations Rugby",
+    "source": {
+      "text": "2027 Guinness Men's Six Nations fixtures and schedule confirmed",
+      "href": "https://www.sixnationsrugby.com/en/news/1206461/2027-guinness-mens-six-nations-fixtures-schedule-confirmed"
+    },
+    "isEvent": true,
+    "icon": "rugby",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "six-nations-2027-murrayfield",
+    "date": "2027-02-06",
+    "endDate": "2027-03-05",
+    "city": "edinburgh",
+    "category": "sport",
+    "title": "Six Nations at Murrayfield",
+    "summary": "Scotland host Italy (Sat 6 Feb), Wales (Sat 13 Feb) and Ireland (Fri 5 Mar, evening). Busy match days for Edinburgh hotels, trams and hospitality.",
+    "by": "Six Nations Rugby and Scottish Rugby",
+    "source": {
+      "text": "Scotland's 2027 Guinness Men's Six Nations fixtures confirmed",
+      "href": "https://scottishrugby.org/news-and-features/scotlands-2027-guinness-mens-six-nations-fixtures-confirmed/"
+    },
+    "isEvent": true,
+    "icon": "rugby",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "spring-fair-2027",
+    "date": "2027-02-07",
+    "endDate": "2027-02-10",
+    "city": "birmingham",
+    "category": "fairs",
+    "title": "Spring Fair, NEC Birmingham",
+    "summary": "The UK's biggest home and gift trade fair. Expect heavy demand for hotels and transport around the NEC across the four days.",
+    "by": "the organiser",
+    "source": {
+      "text": "Spring Fair",
+      "href": "https://www.springfair.com/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "safer-internet-day-2027",
+    "date": "2027-02-09",
+    "city": "uk",
+    "category": "cyber",
+    "title": "Safer Internet Day 2027",
+    "summary": "UK theme: 'Reflect on tech: exploring digital wellbeing and our relationship with technology'. A natural moment for staff awareness sessions on safe online habits.",
+    "by": "the UK Safer Internet Centre",
+    "source": {
+      "text": "UK Safer Internet Centre: Safer Internet Day",
+      "href": "https://saferinternet.org.uk/safer-internet-day"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "six-nations-2027-twickenham",
+    "date": "2027-02-14",
+    "endDate": "2027-03-13",
+    "city": "london",
+    "category": "sport",
+    "title": "Six Nations at Twickenham",
+    "summary": "England host France (Sun 14 Feb), Italy (Sat 20 Feb) and Scotland (Sat 13 Mar) at Allianz Stadium. Around 80,000 fans each time: busy south-west London rail, hotels and hospitality.",
+    "by": "Six Nations Rugby and England Rugby",
+    "source": {
+      "text": "England's 2027 Six Nations fixtures, dates, kick-off times and venues",
+      "href": "https://www.sixnationsrugby.com/en/news/1270391/england-guinness-six-nations-2027-fixtures-dates-kick-off-times-and-venues"
+    },
+    "isEvent": true,
+    "icon": "rugby",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-02-16-playoff-first-legs",
+    "date": "2027-02-16",
+    "city": "world",
+    "place": "Venues across Europe",
+    "category": "sport",
+    "title": "Champions League knockout play-offs, first legs",
+    "summary": "First legs on 16 and 17 February, second legs on 23 and 24 February. Ties and kick-off times are set after the 29 January draw.",
+    "status": "expected",
+    "basis": "Round dates confirmed by UEFA; fixtures and kick-off times set after the 29 January draw",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League teams, dates, draws, format, final",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "six-nations-2027-cardiff",
+    "date": "2027-02-20",
+    "endDate": "2027-03-06",
+    "city": "cardiff",
+    "category": "sport",
+    "title": "Six Nations in Cardiff",
+    "summary": "Wales host Ireland (Sat 20 Feb) and England (Sat 6 Mar) at the Principality Stadium. City-centre match days: plan for road closures, full hotels and late trains.",
+    "by": "Six Nations Rugby",
+    "source": {
+      "text": "2027 Guinness Men's Six Nations fixtures and schedule confirmed",
+      "href": "https://www.sixnationsrugby.com/en/news/1206461/2027-guinness-mens-six-nations-fixtures-schedule-confirmed"
+    },
+    "isEvent": true,
+    "icon": "rugby",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-02-23-playoff-second-legs",
+    "date": "2027-02-23",
+    "city": "world",
+    "place": "Venues across Europe",
+    "category": "sport",
+    "title": "Champions League knockout play-offs, second legs",
+    "summary": "Second legs on 23 and 24 February decide the last eight places in the round of 16. Kick-off times set after the draw.",
+    "status": "expected",
+    "basis": "Round dates confirmed by UEFA; fixtures and kick-off times set after the 29 January draw",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League teams, dates, draws, format, final",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ucl-2027-02-26-r16-draw",
+    "date": "2027-02-26",
+    "city": "world",
+    "place": "Nyon, Switzerland",
+    "category": "sport",
+    "title": "Champions League round of 16, quarter-final and semi-final draw",
+    "summary": "One draw sets the path to the final in Madrid on 5 June 2027. Round of 16 ties follow on 9/10 and 16/17 March.",
+    "status": "expected",
+    "basis": "Date confirmed by UEFA; start time not yet announced (recent draws began at 12:00 CET, 11:00 UK)",
+    "by": "UEFA",
+    "source": {
+      "text": "UEFA: 2026/27 Champions League teams, dates, draws, format, final",
+      "href": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tech-show-london-2027",
+    "date": "2027-03-10",
+    "endDate": "2027-03-11",
+    "city": "london",
+    "category": "cyber",
+    "title": "Tech Show London with Cloud & Cyber Security Expo",
+    "summary": "Five co-located shows at ExCeL London, including Cloud & Cyber Security Expo, Big Data & AI World and Data Centre World. One registration covers all five.",
+    "by": "the organiser",
+    "source": {
+      "text": "Tech Show London: Cloud & Cyber Security Expo",
+      "href": "https://www.techshowlondon.co.uk/cloud-cyber-security"
+    },
+    "isEvent": true,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tls-certificate-100-day-limit-2027",
+    "date": "2027-03-15",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Public TLS certificates capped at 100 days",
+    "summary": "New public website certificates can last at most 100 days, down from 200. Manual renewals will double; automate certificate renewal now to avoid expired-site outages.",
+    "by": "the CA/Browser Forum",
+    "source": {
+      "text": "CA/Browser Forum: Baseline Requirements, Relevant Dates",
+      "href": "https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cheltenham-festival-2027",
+    "date": "2027-03-16",
+    "endDate": "2027-03-19",
+    "city": "england",
+    "place": "Cheltenham, Gloucestershire",
+    "category": "sport",
+    "title": "Cheltenham Festival",
+    "summary": "Four days of jump racing ending with Gold Cup Day on Friday 19 March. Heavy demand for hotels and travel across Gloucestershire, plus a big week for corporate hospitality.",
+    "by": "the Jockey Club",
+    "source": {
+      "text": "Cheltenham Festival 2027 (thejockeyclub.co.uk)",
+      "href": "https://www.thejockeyclub.co.uk/cheltenham/events-tickets/the-festival/"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cisco-ios-xe-bundle-2027-03",
+    "date": "2027-03-24",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Cisco IOS and IOS XE security bundle (March)",
+    "summary": "Cisco's twice-yearly batch of security advisories for IOS and IOS XE routers and switches, published 16:00 GMT. Plan network patching in the following weeks.",
+    "status": "expected",
+    "basis": "Cisco's Security Vulnerability Policy fixes IOS and IOS XE bundles on the fourth Wednesday of March and September; 24 March 2027 is that Wednesday.",
+    "by": "Cisco",
+    "source": {
+      "text": "Cisco Security Vulnerability Policy",
+      "href": "https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cyber-essentials-first-step-fund-closes-2027",
+    "date": "2027-03-31",
+    "city": "uk",
+    "place": "United Kingdom",
+    "category": "cyber",
+    "title": "Cyber Essentials First Step Fund closes",
+    "summary": "Last day for eligible SMEs to buy a 75% discounted first Cyber Essentials assessment, if funds last. You then have six months to complete it.",
+    "by": "IASME",
+    "source": {
+      "text": "IASME: Government offer funding to help SMEs certify for Cyber Essentials",
+      "href": "https://iasme.co.uk/articles/cyber-3/"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "world-backup-day-2027",
+    "date": "2027-03-31",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "World Backup Day",
+    "summary": "A yearly reminder to check backups. Keep at least one copy offline or immutable and test a full restore; it is your best defence against ransomware.",
+    "status": "expected",
+    "basis": "World Backup Day is held on 31 March every year.",
+    "by": "the organiser",
+    "source": {
+      "text": "World Backup Day",
+      "href": "https://www.worldbackupday.com/en"
+    },
+    "isEvent": false,
+    "icon": "calendar",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "nlw-nmw-new-rates-2027",
+    "date": "2027-04-01",
+    "city": "uk",
+    "category": "finance",
+    "title": "New National Living Wage and minimum wage rates",
+    "summary": "National Living Wage rises to £13.21 an hour for workers aged 21 and over (18 to 20: £11.27; under 18 and apprentices: £8.31). Check payroll and contractor rates before the first April pay run.",
+    "by": "the UK Government",
+    "source": {
+      "text": "GOV.UK: National Minimum Wage and National Living Wage rates",
+      "href": "https://www.gov.uk/national-minimum-wage-rates"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "end-of-tax-year-2026-27",
+    "date": "2027-04-05",
+    "city": "uk",
+    "category": "finance",
+    "title": "End of the 2026 to 2027 tax year",
+    "summary": "Last day of the tax year for income tax, PAYE and National Insurance. Final payroll submissions, director pay and dividend planning for 2026 to 2027 hinge on this date.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: Rates and thresholds for employers 2026 to 2027 (figures apply 6 April 2026 to 5 April 2027)",
+      "href": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+    },
+    "isEvent": false,
+    "icon": "calendar",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "olivia-rodrigo-o2-2027",
+    "date": "2027-04-05",
+    "endDate": "2027-05-10",
+    "city": "london",
+    "category": "concerts",
+    "title": "Olivia Rodrigo at The O2",
+    "summary": "UK-exclusive residency of 11 nights in April and May (5 April to 20 April, then 9 and 10 May). Evening crowds in Greenwich and busy Jubilee line services.",
+    "by": "the venue",
+    "source": {
+      "text": "Olivia Rodrigo 2027 (theo2.co.uk)",
+      "href": "https://www.theo2.co.uk/events/detail/olivia-rodrigo-2027"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "rsac-2027",
+    "date": "2027-04-05",
+    "endDate": "2027-04-08",
+    "city": "world",
+    "place": "Moscone Center, San Francisco, USA",
+    "category": "cyber",
+    "title": "RSAC 2027 Conference, San Francisco",
+    "summary": "One of the largest cyber security conferences, setting the year's vendor and policy agenda. Worth following announcements even if you do not travel.",
+    "by": "the organiser",
+    "source": {
+      "text": "RSAC Conference",
+      "href": "https://www.rsaconference.com/usa"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "mandatory-payrolling-bik-2027",
+    "date": "2027-04-06",
+    "city": "uk",
+    "category": "finance",
+    "title": "Mandatory payrolling of benefits in kind begins",
+    "summary": "Employers must report company cars and fuel, vans and fuel, and medical insurance through payroll, deducting tax and Class 1A NICs in real time. P11Ds are no longer needed for these benefits.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: Prepare for mandatory payrolling of benefits in kind",
+      "href": "https://www.gov.uk/guidance/prepare-for-mandatory-payrolling-of-benefits-in-kind"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "mtd-income-tax-30k-2027",
+    "date": "2027-04-06",
+    "city": "uk",
+    "category": "finance",
+    "title": "Making Tax Digital for Income Tax: £30,000 threshold",
+    "summary": "Sole traders and landlords with qualifying income over £30,000 in 2025 to 2026 must keep digital records and send quarterly updates using compatible software from this date.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: Find out if and when you need to use Making Tax Digital for Income Tax",
+      "href": "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "new-tax-year-2027-28-employer-nics",
+    "date": "2027-04-06",
+    "city": "uk",
+    "category": "finance",
+    "title": "New tax year: employer NICs threshold stays at £5,000",
+    "summary": "The 2027 to 2028 tax year starts. The employer National Insurance secondary threshold remains £5,000 a year, fixed until 5 April 2028, so update payroll software but expect no threshold change.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK policy paper: changes to the Class 1 NICs secondary threshold and rate",
+      "href": "https://www.gov.uk/government/publications/changes-to-the-class-1-national-insurance-contributions-secondary-threshold-the-secondary-class-1-national-insurance-contributions-rate-and-the-empl/changes-to-the-class-1-national-insurance-contributions-secondary-threshold-the-secondary-class-1-national-insurance-contributions-rate-and-the-empl"
+    },
+    "isEvent": false,
+    "icon": "calendar",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "masters-2027",
+    "date": "2027-04-08",
+    "endDate": "2027-04-11",
+    "city": "world",
+    "place": "Augusta, Georgia, USA",
+    "category": "sport",
+    "title": "The Masters",
+    "summary": "First men's golf major of the year at Augusta National. Evening UK viewing from Thursday to Sunday; a common hook for hospitality and client events.",
+    "by": "Augusta National Golf Club",
+    "source": {
+      "text": "Masters Tournament (masters.com), future dates: 2027 tournament week to Sunday 11 April",
+      "href": "https://www.masters.com/en_US/tournament/schedule/day1/index.html"
+    },
+    "isEvent": true,
+    "icon": "golf",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "grand-national-2027",
+    "date": "2027-04-10",
+    "city": "england",
+    "place": "Aintree, Liverpool",
+    "category": "sport",
+    "title": "Grand National",
+    "summary": "The Randox Grand National Festival runs 8 to 10 April, with the big race on Saturday. One of the most watched days in British sport; Liverpool hotels and transport sell out.",
+    "by": "the Jockey Club",
+    "source": {
+      "text": "The Grand National: about the event (thejockeyclub.co.uk)",
+      "href": "https://www.thejockeyclub.co.uk/the-grand-national/about-the-event/"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cyber-security-expo-bristol-2027",
+    "date": "2027-04-15",
+    "city": "bristol",
+    "category": "cyber",
+    "title": "Cyber Security Expo Bristol",
+    "summary": "One-day regional cyber security exhibition at Ashton Gate Stadium, aimed at IT and security leads in the South West. Free seminars and supplier meetings.",
+    "by": "the organiser",
+    "source": {
+      "text": "Cyber Security EXPO (SATOS Media)",
+      "href": "https://www.cybersecurityexpo.co.uk/"
+    },
+    "isEvent": true,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "oracle-cpu-2027-04",
+    "date": "2027-04-20",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Oracle Critical Patch Update (April)",
+    "summary": "Quarterly Oracle security release covering databases, Java, middleware and business apps. Schedule testing and deployment for the following weeks.",
+    "by": "Oracle",
+    "source": {
+      "text": "Oracle: Critical Patch Updates, Security Alerts and Bulletins",
+      "href": "https://www.oracle.com/security-alerts/"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "london-marathon-2027",
+    "date": "2027-04-24",
+    "endDate": "2027-04-25",
+    "city": "london",
+    "category": "sport",
+    "title": "TCS London Marathon Double",
+    "summary": "A one-off two-day marathon with around 100,000 runners on Saturday and Sunday. Road closures from Greenwich to Westminster on both days affect deliveries, travel and staffing.",
+    "by": "London Marathon Events",
+    "source": {
+      "text": "Announcing the 2027 TCS London Marathon Double",
+      "href": "https://www.londonmarathonevents.co.uk/london-marathon/article/announcing-2027-tcs-london-marathon-double-two-days-one-event-100000-people"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "the-security-event-2027",
+    "date": "2027-04-27",
+    "endDate": "2027-04-29",
+    "city": "birmingham",
+    "category": "cyber",
+    "title": "The Security Event, NEC Birmingham",
+    "summary": "Large UK security trade show, co-located with the National Cyber Security Show. Covers physical and cyber security, from installers to end users. Free for security professionals.",
+    "by": "the organiser",
+    "source": {
+      "text": "The Security Event",
+      "href": "https://www.thesecurityevent.co.uk/"
+    },
+    "isEvent": true,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "dtx-manchester-2027",
+    "date": "2027-04-28",
+    "endDate": "2027-04-29",
+    "city": "manchester",
+    "category": "fairs",
+    "title": "DTX Manchester, Manchester Central",
+    "summary": "Digital Transformation Expo, the flagship of Manchester Tech Week. Two days on IT strategy, cloud, data, AI and security for northern businesses.",
+    "by": "the organiser",
+    "source": {
+      "text": "DTX Manchester",
+      "href": "https://dtxevents.io/manchester"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "land-of-song-bocelli-2027",
+    "date": "2027-05-08",
+    "endDate": "2027-05-09",
+    "city": "cardiff",
+    "category": "concerts",
+    "title": "Land of Song Festival with Andrea Bocelli",
+    "summary": "Andrea Bocelli's first headline show in Wales on Saturday 8 May, then a mass choir event on Sunday 9 May at the Principality Stadium.",
+    "by": "the venue",
+    "source": {
+      "text": "Andrea Bocelli, Principality Stadium",
+      "href": "https://www.principalitystadium.wales/event/andrea-bocelli/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cyberuk-2027",
+    "date": "2027-05-11",
+    "endDate": "2027-05-13",
+    "city": "england",
+    "category": "cyber",
+    "title": "CYBERUK 2027, Liverpool",
+    "summary": "The NCSC's flagship conference brings government, industry and security leaders together in Liverpool. Sets the tone for UK cyber policy and guidance for the year.",
+    "by": "the NCSC",
+    "source": {
+      "text": "NCSC: CYBERUK",
+      "href": "https://www.ncsc.gov.uk/section/keep-up-to-date/cyberuk"
+    },
+    "isEvent": true,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "all-energy-2027",
+    "date": "2027-05-12",
+    "endDate": "2027-05-13",
+    "city": "glasgow",
+    "category": "fairs",
+    "title": "All-Energy, SEC Glasgow",
+    "summary": "The UK's largest low-carbon energy and renewables exhibition and conference. Busy dates for Glasgow venues and hotels.",
+    "by": "the organiser",
+    "source": {
+      "text": "All-Energy",
+      "href": "https://www.all-energy.co.uk/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "pga-championship-2027",
+    "date": "2027-05-20",
+    "endDate": "2027-05-23",
+    "city": "world",
+    "place": "Frisco, Texas, USA",
+    "category": "sport",
+    "title": "PGA Championship",
+    "summary": "Second men's golf major, at Fields Ranch East, PGA Frisco. Late-evening UK viewing over four days.",
+    "by": "the PGA of America",
+    "source": {
+      "text": "2027 PGA Championship (PGA of America media centre)",
+      "href": "https://www.pgamediacenter.com/events/2027-pga-championship"
+    },
+    "isEvent": true,
+    "icon": "golf",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "oasis-celtic-park-2027",
+    "date": "2027-05-21",
+    "endDate": "2027-05-29",
+    "city": "glasgow",
+    "category": "concerts",
+    "title": "Oasis at Celtic Park",
+    "summary": "Five sold-out stadium nights (21, 23, 25, 28 and 29 May). Expect east end road closures, packed trains and hotels full across Glasgow.",
+    "by": "Oasis (official site)",
+    "source": {
+      "text": "Oasis Live '27 dates (oasisinet.com)",
+      "href": "https://oasisinet.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "roland-garros-2027",
+    "date": "2027-05-23",
+    "endDate": "2027-06-06",
+    "city": "world",
+    "place": "Paris, France",
+    "category": "sport",
+    "title": "Roland-Garros",
+    "summary": "The French Open main draw, after opening week from 17 May. Daytime matches in a close time zone draw UK audiences during working hours.",
+    "by": "the French Tennis Federation (FFT)",
+    "source": {
+      "text": "Roland-Garros 2027, 17 May to 6 June (official site)",
+      "href": "https://www.rolandgarros.com/en-us/"
+    },
+    "isEvent": true,
+    "icon": "tennis",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "europa-league-final-2027",
+    "date": "2027-05-26",
+    "city": "world",
+    "place": "Frankfurt, Germany",
+    "category": "sport",
+    "title": "UEFA Europa League final",
+    "summary": "Wednesday evening final at Stadion Frankfurt. If a British club reaches it, expect a surge in travel bookings and packed screenings at home.",
+    "by": "UEFA",
+    "source": {
+      "text": "2027 UEFA Europa League final: Frankfurt",
+      "href": "https://www.uefa.com/uefaeuropaleague/news/02a6-20d7a0ce22a3-00fac1a69d7f-1000--2027-uefa-europa-league-final-frankfurt/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "p60-deadline-2027",
+    "date": "2027-05-31",
+    "city": "uk",
+    "category": "finance",
+    "title": "P60s due to employees",
+    "summary": "Employers must give a P60 for 2026 to 2027 to every employee on the payroll at 5 April 2027, on paper or electronically.",
+    "status": "expected",
+    "basis": "HMRC sets the P60 deadline as 31 May following the end of each tax year; GOV.UK states the date without a year.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: P45, P60 and P11D forms, P60",
+      "href": "https://www.gov.uk/paye-forms-p45-p60-p11d/p60"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "conference-league-final-2027",
+    "date": "2027-06-02",
+    "city": "world",
+    "place": "Istanbul, Türkiye",
+    "category": "sport",
+    "title": "UEFA Conference League final",
+    "summary": "Wednesday evening final at Beşiktaş Stadium. Matters if a British club gets through: travel demand and evening screenings.",
+    "by": "UEFA",
+    "source": {
+      "text": "2027 UEFA Conference League final: Istanbul",
+      "href": "https://www.uefa.com/uefaconferenceleague/news/02a6-20d7a01c1842-c736fd0f40c0-1000--2027-uefa-conference-league-final-istanbul/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "oasis-etihad-2027",
+    "date": "2027-06-04",
+    "endDate": "2027-06-26",
+    "city": "manchester",
+    "category": "concerts",
+    "title": "Oasis at the Etihad Stadium",
+    "summary": "An 11-night homecoming residency through June (4, 6, 8, 11, 12, 15, 18, 19, 22, 25, 26). A month of very high hotel, transport and hospitality demand in Manchester.",
+    "by": "Oasis (official site)",
+    "source": {
+      "text": "Oasis Live '27 dates (oasisinet.com)",
+      "href": "https://oasisinet.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "belsonic-2027",
+    "date": "2027-06-05",
+    "endDate": "2027-07-02",
+    "city": "belfast",
+    "category": "concerts",
+    "title": "Belsonic at Ormeau Park",
+    "summary": "Nine open-air nights, including Take That, Shania Twain, Dermot Kennedy and The Corrs. Busy evenings for south Belfast hospitality, taxis and hotels.",
+    "by": "the organiser",
+    "source": {
+      "text": "Belsonic 2027 line-up (belsonic.com)",
+      "href": "https://www.belsonic.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "champions-league-final-2027",
+    "date": "2027-06-05",
+    "city": "world",
+    "place": "Madrid, Spain",
+    "category": "sport",
+    "title": "UEFA Champions League final",
+    "summary": "Saturday night final at the Estadio Metropolitano. One of the most watched matches of the year; busy pubs and screenings across the UK.",
+    "by": "UEFA",
+    "source": {
+      "text": "2027 UEFA Champions League final: Estadio Metropolitano, Madrid",
+      "href": "https://www.uefa.com/uefachampionsleague/news/029d-1eb2d5faf53c-d67c9fed04fa-1000--2027-uefa-champions-league-final-estadio-metropolitano-madrid/"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "london-tech-week-2027",
+    "date": "2027-06-07",
+    "endDate": "2027-06-11",
+    "city": "london",
+    "category": "fairs",
+    "title": "London Tech Week",
+    "summary": "Expo and content stages at Olympia London on 7 to 9 June, with fringe events across the city until 11 June. Major gathering for UK tech, investors and government.",
+    "by": "the organiser",
+    "source": {
+      "text": "London Tech Week",
+      "href": "https://londontechweek.com/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "backstreet-boys-o2-june-2027",
+    "date": "2027-06-08",
+    "endDate": "2027-06-20",
+    "city": "london",
+    "category": "concerts",
+    "title": "Backstreet Boys at The O2 (June)",
+    "summary": "First run of a 20-night residency: ten shows between 8 and 20 June. A second run follows in August.",
+    "by": "the venue",
+    "source": {
+      "text": "Backstreet Boys 2027 (theo2.co.uk)",
+      "href": "https://www.theo2.co.uk/events/detail/backstreet-boys-2027"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "infosecurity-europe-2027",
+    "date": "2027-06-08",
+    "endDate": "2027-06-10",
+    "city": "london",
+    "category": "cyber",
+    "title": "Infosecurity Europe, ExCeL London",
+    "summary": "Europe's largest information security exhibition and conference. Three days of talks, vendor demos and networking for security and risk professionals.",
+    "by": "the organiser",
+    "source": {
+      "text": "Infosecurity Europe: Visit",
+      "href": "https://www.infosecurityeurope.com/en-gb/visit.html"
+    },
+    "isEvent": true,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "sam-fender-cardiff-2027",
+    "date": "2027-06-10",
+    "endDate": "2027-06-12",
+    "city": "cardiff",
+    "category": "concerts",
+    "title": "Sam Fender at the Principality Stadium",
+    "summary": "Two stadium nights (Thursday 10 and Saturday 12 June) on the Proper Massive Stadium Tour. Busy city-centre evenings and hotels.",
+    "by": "Sam Fender (official site)",
+    "source": {
+      "text": "Sam Fender tour dates (samfender.com)",
+      "href": "https://www.samfender.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "royal-ascot-2027",
+    "date": "2027-06-15",
+    "endDate": "2027-06-19",
+    "city": "england",
+    "place": "Ascot, Berkshire",
+    "category": "sport",
+    "title": "Royal Ascot",
+    "summary": "Five days of flat racing, Tuesday to Saturday. A peak week for corporate hospitality, hotels and travel west of London.",
+    "by": "Ascot Racecourse",
+    "source": {
+      "text": "Royal Ascot 2027, 15 to 19 June (ascot.com)",
+      "href": "https://www.ascot.com/royal-ascot"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "us-open-golf-2027",
+    "date": "2027-06-17",
+    "endDate": "2027-06-20",
+    "city": "world",
+    "place": "Pebble Beach, California, USA",
+    "category": "sport",
+    "title": "U.S. Open (golf)",
+    "summary": "Third men's major at Pebble Beach Golf Links. West Coast timing means late-night UK viewing.",
+    "by": "the USGA",
+    "source": {
+      "text": "2027 U.S. Open, June 17 to 20, Pebble Beach Golf Links (usopen.com)",
+      "href": "https://www.usopen.com/2027/tickets.html"
+    },
+    "isEvent": true,
+    "icon": "golf",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "sam-fender-wembley-2027",
+    "date": "2027-06-18",
+    "endDate": "2027-09-02",
+    "city": "london",
+    "category": "concerts",
+    "title": "Sam Fender at Wembley Stadium",
+    "summary": "Three stadium nights: Friday 18 and Sunday 20 June, plus Thursday 2 September. Not a continuous run; each night brings around 90,000 people to Wembley.",
+    "by": "the venue",
+    "source": {
+      "text": "Sam Fender, Proper Massive Stadium Tour 27 (Wembley Stadium)",
+      "href": "https://help.wembleystadium.com/support/solutions/articles/7000101366-sam-fender-proper-massive-stadium-tour-27-friday-18-june-sunday-20-june-thursday-2-september-2"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "u2-tottenham-2027",
+    "date": "2027-06-18",
+    "endDate": "2027-06-25",
+    "city": "london",
+    "category": "concerts",
+    "title": "U2 at Tottenham Hotspur Stadium",
+    "summary": "Four sold-out stadium nights (18, 19, 22 and 25 June), U2's first stadium tour since 2019. Heavy demand on north London transport and hotels.",
+    "by": "U2 (official site)",
+    "source": {
+      "text": "U2 tour dates (u2.com)",
+      "href": "https://www.u2.com/tour"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "blackweir-live-2027",
+    "date": "2027-06-19",
+    "endDate": "2027-06-29",
+    "city": "cardiff",
+    "category": "concerts",
+    "title": "Blackweir Live in Bute Park",
+    "summary": "Open-air shows at Blackweir Fields: Manic Street Preachers, Alex Warren, Shania Twain, Muse and Fontaines D.C. Busy evenings around the castle and city centre.",
+    "by": "the organiser",
+    "source": {
+      "text": "Blackweir Live 2027 line-up",
+      "href": "https://www.blackweirlive.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "bst-hyde-park-2027",
+    "date": "2027-06-24",
+    "endDate": "2027-07-11",
+    "city": "london",
+    "category": "concerts",
+    "title": "BST Hyde Park",
+    "summary": "Headline shows from Bon Jovi, Muse, The Strokes, Billie Eilish, Céline Dion and RAYE. Large evening crowds in central London across several weeks.",
+    "by": "the organiser",
+    "source": {
+      "text": "BST Hyde Park 2027 line-up",
+      "href": "https://www.bst-hydepark.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "womens-world-cup-2027",
+    "date": "2027-06-24",
+    "endDate": "2027-07-25",
+    "city": "world",
+    "place": "Brazil (final in Rio de Janeiro)",
+    "category": "sport",
+    "title": "FIFA Women's World Cup",
+    "summary": "A month-long tournament in Brazil, opener and final at the Maracanã. Evening kick-offs in UK time; big audiences if the home nations qualify.",
+    "by": "FIFA",
+    "source": {
+      "text": "FIFA Women's World Cup Brazil 2027 dates confirmed",
+      "href": "https://inside.fifa.com/media-releases/fifa-womens-world-cup-brazil-2027-dates-confirmed"
+    },
+    "isEvent": true,
+    "icon": "football",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "roundhay-festival-2027",
+    "date": "2027-06-26",
+    "endDate": "2027-06-27",
+    "city": "leeds",
+    "category": "concerts",
+    "title": "Roundhay Festival",
+    "summary": "The Strokes (Saturday 26 June) and Muse (Sunday 27 June) headline Roundhay Park. Big crowds for north Leeds roads, buses and hotels.",
+    "by": "the organiser",
+    "source": {
+      "text": "Roundhay Festival 2027",
+      "href": "https://www.roundhayfestival.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "wimbledon-2027",
+    "date": "2027-06-28",
+    "endDate": "2027-07-11",
+    "city": "london",
+    "category": "sport",
+    "title": "Wimbledon",
+    "summary": "The 150th anniversary Championships. Two weeks of crowds in south-west London, daytime viewing in offices and strong demand for hotels and hospitality.",
+    "by": "the All England Club",
+    "source": {
+      "text": "Dates for future Championships (wimbledon.com)",
+      "href": "https://www.wimbledon.com/en_GB/the_championships/dates"
+    },
+    "isEvent": true,
+    "icon": "tennis",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "british-grand-prix-2027",
+    "date": "2027-07-02",
+    "endDate": "2027-07-04",
+    "city": "england",
+    "place": "Silverstone, Northamptonshire",
+    "category": "sport",
+    "title": "British Grand Prix",
+    "summary": "A Sprint weekend at Silverstone, race on Sunday 4 July. Huge crowds strain roads and hotels across the Midlands; the same weekend as Wimbledon and the Tour de France in Britain.",
+    "by": "Silverstone",
+    "source": {
+      "text": "Silverstone to deliver F1 Sprint action at the 2027 British Grand Prix",
+      "href": "https://www.silverstone.co.uk/news/silverstone-deliver-f1-sprint-action-2027-british-grand-prix"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tour-de-france-edinburgh-2027",
+    "date": "2027-07-02",
+    "city": "edinburgh",
+    "category": "sport",
+    "title": "Tour de France starts in Edinburgh",
+    "summary": "First Grand Départ in Scotland: stage 1 runs Edinburgh to Carlisle. Expect road closures, big crowds and full hotels in and around the capital.",
+    "by": "Grand Départ Great Britain",
+    "source": {
+      "text": "Tour de France 2027 routes (letourgb.com)",
+      "href": "https://www.letourgb.com/tdfroutes/"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "slipknot-wembley-2027",
+    "date": "2027-07-03",
+    "city": "london",
+    "category": "concerts",
+    "title": "Slipknot at Wembley Stadium",
+    "summary": "The band's first Wembley Stadium show and only UK date of the tour. Falls on a weekend already busy with Wimbledon and BST Hyde Park.",
+    "by": "the venue",
+    "source": {
+      "text": "Slipknot (sic)est Stadium Tour, Saturday 3 July 2027 (Wembley Stadium)",
+      "href": "https://help.wembleystadium.com/support/solutions/articles/7000101077-slipknot-sic-est-stadium-tour-saturday-3-july-2027"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tour-de-france-liverpool-2027",
+    "date": "2027-07-03",
+    "city": "england",
+    "place": "Keswick to Liverpool",
+    "category": "sport",
+    "title": "Tour de France stage 2",
+    "summary": "Stage 2 runs from Keswick through Cumbria and Lancashire to a finish on The Strand in Liverpool. Road closures and roadside crowds all day.",
+    "by": "Grand Départ Great Britain",
+    "source": {
+      "text": "Tour de France 2027 routes (letourgb.com)",
+      "href": "https://www.letourgb.com/tdfroutes/"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tour-de-france-cardiff-2027",
+    "date": "2027-07-04",
+    "city": "cardiff",
+    "category": "sport",
+    "title": "Tour de France finishes in Cardiff",
+    "summary": "Stage 3 runs from Welshpool to a finish in Cardiff, closing the British opening. Expect road closures and big crowds in the city centre.",
+    "by": "Grand Départ Great Britain",
+    "source": {
+      "text": "Tour de France 2027 routes (letourgb.com)",
+      "href": "https://www.letourgb.com/tdfroutes/"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "p11d-p11db-deadline-2027",
+    "date": "2027-07-06",
+    "city": "uk",
+    "category": "finance",
+    "title": "P11D and P11D(b) deadline",
+    "summary": "Report 2026 to 2027 expenses and benefits to HMRC and give employees their copies. A P11D(b) is still needed for Class 1A even where benefits were payrolled.",
+    "status": "expected",
+    "basis": "HMRC sets the deadline as 6 July following the end of each tax year; GOV.UK states the date without a year.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: Expenses and benefits for employers, deadlines",
+      "href": "https://www.gov.uk/employer-reporting-expenses-benefits/deadlines"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "sam-fender-murrayfield-2027",
+    "date": "2027-07-08",
+    "endDate": "2027-07-10",
+    "city": "edinburgh",
+    "category": "concerts",
+    "title": "Sam Fender at Murrayfield",
+    "summary": "Two stadium nights (Thursday 8 and Saturday 10 July). Busy west Edinburgh trams, roads and hotels.",
+    "by": "Sam Fender (official site)",
+    "source": {
+      "text": "Sam Fender tour dates (samfender.com)",
+      "href": "https://www.samfender.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "invictus-games-birmingham-2027",
+    "date": "2027-07-10",
+    "endDate": "2027-07-17",
+    "city": "birmingham",
+    "category": "sport",
+    "title": "Invictus Games Birmingham",
+    "summary": "An international adaptive multi-sport event centred on the NEC, with swimming at Sandwell. A week of visiting teams, families and media in the West Midlands.",
+    "by": "the Invictus Games Foundation",
+    "source": {
+      "text": "Invictus Games Birmingham 2027 dates confirmed",
+      "href": "https://www.invictusgamesfoundation.org/news/invictus-games-birmingham-2027-dates-confirmed"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "the-open-2027",
+    "date": "2027-07-11",
+    "endDate": "2027-07-18",
+    "city": "scotland",
+    "place": "St Andrews, Fife",
+    "category": "sport",
+    "title": "The 155th Open",
+    "summary": "The Open returns to the Old Course. Championship rounds run Thursday 15 to Sunday 18 July; St Andrews and Fife hotels book out for the whole week.",
+    "by": "The R&A",
+    "source": {
+      "text": "The 155th Open will be played at St Andrews from 11 to 18 July 2027",
+      "href": "https://www.theopen.com/latest/st-andrews-host-in-2027"
+    },
+    "isEvent": true,
+    "icon": "golf",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "noah-kahan-hampden-2027",
+    "date": "2027-07-13",
+    "city": "glasgow",
+    "category": "concerts",
+    "title": "Noah Kahan at Hampden Park",
+    "summary": "Opening night of his UK and Ireland stadium dates, on a Tuesday. South side road closures and busy evening transport.",
+    "by": "the venue",
+    "source": {
+      "text": "Noah Kahan (hampdenpark.co.uk)",
+      "href": "https://www.hampdenpark.co.uk/whats-on/noah-kahan.html"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "sam-fender-etihad-2027",
+    "date": "2027-07-15",
+    "endDate": "2027-07-17",
+    "city": "manchester",
+    "category": "concerts",
+    "title": "Sam Fender at the Etihad Stadium",
+    "summary": "Two stadium nights (Thursday 15 and Saturday 17 July). East Manchester road closures and high hotel demand.",
+    "by": "Sam Fender (official site)",
+    "source": {
+      "text": "Sam Fender tour dates (samfender.com)",
+      "href": "https://www.samfender.com/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "oracle-cpu-2027-07",
+    "date": "2027-07-20",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Oracle Critical Patch Update (July)",
+    "summary": "Quarterly Oracle security release covering databases, Java, middleware and business apps. Check Java runtimes on staff devices too.",
+    "by": "Oracle",
+    "source": {
+      "text": "Oracle: Critical Patch Updates, Security Alerts and Bulletins",
+      "href": "https://www.oracle.com/security-alerts/"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "class-1a-nics-payment-2027",
+    "date": "2027-07-22",
+    "city": "uk",
+    "category": "finance",
+    "title": "Class 1A National Insurance payment due",
+    "summary": "Pay Class 1A NICs on 2026 to 2027 benefits in kind by 22 July if paying electronically (19 July by cheque). Late payment attracts interest and penalties.",
+    "status": "expected",
+    "basis": "HMRC sets the deadline as 22 July (19 July by cheque) following the end of each tax year; GOV.UK states the date without a year.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: Expenses and benefits for employers, deadlines",
+      "href": "https://www.gov.uk/employer-reporting-expenses-benefits/deadlines"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "noah-kahan-wembley-2027",
+    "date": "2027-07-23",
+    "endDate": "2027-07-25",
+    "city": "london",
+    "category": "concerts",
+    "title": "Noah Kahan at Wembley Stadium",
+    "summary": "Three stadium nights, Friday to Sunday. A weekend of heavy demand on Wembley Park transport and north-west London hotels.",
+    "by": "the venue",
+    "source": {
+      "text": "Noah Kahan, The Last of the Bugs World Tour (Wembley Stadium)",
+      "href": "https://wembleystadium.com/events/2027/Noah-Kahan"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "aig-womens-open-2027",
+    "date": "2027-07-28",
+    "endDate": "2027-08-01",
+    "city": "england",
+    "place": "Royal St George's, Sandwich, Kent",
+    "category": "sport",
+    "title": "AIG Women's Open",
+    "summary": "The women's golf major visits Royal St George's for the first time. A busy week for east Kent accommodation and travel.",
+    "by": "The R&A",
+    "source": {
+      "text": "Royal St George's 2027 (aigwomensopen.com)",
+      "href": "https://www.aigwomensopen.com/royal-st-georges-2027"
+    },
+    "isEvent": true,
+    "icon": "golf",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tour-de-france-femmes-leeds-2027",
+    "date": "2027-07-30",
+    "city": "leeds",
+    "category": "sport",
+    "title": "Tour de France Femmes starts in Leeds",
+    "summary": "Stage 1 of the women's Tour sets off from the Headrow in Leeds and finishes in Manchester. Road closures and crowds across West Yorkshire and the Pennines.",
+    "by": "UK Sport and Leeds City Council",
+    "source": {
+      "text": "UK Sport: Tour de France Femmes 2027 stages, Leeds start on Friday 30 July",
+      "href": "https://www.uksport.gov.uk/news/2026/04/20/london-will-host-the-first-ever-tour-de-france-femmes-avec-zwift-team-time-trial"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "black-hat-usa-2027",
+    "date": "2027-07-31",
+    "endDate": "2027-08-05",
+    "city": "world",
+    "place": "Mandalay Bay Convention Center, Las Vegas, USA",
+    "category": "cyber",
+    "title": "Black Hat USA 2027, Las Vegas",
+    "summary": "Major security research conference. New attack techniques disclosed here often lead to urgent vendor patches in August, so watch for updates afterwards.",
+    "by": "the organiser",
+    "source": {
+      "text": "Black Hat: upcoming events",
+      "href": "https://www.blackhat.com/upcoming.html"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "self-assessment-second-payment-on-account-2027",
+    "date": "2027-07-31",
+    "city": "uk",
+    "category": "finance",
+    "title": "Second Self Assessment payment on account",
+    "summary": "Directors and sole traders who pay on account owe their second 2026 to 2027 instalment. 31 July 2027 is a Saturday, so allow time for the payment to clear.",
+    "status": "expected",
+    "basis": "GOV.UK gives 31 July as the usual deadline for the second payment on account each year, without stating the year.",
+    "by": "HMRC",
+    "source": {
+      "text": "GOV.UK: Self Assessment tax returns, deadlines",
+      "href": "https://www.gov.uk/self-assessment-tax-returns/deadlines"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tour-de-france-femmes-manchester-2027",
+    "date": "2027-07-31",
+    "city": "manchester",
+    "category": "sport",
+    "title": "Tour de France Femmes: Manchester to Sheffield",
+    "summary": "Stage 2 starts in Manchester and crosses the Peak District to Sheffield, a day after the stage 1 finish in the city. Expect road closures on both days.",
+    "by": "UK Sport",
+    "source": {
+      "text": "UK Sport: stage two Manchester to Sheffield, Saturday 31 July",
+      "href": "https://www.uksport.gov.uk/news/2026/04/20/london-will-host-the-first-ever-tour-de-france-femmes-avec-zwift-team-time-trial"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tour-de-france-femmes-london-2027",
+    "date": "2027-08-01",
+    "city": "london",
+    "category": "sport",
+    "title": "Tour de France Femmes: London time trial",
+    "summary": "An 18km team time trial through central London finishing on The Mall, the first in the race's history. Plan for Sunday road closures in Westminster.",
+    "by": "UK Sport",
+    "source": {
+      "text": "UK Sport: London will host the first Tour de France Femmes team time trial",
+      "href": "https://www.uksport.gov.uk/news/2026/04/20/london-will-host-the-first-ever-tour-de-france-femmes-avec-zwift-team-time-trial"
+    },
+    "isEvent": true,
+    "icon": "trophy",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "backstreet-boys-o2-august-2027",
+    "date": "2027-08-04",
+    "endDate": "2027-08-17",
+    "city": "london",
+    "category": "concerts",
+    "title": "Backstreet Boys at The O2 (August)",
+    "summary": "Second run of the residency: ten shows between 4 and 17 August. Evening crowds in Greenwich during the summer holidays.",
+    "by": "the venue",
+    "source": {
+      "text": "Backstreet Boys 2027 (theo2.co.uk)",
+      "href": "https://www.theo2.co.uk/events/detail/backstreet-boys-2027"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "def-con-35-2027",
+    "date": "2027-08-05",
+    "endDate": "2027-08-08",
+    "city": "world",
+    "place": "Las Vegas Convention Center, Las Vegas, USA",
+    "category": "cyber",
+    "title": "DEF CON 35, Las Vegas",
+    "summary": "The largest hacker convention, straight after Black Hat. Research shown here regularly makes headlines, so expect a busy patching month.",
+    "by": "the organiser",
+    "source": {
+      "text": "DEF CON",
+      "href": "https://defcon.org/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "edinburgh-festival-fringe-2027",
+    "date": "2027-08-06",
+    "endDate": "2027-08-30",
+    "city": "edinburgh",
+    "category": "fairs",
+    "title": "Edinburgh Festival Fringe (80th edition)",
+    "summary": "The world's largest arts festival fills Edinburgh for most of August. Book travel and hotels early and expect busy streets and slower meetings in the city centre.",
+    "by": "the organiser",
+    "source": {
+      "text": "Edinburgh Festival Fringe",
+      "href": "https://www.edfringe.com/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "harry-styles-wembley-2027",
+    "date": "2027-08-25",
+    "endDate": "2027-08-28",
+    "city": "london",
+    "category": "concerts",
+    "title": "Harry Styles at Wembley Stadium",
+    "summary": "Three sold-out nights (25, 27 and 28 August) closing the Together, Together tour, around the August bank holiday weekend.",
+    "by": "the venue",
+    "source": {
+      "text": "Harry Styles, Together, Together, 25, 27 and 28 August 2027 (Wembley Stadium)",
+      "href": "https://help.wembleystadium.com/support/solutions/articles/7000100868-harry-styles-together-together-25-27-28-august-2027"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "leeds-festival-2027",
+    "date": "2027-08-26",
+    "endDate": "2027-08-29",
+    "city": "leeds",
+    "place": "Bramham Park",
+    "category": "concerts",
+    "title": "Leeds Festival",
+    "summary": "Four-day festival at Bramham Park over the August bank holiday weekend, with campers arriving from Wednesday. Heavy traffic on the A1(M) and busy Leeds rail stations.",
+    "by": "the organiser",
+    "source": {
+      "text": "Leeds Festival: the essentials",
+      "href": "https://www.leedsfestival.com/info"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "us-open-tennis-2027",
+    "date": "2027-08-29",
+    "endDate": "2027-09-12",
+    "city": "world",
+    "place": "New York, USA",
+    "category": "sport",
+    "title": "US Open (tennis)",
+    "summary": "Final tennis Grand Slam of the year. Evening and late-night UK viewing over two weeks.",
+    "by": "the USTA",
+    "source": {
+      "text": "2027 US Open tournament dates: Main Draw, Fan Week and more",
+      "href": "https://www.usopen.org/en_US/news/articles/2026-12-10/2027_us_open_tournament_dates_main_draw_fan_week_and_more.html"
+    },
+    "isEvent": true,
+    "icon": "tennis",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "foo-fighters-wembley-2027",
+    "date": "2027-09-09",
+    "endDate": "2027-09-11",
+    "city": "london",
+    "category": "concerts",
+    "title": "Foo Fighters at Wembley Stadium",
+    "summary": "Two stadium nights (Thursday 9 and Saturday 11 September) on the Take Cover Tour.",
+    "by": "the venue",
+    "source": {
+      "text": "Foo Fighters, Take Cover Tour, 9 and 11 September 2027 (Wembley Stadium)",
+      "href": "https://help.wembleystadium.com/support/solutions/articles/7000101833-foo-fighters-take-cover-tour-thursday-9-saturday-11-september-2027"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "foo-fighters-murrayfield-2027",
+    "date": "2027-09-16",
+    "city": "edinburgh",
+    "category": "concerts",
+    "title": "Foo Fighters at Murrayfield",
+    "summary": "Thursday stadium show, the band's only Scottish date of 2027. Busy evening for west Edinburgh transport and hotels.",
+    "by": "the venue",
+    "source": {
+      "text": "Scottish Rugby: Foo Fighters to play at Scottish Gas Murrayfield",
+      "href": "https://scottishrugby.org/news-and-features/foo-fighters-to-play-at-scottish-gas-murrayfield/"
+    },
+    "isEvent": true,
+    "icon": "music",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "ryder-cup-2027",
+    "date": "2027-09-17",
+    "endDate": "2027-09-19",
+    "city": "world",
+    "place": "Adare Manor, Limerick, Ireland",
+    "category": "sport",
+    "title": "Ryder Cup",
+    "summary": "Europe v USA in the centenary edition, match days Friday to Sunday after practice days from 14 September. Same time zone as the UK, so huge daytime audiences.",
+    "by": "Ryder Cup Europe",
+    "source": {
+      "text": "Ryder Cup 2027, Adare Manor (rydercup.com)",
+      "href": "https://www.rydercup.com/2027"
+    },
+    "isEvent": true,
+    "icon": "golf",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "big-data-ldn-2027",
+    "date": "2027-09-22",
+    "endDate": "2027-09-23",
+    "city": "london",
+    "category": "fairs",
+    "title": "Big Data LDN, Olympia London",
+    "summary": "Free two-day data, analytics and AI conference and exhibition. Strong on data governance and data protection topics alongside the technology.",
+    "by": "the organiser",
+    "source": {
+      "text": "Big Data LDN",
+      "href": "https://www.bigdataldn.com/"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cisco-ios-xe-bundle-2027-09",
+    "date": "2027-09-22",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Cisco IOS and IOS XE security bundle (September)",
+    "summary": "Cisco's second batch of IOS and IOS XE security advisories for the year, published 16:00 GMT. Review affected routers and switches and plan updates.",
+    "status": "expected",
+    "basis": "Cisco's Security Vulnerability Policy fixes IOS and IOS XE bundles on the fourth Wednesday of March and September; 22 September 2027 is that Wednesday.",
+    "by": "Cisco",
+    "source": {
+      "text": "Cisco Security Vulnerability Policy",
+      "href": "https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "cybersecurity-awareness-month-2027",
+    "date": "2027-10-01",
+    "endDate": "2027-10-31",
+    "city": "world",
+    "place": "Europe and USA",
+    "category": "cyber",
+    "title": "Cybersecurity Awareness Month",
+    "summary": "October is European Cybersecurity Month and US Cybersecurity Awareness Month. A ready-made hook for staff training, phishing drills and a password and MFA check.",
+    "status": "expected",
+    "basis": "ENISA and the European Commission run European Cybersecurity Month every October; CISA marks Cybersecurity Awareness Month every October. 2027 materials not yet published.",
+    "by": "ENISA",
+    "source": {
+      "text": "ENISA: European Cybersecurity Month",
+      "href": "https://www.enisa.europa.eu/topics/cyber-hygiene/european-cybersecurity-month/"
+    },
+    "isEvent": false,
+    "icon": "calendar",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "rugby-world-cup-2027",
+    "date": "2027-10-01",
+    "endDate": "2027-11-13",
+    "city": "world",
+    "place": "Australia (final in Sydney)",
+    "category": "sport",
+    "title": "Rugby World Cup",
+    "summary": "Men's Rugby World Cup in Australia, final on 13 November. Many matches fall in the UK morning, which shapes pub trade and staff attention.",
+    "by": "World Rugby",
+    "source": {
+      "text": "Men's Rugby World Cup 2027 schedule revealed",
+      "href": "https://www.world.rugby/news/1020949/mens-rugby-world-cup-2027-schedule-revealed-with-first-tickets-available-from-18-february"
+    },
+    "isEvent": true,
+    "icon": "rugby",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "sql-server-2017-end-of-support-2027",
+    "date": "2027-10-12",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "SQL Server 2017 reaches end of support",
+    "summary": "Microsoft ends security updates for SQL Server 2017; Windows 11 Enterprise 24H2 servicing ends the same day. Inventory databases now and plan upgrades.",
+    "by": "Microsoft",
+    "source": {
+      "text": "Microsoft Learn: Ending Support in 2027",
+      "href": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "oracle-cpu-2027-10",
+    "date": "2027-10-19",
+    "city": "world",
+    "place": "Worldwide",
+    "category": "cyber",
+    "title": "Oracle Critical Patch Update (October)",
+    "summary": "Final quarterly Oracle security release of 2027, covering databases, Java, middleware and business apps. Book the patch window early.",
+    "status": "expected",
+    "basis": "Oracle releases Critical Patch Updates on the third Tuesday of January, April, July and October; 19 October 2027 is the third Tuesday.",
+    "by": "Oracle",
+    "source": {
+      "text": "Oracle: Critical Patch Updates, Security Alerts and Bulletins",
+      "href": "https://www.oracle.com/security-alerts/"
+    },
+    "isEvent": false,
+    "icon": "shield",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "dtx-london-2027",
+    "date": "2027-11-03",
+    "endDate": "2027-11-04",
+    "city": "london",
+    "category": "fairs",
+    "title": "The Enterprise Tech Show by DTX, London",
+    "summary": "DTX London moves to the Old Truman Brewery under a new name. Two days on enterprise IT, digital transformation, AI and security, co-located with UCX.",
+    "by": "the organiser",
+    "source": {
+      "text": "DTX London",
+      "href": "https://dtxevents.io/london"
+    },
+    "isEvent": true,
+    "icon": "fair",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "eu-cra-main-obligations-2027",
+    "date": "2027-12-11",
+    "city": "world",
+    "place": "European Union",
+    "category": "cyber",
+    "title": "EU Cyber Resilience Act: main requirements apply",
+    "summary": "Products with digital elements sold in the EU must meet the CRA's security requirements, including secure design and security updates. UK makers selling into the EU must comply.",
+    "by": "ENISA",
+    "source": {
+      "text": "ENISA: The CRA Single Reporting Platform is launched",
+      "href": "https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched"
+    },
+    "isEvent": false,
+    "icon": "document",
+    "verified": "2026-12-16"
+  }
+]

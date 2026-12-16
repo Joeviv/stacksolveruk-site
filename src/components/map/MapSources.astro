@@ -1,0 +1,51 @@
+---
+// Where every map figure comes from, with the Open Government Licence attribution and the Ordnance Survey notice
+// that the ONS boundaries require.
+import { CPI, DATA_GENERATED, INDICATORS, MAP, dayText, periodText } from '../../data/map';
+const year = DATA_GENERATED.slice(0, 4);
+---
+
+<section class="bg-white dark:bg-black border-t border-zinc-200 dark:border-zinc-800" aria-labelledby="map-sources">
+  <div class="max-w-5xl mx-auto px-6 lg:px-8 py-12 text-zinc-700 dark:text-zinc-300">
+    <p class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400">Sources</p>
+    <h2 id="map-sources" class="mt-2 text-2xl font-bold text-zinc-900 dark:text-white">Where each figure comes from</h2>
+    <p class="mt-3 text-sm">
+      Data retrieved on {dayText(DATA_GENERATED)}. Every figure comes from an official file, with no models or estimates of our own
+      (the share of micro enterprises is a simple ratio of two official counts). Monthly figures are refreshed each month and annual
+      ones when the source publishes them.
+    </p>
+    <ul class="mt-5 space-y-2 text-sm list-disc pl-5">
+      {
+        INDICATORS.map((i) => (
+          <li>
+            <strong class="text-zinc-900 dark:text-white">{i.name}</strong> · {periodText(i.period)} ·{' '}
+            <a class="underline hover:text-olive-600" href={i.source.href} rel="noopener noreferrer">{i.source.text}</a>
+            {i.source.dataset && <> ({i.source.dataset})</>} ·{' '}
+            <a class="underline hover:text-olive-600" href={i.file} rel="noopener noreferrer">data file</a>
+            {i.published && <> · published {dayText(i.published)}</>}
+          </li>
+        ))
+      }
+      <li>
+        <strong class="text-zinc-900 dark:text-white">{CPI.name}</strong> · {CPI.period} ·{' '}
+        <a class="underline hover:text-olive-600" href={CPI.source.href} rel="noopener noreferrer">{CPI.source.text}</a> · published {dayText(CPI.published)}
+        {CPI.next && <> · next release {CPI.next}</>}
+      </li>
+      <li>
+        <strong class="text-zinc-900 dark:text-white">Boundaries</strong> · {MAP.boundaries.name}, simplified for the web ·{' '}
+        <a class="underline hover:text-olive-600" href={MAP.boundaries.portal} rel="noopener noreferrer">ONS Open Geography Portal</a>
+      </li>
+      <li>
+        <strong class="text-zinc-900 dark:text-white">Country outlines</strong> in the Europe row · Natural Earth (public domain)
+      </li>
+    </ul>
+    <p class="mt-5 text-sm">
+      Source: Office for National Statistics, licensed under the{' '}
+      <a class="underline hover:text-olive-600" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener noreferrer license">Open Government Licence v3.0</a>.
+      Contains OS data © Crown copyright and database right {year}.
+    </p>
+    <p class="mt-3 text-sm text-zinc-500">
+      Reference information only: check the figure at the source before you make a decision. Regional figures for Europe will follow.
+    </p>
+  </div>
+</section>

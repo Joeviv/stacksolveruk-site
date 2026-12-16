@@ -1,0 +1,30 @@
+{
+  "updated": "2026-12-16",
+  "items": [
+    {
+      "id": "cve-ytd",
+      "value": 123198,
+      "previous": 47459,
+      "change": 159.6,
+      "label": "CVEs published this year, against the same dates last year",
+      "period": "1 January to 2026-12-16 (2026 vs 2025)",
+      "source": {
+        "text": "NIST National Vulnerability Database",
+        "href": "https://nvd.nist.gov/vuln/search"
+      }
+    },
+    {
+      "id": "kev-ytd",
+      "value": 344,
+      "previous": 239,
+      "change": 43.9,
+      "total": 1828,
+      "label": "vulnerabilities confirmed as exploited in attacks, added this year",
+      "period": "1 January to 2026-12-16; catalogue version 2026.12.15 (2026-12-15)",
+      "source": {
+        "text": "CISA Known Exploited Vulnerabilities catalogue",
+        "href": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+// /data/uk/colour/<indicator>/: the same map coloured by one indicator (a page per indicator, no JavaScript).
+import Layout from '../../../../layouts/Layout.astro';
+import MapView from '../../../../components/map/MapView.astro';
+import { COLOURABLE, type Indicator } from '../../../../data/map';
+
+export function getStaticPaths() {
+  return COLOURABLE.map((indicator) => ({ params: { indicator: indicator.id }, props: { indicator } }));
+}
+const { indicator } = Astro.props as { indicator: Indicator };
+---
+
+<Layout
+  title={`${indicator.name} by UK nation and region | StackSolver UK`}
+  description={`${indicator.name} across the 12 UK nations and regions, from official ONS data, with source and date.`}
+>
+  <MapView indicator={indicator} />
+</Layout>

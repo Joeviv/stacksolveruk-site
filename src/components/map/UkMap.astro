@@ -1,0 +1,105 @@
+---
+// The UK by nation and region (ITL1) as SVG, with no JavaScript. Each region is a link to its page.
+// Colours go by class (q1…q5), never in style attributes.
+import { MAP, classOf, format, formatShort, regionPath, type Indicator } from '../../data/map';
+
+interface Props {
+  indicator?: Indicator; // colour the map by this indicator
+  current?: string; // slug of the highlighted region (on its page)
+  title?: string;
+}
+const { indicator, current, title = 'Map of the United Kingdom by nation and region' } = Astro.props;
+const id = `ukmap-${current ?? indicator?.id ?? 'base'}`;
+const label = (name: string, code: string) => (indicator ? `${name}: ${format(indicator, indicator.values[code])}` : name);
+---
+
+<svg
+  class:list={['ukmap', { 'ukmap--colour': indicator, 'ukmap--focus': current }]}
+  viewBox={`0 0 ${MAP.canvas.w} ${MAP.canvas.h}`}
+  role="group"
+  aria-labelledby={`${id}-title`}
+>
+  <title id={`${id}-title`}>{title}</title>
+  <g>
+    {
+      MAP.regions.map((r) => (
+        <a href={regionPath(r)} class:list={['ukmap__link', { 'ukmap__link--current': r.slug === current }]} aria-current={r.slug === current ? 'page' : undefined}>
+          <title>{label(r.name, r.code)}</title>
+          <path class:list={['ukmap__region', indicator && classOf(indicator, r.code)]} d={r.d} fill-rule="evenodd" />
+        </a>
+      ))
+    }
+  </g>
+  {
+    indicator && (
+      <g class="ukmap__values" aria-hidden="true">
+        {MAP.regions
+          .filter((r) => r.code in indicator.values)
+          .map((r) => (
+            <text class="ukmap__value" x={r.label.x} y={r.label.y + 4}>
+              {formatShort(indicator, indicator.values[r.code])}
+            </text>
+          ))}
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .ukmap {
+    display: block;
+    width: 100%;
+    max-height: 78vh;
+    height: auto;
+    overflow: visible;
+  }
+  .ukmap__region {
+    fill: rgb(255 255 255 / 0.13);
+    stroke: rgb(255 255 255 / 0.6);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition: fill 0.15s ease;
+  }
+  .ukmap__link:hover .ukmap__region,
+  .ukmap__link:focus-visible .ukmap__region {
+    fill: rgb(155 184 74 / 0.6);
+    stroke: #ffffff;
+  }
+  .ukmap__link:focus-visible {
+    outline: none;
+  }
+  .ukmap__link--current .ukmap__region {
+    fill: rgb(155 184 74 / 0.85);
+    stroke: #ffffff;
+    stroke-width: 1.6;
+  }
+  .ukmap--focus .ukmap__link:not(.ukmap__link--current) .ukmap__region {
+    fill: rgb(255 255 255 / 0.07);
+    stroke: rgb(255 255 255 / 0.3);
+  }
+  .ukmap--colour .q0 { fill: rgb(255 255 255 / 0.04); stroke-dasharray: 2 2; }
+  .ukmap--colour .q1 { fill: rgb(155 184 74 / 0.12); }
+  .ukmap--colour .q2 { fill: rgb(155 184 74 / 0.28); }
+  .ukmap--colour .q3 { fill: rgb(155 184 74 / 0.46); }
+  .ukmap--colour .q4 { fill: rgb(155 184 74 / 0.66); }
+  .ukmap--colour .q5 { fill: rgb(155 184 74 / 0.9); }
+  .ukmap--colour .ukmap__link:hover .ukmap__region,
+  .ukmap--colour .ukmap__link:focus-visible .ukmap__region {
+    fill: rgb(255 255 255 / 0.7);
+  }
+  .ukmap__values {
+    pointer-events: none;
+  }
+  .ukmap__value {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-anchor: middle;
+    fill: rgb(255 255 255 / 0.95);
+    stroke: rgb(10 14 9 / 0.6);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+</style>

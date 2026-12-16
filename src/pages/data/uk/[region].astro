@@ -1,0 +1,151 @@
+---
+// /data/uk/<region>/: one nation or region with every indicator, its UK rank, source and date.
+import Layout from '../../../layouts/Layout.astro';
+import UkMap from '../../../components/map/UkMap.astro';
+import MapSources from '../../../components/map/MapSources.astro';
+import { CPI, INDICATORS, MAP, dayText, format, periodText, type Region } from '../../../data/map';
+
+export function getStaticPaths() {
+  return MAP.regions.map((region) => ({ params: { region: region.slug }, props: { region } }));
+}
+const { region } = Astro.props as { region: Region };
+const rows = INDICATORS.map((i) => {
+  const v = i.values[region.code];
+  const sorted = Object.values(i.values).sort((a, b) => b - a);
+  const rank = v === undefined ? null : sorted.indexOf(v) + 1;
+  return { i, v, rank, of: sorted.length };
+});
+const ord = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
+const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
+---
+
+<Layout
+  title={`${region.name}: official data | StackSolver UK`}
+  description={`${region.name} in figures: population, active enterprises, employment, pay, claimant count and GDP, from official ONS sources with dates.`}
+>
+  <section class="glass-stage rg" aria-labelledby="rg-h1">
+    <div class="rg__grid">
+      <div class="glass rg__panel">
+        <UkMap current={region.slug} title={`Map of the UK with ${region.name} highlighted`} />
+      </div>
+      <div class="glass rg__panel">
+        <p class="rg__eyebrow"><a href="/data/uk/">United Kingdom</a> · {isNation ? 'nation' : 'region of England'}</p>
+        <h1 id="rg-h1" class="rg__title">{region.name}</h1>
+        <dl class="rg__list">
+          {
+            rows.map(({ i, v, rank, of }) => (
+              <div id={i.id} class="rg__row">
+                <dt>
+                  {i.name}
+                  <span class="rg__desc">{i.description}</span>
+                </dt>
+                <dd>
+                  <span class="rg__value">{format(i, v)}</span>
+                  {rank && <span class="rg__rank">{ord(rank)} of {of}</span>}
+                  <span class="rg__src">
+                    {periodText(i.period)} · <a href={i.source.href} rel="noopener noreferrer">{i.source.text}</a>
+                    {i.published && <> · published {dayText(i.published)}</>}
+                  </span>
+                </dd>
+              </div>
+            ))
+          }
+          <div class="rg__row">
+            <dt>
+              {CPI.name}
+              <span class="rg__desc">{CPI.note}</span>
+            </dt>
+            <dd>
+              <span class="rg__value">{CPI.value}%</span>
+              <span class="rg__src">{CPI.period} · <a href={CPI.source.href} rel="noopener noreferrer">{CPI.source.text}</a></span>
+            </dd>
+          </div>
+        </dl>
+        <p class="rg__back"><a href="/data/uk/">← All nations and regions</a></p>
+      </div>
+    </div>
+  </section>
+  <MapSources />
+</Layout>
+
+<style>
+  .rg {
+    padding: 1.25rem 1rem 2rem;
+  }
+  .rg__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .rg__panel {
+    padding: 1rem 1.2rem;
+  }
+  .rg__eyebrow {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .rg a {
+    color: var(--color-olive-300);
+  }
+  .rg__title {
+    margin: 0.2rem 0 0.8rem;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .rg__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .rg__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    scroll-margin-top: 6rem;
+  }
+  .rg__row:target {
+    background: rgb(155 184 74 / 0.12);
+  }
+  .rg__row dt {
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .rg__desc,
+  .rg__src,
+  .rg__rank {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: rgb(244 247 238 / 0.65);
+  }
+  .rg__row dd {
+    margin: 0;
+  }
+  .rg__value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+  .rg__back {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 52rem) {
+    .rg__grid,
+    .rg__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

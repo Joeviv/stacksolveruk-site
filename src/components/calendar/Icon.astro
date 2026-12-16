@@ -1,0 +1,58 @@
+---
+// Calendar icon: a thin white glyph inside a circle in the category colour (Apple style).
+// Inline SVG, no JavaScript and no external files. The event name is always in text: the icon is decoration only.
+import type { Category, IconName } from '../../data/agenda';
+
+interface Props {
+  name: IconName;
+  category: Category | 'all';
+  size?: 'small' | 'normal';
+}
+const { name, category, size = 'normal' } = Astro.props;
+// Strokes on a 24 × 24 box (2 px line, round caps).
+const GLYPHS: Record<IconName, string[]> = {
+  tennis: ['M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z', 'M5.7 5.6c3.1 3.4 3.1 9.4 0 12.8', 'M18.3 5.6c-3.1 3.4-3.1 9.4 0 12.8'],
+  golf: ['M9 21V3l8 3.5L9 10', 'M5 21h8'],
+  football: ['M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z', 'M12 8l3.8 2.8-1.5 4.4H9.7l-1.5-4.4z', 'M12 8V3.5', 'M15.8 10.8l4-1.3', 'M14.3 15.2l2.5 3.4', 'M9.7 15.2l-2.5 3.4', 'M8.2 10.8l-4-1.3'],
+  rugby: ['M4.5 19.5c-1.5-4.5.5-10 4-13.5s9-5.5 11-4c1.5 4.5-.5 10-4 13.5s-9 5.5-11 4z', 'M8.5 15.5l7-7', 'M10 11.5l2.5 2.5', 'M12 9.5l2.5 2.5'],
+  music: ['M9 18V5.5l11-2V16', 'M6 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6z', 'M17 13a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],
+  calendar: ['M6 5h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
+  shield: ['M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5'],
+  document: ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5', 'M9 13h6', 'M9 17h4'],
+  fair: ['M4 10l1.5-6h13L20 10', 'M4 10a2.7 2.7 0 0 0 5.3 0a2.7 2.7 0 0 0 5.4 0a2.7 2.7 0 0 0 5.3 0', 'M5.5 12.5V21h13v-8.5', 'M10 21v-5h4v5'],
+  trophy: ['M7 4h10v4a5 5 0 0 1-10 0z', 'M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10', 'M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10', 'M12 13v4', 'M8 21h8', 'M9 17h6'],
+  all: ['M5 4h5v5H5z', 'M14 4h5v5h-5z', 'M5 15h5v5H5z', 'M14 15h5v5h-5z'],
+};
+---
+
+<span class:list={['cal-icon', `cal-icon--${size}`, `cat--${category}`]} aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {GLYPHS[name].map((d) => <path d={d} />)}
+  </svg>
+</span>
+
+<style>
+  .cal-icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .cal-icon svg {
+    width: 62%;
+    height: 62%;
+  }
+  .cal-icon--small {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .cal-icon--small svg {
+    width: 66%;
+    height: 66%;
+    stroke-width: 2.4;
+  }
+</style>

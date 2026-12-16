@@ -1,0 +1,244 @@
+{
+  "generated": "2026-12-16",
+  "source": "scripts/.map-raw/2026-12-16/bank-holidays.json",
+  "events": [
+    {
+      "id": "bank-holiday-2026-12-25-christmas-day",
+      "date": "2026-12-25",
+      "city": "uk",
+      "category": "holidays",
+      "title": "Christmas Day",
+      "summary": "Bank holiday in all of the UK. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2026-12-28-boxing-day",
+      "date": "2026-12-28",
+      "city": "uk",
+      "category": "holidays",
+      "title": "Boxing Day",
+      "summary": "Bank holiday in all of the UK (substitute day). Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-01-01-new-years-day",
+      "date": "2027-01-01",
+      "city": "uk",
+      "category": "holidays",
+      "title": "New Year’s Day",
+      "summary": "Bank holiday in all of the UK. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-01-04-2nd-january-scotland",
+      "date": "2027-01-04",
+      "city": "scotland",
+      "category": "holidays",
+      "title": "2nd January",
+      "summary": "Bank holiday in Scotland (substitute day). Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-03-17-st-patricks-day-ni",
+      "date": "2027-03-17",
+      "city": "ni",
+      "category": "holidays",
+      "title": "St Patrick’s Day",
+      "summary": "Bank holiday in Northern Ireland. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-03-26-good-friday",
+      "date": "2027-03-26",
+      "city": "uk",
+      "category": "holidays",
+      "title": "Good Friday",
+      "summary": "Bank holiday in all of the UK. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-03-29-easter-monday-england-wales",
+      "date": "2027-03-29",
+      "city": "england-wales",
+      "category": "holidays",
+      "title": "Easter Monday",
+      "summary": "Bank holiday in England and Wales. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-03-29-easter-monday-ni",
+      "date": "2027-03-29",
+      "city": "ni",
+      "category": "holidays",
+      "title": "Easter Monday",
+      "summary": "Bank holiday in Northern Ireland. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-05-03-early-may-bank-holiday",
+      "date": "2027-05-03",
+      "city": "uk",
+      "category": "holidays",
+      "title": "Early May bank holiday",
+      "summary": "Bank holiday in all of the UK. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-05-31-spring-bank-holiday",
+      "date": "2027-05-31",
+      "city": "uk",
+      "category": "holidays",
+      "title": "Spring bank holiday",
+      "summary": "Bank holiday in all of the UK. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-07-12-battle-of-the-boyne-orangemens-day-ni",
+      "date": "2027-07-12",
+      "city": "ni",
+      "category": "holidays",
+      "title": "Battle of the Boyne (Orangemen’s Day)",
+      "summary": "Bank holiday in Northern Ireland. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-08-02-summer-bank-holiday-scotland",
+      "date": "2027-08-02",
+      "city": "scotland",
+      "category": "holidays",
+      "title": "Summer bank holiday",
+      "summary": "Bank holiday in Scotland. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-08-30-summer-bank-holiday-england-wales",
+      "date": "2027-08-30",
+      "city": "england-wales",
+      "category": "holidays",
+      "title": "Summer bank holiday",
+      "summary": "Bank holiday in England and Wales. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-08-30-summer-bank-holiday-ni",
+      "date": "2027-08-30",
+      "city": "ni",
+      "category": "holidays",
+      "title": "Summer bank holiday",
+      "summary": "Bank holiday in Northern Ireland. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-11-30-st-andrews-day-scotland",
+      "date": "2027-11-30",
+      "city": "scotland",
+      "category": "holidays",
+      "title": "St Andrew’s Day",
+      "summary": "Bank holiday in Scotland. Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-12-27-christmas-day",
+      "date": "2027-12-27",
+      "city": "uk",
+      "category": "holidays",
+      "title": "Christmas Day",
+      "summary": "Bank holiday in all of the UK (substitute day). Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    },
+    {
+      "id": "bank-holiday-2027-12-28-boxing-day",
+      "date": "2027-12-28",
+      "city": "uk",
+      "category": "holidays",
+      "title": "Boxing Day",
+      "summary": "Bank holiday in all of the UK (substitute day). Banks and most public offices close, and deadlines that fall on it usually move to the next working day.",
+      "by": "GOV.UK",
+      "source": {
+        "text": "GOV.UK: UK bank holidays",
+        "href": "https://www.gov.uk/bank-holidays"
+      },
+      "verified": "2026-12-16"
+    }
+  ]
+}

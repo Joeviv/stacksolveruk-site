@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-16",
+  "list": [
+    {
+      "id": "gbpusd",
+      "name": "GBP/USD",
+      "value": 1.276,
+      "unit": "$",
+      "date": "2026-12-16",
+      "note": "Derived from the ECB euro reference rates",
+      "source": {
+        "text": "European Central Bank",
+        "href": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+      }
+    },
+    {
+      "id": "eurgbp",
+      "name": "EUR/GBP",
+      "value": 0.8389,
+      "unit": "£",
+      "date": "2026-12-16",
+      "note": "ECB euro reference rate",
+      "source": {
+        "text": "European Central Bank",
+        "href": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+      }
+    },
+    {
+      "id": "btcgbp",
+      "name": "Bitcoin",
+      "value": 33593,
+      "unit": "£",
+      "date": "2026-12-16",
+      "note": "Reference spot price, not an official rate",
+      "source": {
+        "text": "Coinbase (reference price)",
+        "href": "https://www.coinbase.com/en-gb/price/bitcoin"
+      }
+    }
+  ]
+}

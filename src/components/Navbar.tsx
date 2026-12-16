@@ -61,7 +61,7 @@ export default function Navbar() {
   const servicesActive = servicesOpen || isActive('/services');
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-zinc-200 dark:border-zinc-800">
+    <nav className="sticky top-0 z-50 w-full bg-white/60 dark:bg-black/45 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/40 dark:border-white/10 shadow-[inset_0_-1px_0_rgb(255_255_255/0.25)]">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">

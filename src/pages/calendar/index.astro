@@ -1,0 +1,13 @@
+---
+// /calendar/: this month's business calendar for the UK, all cities and categories.
+import Layout from '../../layouts/Layout.astro';
+import CalendarView from '../../components/calendar/CalendarView.astro';
+import { FIRST_MONTH } from '../../data/agenda';
+---
+
+<Layout
+  title="Business calendar for the UK | StackSolver UK"
+  description="Dates that matter to a business in the UK: HMRC and Companies House deadlines, bank holidays, cyber security updates, trade fairs, major concerts and world sport. Each date with its official source."
+>
+  <CalendarView city="all" category="all" month={FIRST_MONTH} />
+</Layout>

@@ -1,0 +1,120 @@
+---
+// /threats-by-industry/: how cyber attacks show up in each industry, the official figures, the rules that apply and
+// what we would do. Data: src/data/industries.json (official sources only; second checks kept in the working notes).
+import Layout from '../layouts/Layout.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
+import data from '../data/industries.json';
+import { longDate } from '../data/agenda';
+import { serviceLinksFor } from '../data/serviceLinks';
+
+interface Src {
+  text: string;
+  href: string;
+}
+const DOMAINS = ['gov.uk', 'nhs.uk', 'ico.org.uk', 'fca.org.uk', 'sra.org.uk', 'europa.eu', 'pcisecuritystandards.org'];
+const allowed = (href: string) => {
+  const u = new URL(href);
+  return u.protocol === 'https:' && DOMAINS.some((d) => u.hostname === d || u.hostname.endsWith(`.${d}`));
+};
+const all: Src[] = [
+  ...data.crossSector.map((c) => c.source),
+  ...data.industries.flatMap((i) => [...i.figures.map((f) => f.source), ...i.patterns.map((p) => p.source), ...i.regulation.map((r) => r.source)]),
+];
+for (const s of all) if (!allowed(s.href)) throw new Error(`threats-by-industry: source outside the allowed domains (${s.href})`);
+---
+
+<Layout
+  title="Cyber threats by industry: official UK figures | StackSolver UK"
+  description="How cyber attacks show up in financial services, healthcare, professional services, technology, corporate services, retail, manufacturing, education and charities, with official UK figures and what to do about them."
+>
+  <section class="glass-stage px-4 py-10">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-xs font-mono uppercase tracking-widest text-olive-300">Cyber security · UK</p>
+      <h1 class="mt-2 text-3xl md:text-4xl font-bold text-white">How attacks show up in your industry</h1>
+      <p class="mt-3 max-w-3xl text-zinc-300">
+        Official UK figures by sector, the patterns attackers use, the rules that apply and what we would do about it. Every figure
+        links to its source. Reviewed {longDate(data.reviewed)}.
+      </p>
+
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          data.crossSector.map((c) => (
+            <li class="glass p-4">
+              <p class="text-2xl font-bold text-white">{c.value}</p>
+              <p class="mt-1 text-sm text-zinc-200">{c.label}</p>
+              <p class="mt-2 text-xs text-zinc-400">
+                <a class="text-olive-300 underline" href={c.source.href} rel="noopener noreferrer">{c.source.text}</a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Industries">
+        {data.industries.map((i) => <a href={`#${i.id}`} class="rounded-full border border-white/25 px-3 py-1 text-zinc-200 hover:bg-white/10">{i.name}</a>)}
+      </nav>
+
+      <div class="mt-6 grid gap-4">
+        {
+          data.industries.map((i) => (
+            <article id={i.id} class="glass p-5 scroll-mt-28 target:ring-2 target:ring-olive-400">
+              <h2 class="text-xl font-bold text-white">{i.name}</h2>
+              <div class="mt-3 grid gap-4 lg:grid-cols-3">
+                <div class="grid gap-2 content-start">
+                  {i.figures.map((f) => (
+                    <div>
+                      <p class="text-2xl font-bold text-white">{f.value}</p>
+                      <p class="text-sm text-zinc-200">{f.label}</p>
+                      <p class="text-xs text-zinc-400">
+                        {f.period} ·{' '}
+                        <a class="text-olive-300 underline" href={f.source.href} rel="noopener noreferrer">{f.source.text}</a>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <p class="text-xs font-mono uppercase tracking-widest text-zinc-400">How attacks show up</p>
+                  <ul class="mt-2 grid gap-2 text-sm text-zinc-200">
+                    {i.patterns.map((p) => (
+                      <li>
+                        {p.text}{' '}
+                        <a class="text-xs text-olive-300 underline" href={p.source.href} rel="noopener noreferrer">{p.source.text}</a>
+                      </li>
+                    ))}
+                  </ul>
+                  {i.regulation.length > 0 && (
+                    <>
+                      <p class="mt-3 text-xs font-mono uppercase tracking-widest text-zinc-400">Rules that apply</p>
+                      <ul class="mt-2 grid gap-2 text-sm text-zinc-300">
+                        {i.regulation.map((r) => (
+                          <li>
+                            {r.text}{' '}
+                            <a class="text-xs text-olive-300 underline" href={r.source.href} rel="noopener noreferrer">{r.source.text}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+                <div class="self-start rounded-2xl bg-olive-500/15 border border-olive-500/40 p-4">
+                  <p class="text-xs font-mono uppercase tracking-widest text-olive-200">What we would do</p>
+                  <p class="mt-2 text-sm text-white">{i.help}</p>
+                  <ServiceLinks links={serviceLinksFor(i.services)} />
+                  <a href="/contact" class="mt-3 inline-flex items-center gap-1 rounded-lg bg-olive-500 px-3 py-1.5 text-sm font-semibold text-zinc-900 hover:bg-olive-400">
+                    Talk to us <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-6 text-xs text-zinc-400">
+        UK GDPR applies to every sector: notifiable personal data breaches must be reported to the ICO within 72 hours of becoming aware.
+        Sector figures come from the UK Government Cyber security breaches survey 2025/2026, whose sector groups are broader than the
+        names above (for example, manufacturing sits within utilities and production). For information only, not advice.
+      </p>
+    </div>
+  </section>
+</Layout>

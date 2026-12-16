@@ -1,0 +1,174 @@
+---
+// Small cyber indicator boxes under the home page calendar. Every figure with its official source and date.
+// Computed figures: src/data/cyber-feeds.json (scripts/cyber-feeds.mjs, NVD and CISA KEV).
+// Published UK figures: src/data/cyber-stats-uk.json (checked by hand against the official publication).
+import feeds from '../data/cyber-feeds.json';
+import uk from '../data/cyber-stats-uk.json';
+import { longDate } from '../data/agenda';
+import ServiceLinks from './ServiceLinks.astro';
+import { servicesForStat, type ServiceLink } from '../data/serviceLinks';
+
+interface Box {
+  id: string;
+  links?: ServiceLink[];
+  eyebrow: string;
+  value: string;
+  label: string;
+  note: string;
+  source: { text: string; href: string };
+}
+const n = (v: number) => v.toLocaleString('en-GB');
+const sign = (v: number) => `${v > 0 ? '+' : ''}${v.toLocaleString('en-GB', { maximumFractionDigits: 1 })}%`;
+const cve = feeds.items.find((i) => i.id === 'cve-ytd')!;
+const kev = feeds.items.find((i) => i.id === 'kev-ytd')!;
+const boxes: Box[] = [
+  {
+    id: 'cve-ytd',
+    eyebrow: 'CVE volume',
+    value: sign(cve.change as number),
+    label: `${n(cve.value)} CVEs published so far this year, against ${n(cve.previous)} by the same date last year`,
+    note: `To ${longDate(feeds.updated)}`,
+    source: cve.source,
+  },
+  {
+    id: 'kev-ytd',
+    eyebrow: 'Exploited in the wild',
+    value: n(kev.value),
+    label: `vulnerabilities confirmed as actively exploited and added this year (${n(kev.previous)} by this date last year)`,
+    note: `To ${longDate(feeds.updated)}`,
+    source: kev.source,
+  },
+  ...(uk as { id: string; eyebrow: string; value: string; label: string; period: string; published: string; source: { text: string; href: string } }[]).map((s) => ({
+    id: s.id,
+    eyebrow: s.eyebrow,
+    value: s.value,
+    label: s.label,
+    note: `${s.period} · published ${longDate(s.published)}`,
+    source: s.source,
+  })),
+].map((b) => ({ ...b, links: servicesForStat(b.id) }));
+---
+
+<section class="cs" aria-labelledby="cs-title">
+  <h2 id="cs-title" class="cs__title">Cyber security in numbers · <a href="/threats-by-industry/">How attacks show up in your industry →</a></h2>
+  <ul class="cs__grid">
+    {
+      boxes.map((b) => (
+        <li class="glass cs__box">
+          <a class="cs__cover" href="/threats-by-industry/" aria-label={`${b.eyebrow}: ${b.value}. How attacks show up in your industry and what to do`} />
+          <p class="cs__eyebrow">{b.eyebrow}</p>
+          <p class="cs__value">{b.value}</p>
+          <p class="cs__label">{b.label}</p>
+          <p class="cs__note">
+            {b.note} ·{' '}
+            <a href={b.source.href} rel="noopener noreferrer">
+              {b.source.text}
+            </a>
+          </p>
+          <ServiceLinks links={b.links ?? []} />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .cs__title a {
+    color: var(--color-olive-300);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .cs__title {
+    margin: 0 0 0.6rem 0.2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .cs__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The whole box opens the threats-by-industry page; the source and service links inside stay clickable above it. */
+  .cs__box {
+    position: relative;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .cs__box:hover {
+    transform: translateY(-2px);
+    border-color: rgb(155 184 74 / 0.6);
+  }
+  .cs__cover {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+  }
+  .cs__cover:focus-visible {
+    outline: 2px solid var(--color-olive-400);
+    outline-offset: 2px;
+  }
+  .cs__box :global(a:not(.cs__cover)) {
+    position: relative;
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cs__box {
+      transition: none;
+    }
+    .cs__box:hover {
+      transform: none;
+    }
+  }
+  .cs__box {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+    border-radius: 1.1rem;
+  }
+  .cs__box p {
+    margin: 0;
+  }
+  .cs__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(244 247 238 / 0.6);
+  }
+  .cs__value {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+  .cs__label {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: rgb(244 247 238 / 0.85);
+  }
+  .cs__note {
+    font-size: 0.68rem;
+    color: rgb(244 247 238 / 0.55);
+  }
+  .cs__note a {
+    color: var(--color-olive-300);
+  }
+  @media (max-width: 64rem) {
+    .cs__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 30rem) {
+    .cs__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

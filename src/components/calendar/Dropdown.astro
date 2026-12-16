@@ -1,0 +1,148 @@
+---
+// Dropdown without JavaScript: a <details> element with links. Every option is a page built in advance,
+// so the filter works even when the browser blocks every script.
+interface Option {
+  href: string;
+  text: string;
+  current?: boolean;
+}
+interface Props {
+  label: string;
+  options: Option[];
+  variant?: 'subtle' | 'title'; // subtle: small with a thin border; title: the large month name
+  align?: 'left' | 'right';
+  class?: string;
+}
+const { label, options, variant = 'subtle', align = 'left', class: extra } = Astro.props;
+const current = options.find((o) => o.current) ?? options[0];
+// Subtle variant with nothing chosen: the button shows only the label ("City"), short and clean.
+const labelOnly = variant === 'subtle' && current === options[0];
+---
+
+<details class:list={['dd', `dd--${variant}`, { 'dd--right': align === 'right' }, extra]}>
+  <summary class="dd__button">
+    <span class="dd__label">{label}</span>
+    <span class="dd__value">{labelOnly ? label : current.text}</span>
+    <span class="dd__arrow" aria-hidden="true"></span>
+  </summary>
+  <ul class="dd__menu">
+    {
+      options.map((o) => (
+        <li>
+          <a href={o.href} aria-current={o.current ? 'true' : undefined}>
+            {o.text}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<style>
+  .dd {
+    position: relative;
+  }
+  .dd__button {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2rem;
+    padding: 0.2rem 0.7rem 0.2rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    color: #ffffff;
+  }
+  .dd__button::-webkit-details-marker {
+    display: none;
+  }
+  .dd__button:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  /* The label is for screen readers only. */
+  .dd__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .dd__value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .dd__arrow {
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: auto;
+    border-right: 2px solid rgb(255 255 255 / 0.75);
+    border-bottom: 2px solid rgb(255 255 255 / 0.75);
+    transform: translateY(-0.15rem) rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+  .dd[open] .dd__arrow {
+    transform: translateY(0.1rem) rotate(-135deg);
+  }
+  .dd--title .dd__button {
+    border-color: transparent;
+    padding: 0.1rem 0.6rem;
+  }
+  .dd--title .dd__value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .dd__menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    min-width: 100%;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 2rem));
+    max-height: 22rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: #ffffff;
+    color: #18181b;
+    border: 1px solid #e4e4e7;
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.2);
+  }
+  .dd--right .dd__menu {
+    left: auto;
+    right: 0;
+  }
+  .dd__menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.6rem;
+    color: #18181b;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .dd__menu a:hover {
+    background: #f4f4f5;
+  }
+  .dd__menu a[aria-current='true'] {
+    font-weight: 600;
+    background: #f4f7e9;
+  }
+  .dd__menu a[aria-current='true']::after {
+    content: '✓';
+    margin-left: auto;
+    padding-left: 1rem;
+    color: #6d8530;
+  }
+</style>

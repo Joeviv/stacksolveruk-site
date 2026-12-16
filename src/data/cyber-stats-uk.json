@@ -1,0 +1,26 @@
+[
+  {
+    "id": "uk-breaches",
+    "eyebrow": "UK businesses",
+    "value": "43%",
+    "label": "identified a cyber breach or attack in the last 12 months (charities: 28%)",
+    "period": "Cyber security breaches survey 2025/2026",
+    "published": "2026-04-30",
+    "source": {
+      "text": "GOV.UK (DSIT and Home Office)",
+      "href": "https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026"
+    }
+  },
+  {
+    "id": "ncsc-significant",
+    "eyebrow": "NCSC",
+    "value": "80",
+    "label": "nationally significant incidents handled, out of 337 incidents supported and 1,831 reports",
+    "period": "1 September 2025 to 31 August 2026",
+    "published": "2026-11-03",
+    "source": {
+      "text": "NCSC Annual Review 2026",
+      "href": "https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/incident-management"
+    }
+  }
+]
