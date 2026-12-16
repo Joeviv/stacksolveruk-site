@@ -74,7 +74,7 @@ const boxes: Box[] = [
 
 <style>
   .cs__title a {
-    color: var(--color-olive-300);
+    color: var(--g-link);
     text-transform: none;
     letter-spacing: 0;
   }
@@ -84,7 +84,7 @@ const boxes: Box[] = [
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgb(244 247 238 / 0.6);
+    color: rgb(var(--g-ink) / 0.6);
   }
   .cs__grid {
     display: grid;
@@ -140,26 +140,26 @@ const boxes: Box[] = [
     font-size: 0.66rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgb(244 247 238 / 0.6);
+    color: rgb(var(--g-ink) / 0.6);
   }
   .cs__value {
     font-size: clamp(1.6rem, 2.6vw, 2.2rem);
     font-weight: 700;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
-    color: #ffffff;
+    color: var(--g-strong);
   }
   .cs__label {
     font-size: 0.8rem;
     line-height: 1.4;
-    color: rgb(244 247 238 / 0.85);
+    color: rgb(var(--g-ink) / 0.85);
   }
   .cs__note {
     font-size: 0.68rem;
-    color: rgb(244 247 238 / 0.55);
+    color: rgb(var(--g-ink) / 0.55);
   }
   .cs__note a {
-    color: var(--color-olive-300);
+    color: var(--g-link);
   }
   @media (max-width: 64rem) {
     .cs__grid {

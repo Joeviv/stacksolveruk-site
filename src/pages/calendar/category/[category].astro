@@ -36,23 +36,31 @@ const cat = CATEGORIES[category];
 ---
 
 <Layout title={`${cat.name}: business calendar for the UK | StackSolver UK`} description={cat.description}>
-  <section class="glass-stage px-4 py-8">
+  <section class="glass-stage px-4 pt-12 pb-8">
     <div class="max-w-4xl mx-auto">
-      <p class="text-xs font-mono uppercase tracking-widest text-olive-300">
+      <p class="text-xs font-mono uppercase tracking-widest text-olive-700 dark:text-olive-300">
         <a href={filterPath('all', 'all', FIRST_MONTH)} class="hover:underline">Business calendar</a>
       </p>
-      <h1 class="mt-2 flex items-center gap-3 text-3xl font-bold text-white">
+      <h1 class="mt-2 flex items-center gap-3 text-3xl font-bold text-zinc-900 dark:text-white">
+        <a
+          href={filterPath('all', 'all', FIRST_MONTH)}
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-900/15 dark:border-white/25 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-900/5 dark:hover:bg-white/10"
+          aria-label="Back to the calendar"
+          title="Back to the calendar"
+        >
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </a>
         <Icon name={CATEGORY_ICON[category]} category={category} />
         {cat.name}
       </h1>
-      <p class="mt-2 text-zinc-300">{cat.description}</p>
+      <p class="mt-2 text-zinc-600 dark:text-zinc-300">{cat.description}</p>
       <nav class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Other categories">
         {
           categoriesWithEvents().map((c) => (
             <a
               href={categoryPath(c)}
               aria-current={c === category ? 'page' : undefined}
-              class="rounded-full border border-white/25 px-3 py-1 text-zinc-200 hover:bg-white/10 aria-[current=page]:bg-white/20 aria-[current=page]:text-white"
+              class="rounded-full border border-zinc-900/15 dark:border-white/25 px-3 py-1 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-900/5 dark:hover:bg-white/10 aria-[current=page]:bg-zinc-900/10 dark:aria-[current=page]:bg-white/20 aria-[current=page]:text-zinc-900 dark:aria-[current=page]:text-white"
             >
               {CATEGORIES[c].name}
             </a>
@@ -63,24 +71,29 @@ const cat = CATEGORIES[category];
         {
           events.map((e) => (
             <li id={e.id} class:list={['glass p-4 scroll-mt-28 target:ring-2 target:ring-olive-400', { 'border-dashed': isExpected(e) }]}>
-              <p class="text-sm text-zinc-300">
+              <p class="text-sm text-zinc-600 dark:text-zinc-300">
                 {whenText(e)} · {whereText(e)}
               </p>
-              <h2 class="mt-1 flex items-center gap-2 text-lg font-semibold text-white">
+              <h2 class="mt-1 flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white">
                 <Icon name={iconOf(e)} category={e.category} size="small" />
                 {e.title}
               </h2>
-              <p class="mt-1 text-sm text-zinc-200">{e.summary}</p>
+              <p class="mt-1 text-sm text-zinc-700 dark:text-zinc-200">{e.summary}</p>
               <ServiceLinks links={servicesForEvent(e)} />
-              <p class="mt-2 flex flex-wrap items-center gap-2 text-xs text-zinc-300">
-                <span class:list={['rounded-full px-2 py-0.5', isExpected(e) ? 'border border-dashed border-white/60' : 'bg-olive-500/30 text-olive-100']}>{badge(e)}</span>
-                Source:{' '}
-                <a class="text-olive-300 underline" href={e.source.href} rel="noopener noreferrer">
-                  {e.source.text}
-                </a>
+              <p class="mt-2 flex flex-wrap items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                <span class:list={['rounded-full px-2 py-0.5', isExpected(e) ? 'border border-dashed border-zinc-900/40 dark:border-white/60' : 'bg-olive-500/30 text-olive-900 dark:text-olive-100']}>{badge(e)}</span>
+                {e.rule && <span>{e.rule}</span>}
+                {e.source && (
+                  <>
+                    {e.rule ? 'More:' : 'Source:'}{' '}
+                    <a class="text-olive-700 dark:text-olive-300 underline" href={e.source.href} rel="noopener noreferrer">
+                      {e.source.text}
+                    </a>
+                  </>
+                )}
               </p>
               {isExpected(e) && (
-                <p class="mt-2 text-xs text-zinc-400">
+                <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
                   {EXPECTED_NOTICE} Basis: {e.basis}
                 </p>
               )}
@@ -88,9 +101,9 @@ const cat = CATEGORIES[category];
           ))
         }
       </ol>
-      {events.some(isFootball) && <p class="mt-6 text-xs text-zinc-400">{FOOTBALL_NOTICE}</p>}
-      <p class="mt-6 text-xs text-zinc-400">
-        {CALENDAR_NOTICE} <a class="text-olive-300 underline" href="mailto:hello@stacksolveruk.com">hello@stacksolveruk.com</a>.
+      {events.some(isFootball) && <p class="mt-6 text-xs text-zinc-500 dark:text-zinc-400">{FOOTBALL_NOTICE}</p>}
+      <p class="mt-6 text-xs text-zinc-500 dark:text-zinc-400">
+        {CALENDAR_NOTICE} <a class="text-olive-700 dark:text-olive-300 underline" href="mailto:hello@stacksolveruk.com">hello@stacksolveruk.com</a>.
       </p>
     </div>
   </section>

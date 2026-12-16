@@ -17,7 +17,7 @@ const link = (id: string): ServiceLink => {
   return { id, title, href: `/services#${id}` };
 };
 
-// First matching rule wins. Conferences and fairs get no link: they are dates, not problems.
+// First matching rule wins. Conferences, festivals and most yearly dates get no link: they are dates, not problems.
 const EVENT_RULES: [RegExp, string[]][] = [
   [/^ico-/, ['gdpr-uk-gdpr', 'dpo-as-service']],
   [/cyber-essentials/, ['cyber-essentials-plus']],
@@ -26,6 +26,7 @@ const EVENT_RULES: [RegExp, string[]][] = [
   [/world-backup-day/, ['iso-22301-bcm', 'incident-response']],
   [/data-protection-day/, ['gdpr-uk-gdpr', 'security-awareness']],
   [/safer-internet-day|awareness-month/, ['security-awareness']],
+  [/^black-friday-|^cyber-monday-/, ['security-awareness']],
   [/ncsc-annual-review/, ['vciso-retainer', 'incident-response']],
   [/eu-cra-/, ['gap-analysis', 'risk-assessment']],
   [/nlw-nmw|mandatory-payrolling|employer-nics|p60|p11d|class-1a/, ['hr-payroll-benefits']],

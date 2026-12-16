@@ -1,0 +1,189 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Contact form for www.stacksolveruk.com, kept in London (eu-west-2): an HTTP API with throttling calls a small Lambda
+  function that emails each enquiry to our mailbox through Amazon SES. No third-party form service, no cookies, no
+  database: the message is not stored, only sent. Logs record the outcome, never the message.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: stacksolveruk.com
+  ToAddress:
+    Type: String
+    Default: hello@stacksolveruk.com
+    Description: Mailbox that receives the enquiries (must be at the domain while SES is in sandbox).
+  FromAddress:
+    Type: String
+    Default: website@stacksolveruk.com
+    Description: Sender shown on the enquiry emails; replies go to the visitor.
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: https://www.stacksolveruk.com,https://stacksolveruk.com
+
+Rules:
+  LondonOnly:
+    Assertions:
+      - Assert: !Equals [!Ref 'AWS::Region', eu-west-2]
+        AssertDescription: Deploy in eu-west-2 (London) so enquiries are processed in the UK.
+
+Resources:
+  # The domain is already a verified SES identity in this account with Easy DKIM (checked 16 December 2026), so the
+  # emails pass DMARC; this stack only sends from it. SES is in sandbox, which allows sending to the domain's own mailboxes.
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/stacksolveruk-contact
+      RetentionInDays: 30
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: stacksolveruk-contact
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: send-enquiry-and-log
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${DomainName}
+                Condition:
+                  StringEquals: { 'ses:FromAddress': !Ref FromAddress }
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: Logs
+    Properties:
+      FunctionName: stacksolveruk-contact
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Role: !GetAtt FunctionRole.Arn
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        Variables:
+          TO_ADDRESS: !Ref ToAddress
+          FROM_ADDRESS: !Sub 'StackSolver UK website <${FromAddress}>'
+          ALLOWED_ORIGINS: !Join [',', !Ref AllowedOrigins]
+      Code:
+        ZipFile: |
+          // Contact form: validate, then email the enquiry to our mailbox. Nothing is stored.
+          const { SESv2Client, SendEmailCommand } = require('@aws-sdk/client-sesv2');
+          const ses = new SESv2Client({});
+          const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',');
+          const LIMITS = { name: 120, organisation: 160, email: 254, phone: 40, topic: 60, message: 5000 };
+          const EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
+          const TOPIC = /^[a-z0-9-]{1,60}$/;
+          // Single-line fields lose every control character (no header injection); the message keeps its line breaks.
+          const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, n);
+          const text = (v, n) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, n);
+          const reply = (statusCode, body) => ({ statusCode, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
+          exports.handler = async (event) => {
+            const origin = (event.headers && event.headers.origin) || '';
+            if (!ORIGINS.includes(origin)) return reply(403, { error: 'Not allowed.' });
+            let data;
+            try {
+              const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || '';
+              if (raw.length > 20000) return reply(413, { error: 'Your message is too long.' });
+              data = JSON.parse(raw);
+            } catch {
+              return reply(400, { error: 'Invalid request.' });
+            }
+            if (data.website) return reply(200, { ok: true }); // hidden field filled in: a bot, quietly ignored
+            const f = {
+              name: line(data.name, LIMITS.name),
+              organisation: line(data.organisation, LIMITS.organisation),
+              email: line(data.email, LIMITS.email),
+              phone: line(data.phone, LIMITS.phone),
+              topic: TOPIC.test(String(data.topic || '')) ? data.topic : 'other',
+              message: text(data.message, LIMITS.message),
+            };
+            if (!f.name || !EMAIL.test(f.email) || !f.message) {
+              return reply(400, { error: 'Please give your name, a valid email address and a message.' });
+            }
+            const body = [
+              `Name: ${f.name}`,
+              `Organisation: ${f.organisation || '-'}`,
+              `Email: ${f.email}`,
+              `Phone: ${f.phone || '-'}`,
+              `Topic: ${f.topic}`,
+              '',
+              f.message,
+            ].join('\n');
+            try {
+              await ses.send(new SendEmailCommand({
+                FromEmailAddress: process.env.FROM_ADDRESS,
+                Destination: { ToAddresses: [process.env.TO_ADDRESS] },
+                ReplyToAddresses: [f.email],
+                Content: { Simple: {
+                  Subject: { Data: `Website enquiry: ${f.topic}`, Charset: 'UTF-8' },
+                  Body: { Text: { Data: body, Charset: 'UTF-8' } },
+                } },
+              }));
+            } catch (e) {
+              console.error('send failed:', e.name);
+              return reply(502, { error: 'We could not send your message just now. Please email us instead.' });
+            }
+            console.log('sent');
+            return reply(200, { ok: true });
+          };
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: stacksolveruk-contact
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+        MaxAge: 600
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Function.Arn
+      PayloadFormatVersion: '2.0'
+
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /contact
+      Target: !Sub integrations/${Integration}
+
+  # At most one request a second on average (bursts of 5): enough for people, a brake on scripts.
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 1
+        ThrottlingBurstLimit: 5
+
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Function
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/POST/contact
+
+Outputs:
+  Endpoint:
+    Description: Put this URL in src/data/contact.ts (CONTACT_ENDPOINT) and its host in customHttp.yml connect-src.
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/contact

@@ -65,21 +65,17 @@ export const CATEGORIES = {
     name: 'Finance & legal',
     description: 'Tax, payroll and company filing dates from HMRC and Companies House, and changes in employment law.',
   },
-  holidays: {
-    name: 'Bank holidays',
-    description: 'Bank holidays in each nation of the UK: they close banks and public offices and move deadlines.',
-  },
   cyber: {
     name: 'Cybersecurity',
     description: 'Monthly security updates worth applying, and the main cyber security dates and conferences.',
   },
-  fairs: {
-    name: 'Trade fairs',
-    description: 'Trade fairs and business events that fill venues, hotels and transport in each city.',
+  tech: {
+    name: 'Tech',
+    description: 'Technology news worth knowing and the main tech conferences in the UK and Europe, each with its official source.',
   },
-  concerts: {
-    name: 'Concerts',
-    description: 'Major concerts and festivals: they change traffic, hotel prices, staffing and security around the venue.',
+  events: {
+    name: 'Events',
+    description: 'Festivals and the yearly dates customers and staff notice: Black Friday, Halloween, Remembrance and the last Christmas posting days.',
   },
   sport: {
     name: 'Sport',
@@ -89,13 +85,12 @@ export const CATEGORIES = {
 export type Category = keyof typeof CATEGORIES;
 
 /** Round Apple-style icons (see src/components/calendar/Icon.astro). */
-export type IconName = 'tennis' | 'golf' | 'football' | 'rugby' | 'music' | 'calendar' | 'shield' | 'document' | 'fair' | 'trophy' | 'all';
+export type IconName = 'tennis' | 'golf' | 'football' | 'rugby' | 'music' | 'calendar' | 'shield' | 'document' | 'fair' | 'trophy' | 'chip' | 'all';
 export const CATEGORY_ICON: Record<Category, IconName> = {
   finance: 'document',
-  holidays: 'calendar',
   cyber: 'shield',
-  fairs: 'fair',
-  concerts: 'music',
+  tech: 'chip',
+  events: 'calendar',
   sport: 'trophy',
 };
 
@@ -123,7 +118,8 @@ export interface CalendarEvent {
   status?: Status; // none = confirmed
   basis?: string; // required when expected
   by?: string; // who publishes it, for the "According to HMRC" badge
-  source: Link;
+  source?: Link; // required unless the date comes from a fixed yearly rule
+  rule?: string; // a fixed yearly date with no publishing authority (Halloween, Valentine's Day): shown instead of a source
   verified: Day; // when it was checked against the source
   isEvent?: boolean; // an event with attendees (fair, conference, match)
   icon?: IconName; // otherwise the category icon
@@ -149,6 +145,24 @@ export const SOURCE_DOMAINS = [
   'cybersecurityexpo.co.uk',
   'thesecurityevent.co.uk',
   'springfair.com',
+  // Tech: company newsrooms, agencies and conference organisers (official pages only)
+  'anthropic.com',
+  'apple.com',
+  'blog.google',
+  'openai.com',
+  'aboutamazon.com',
+  'arm.com',
+  'esa.int',
+  'ces.tech',
+  'mwcbarcelona.com',
+  'computextaipei.com.tw',
+  'vivatech.com',
+  'ifa-berlin.com',
+  'websummit.com',
+  'slush.org',
+  'royalmail.com',
+  'smallbusinesssaturdayuk.com',
+  'britishlegion.org.uk',
   'dtxevents.io',
   'all-energy.co.uk',
   'londontechweek.com',
@@ -222,6 +236,45 @@ export const allowedSource = (href: string) => {
 
 // Microsoft's monthly security updates: the second Tuesday of each month (Microsoft's published schedule).
 const PATCH_SOURCE: Link = { text: 'Microsoft Security Response Center', href: 'https://msrc.microsoft.com/update-guide' };
+/** Easter Sunday (Gregorian, anonymous algorithm): Mothering Sunday is three weeks before it. */
+function easter(y: number): Date {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(Date.UTC(y, month - 1, day));
+}
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86_400_000);
+/** The nth given weekday (0 = Sunday) of a month. */
+const nthWeekday = (y: number, m: number, weekday: number, n: number) => {
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  return new Date(Date.UTC(y, m - 1, 1 + ((weekday - first + 7) % 7) + 7 * (n - 1)));
+};
+const LEGION: Link = { text: 'Royal British Legion: Remembrance', href: 'https://www.britishlegion.org.uk/get-involved/remembrance' };
+const NCSC_SHOPPING: Link = { text: 'NCSC: Shopping and paying safely online', href: 'https://www.ncsc.gov.uk/guidance/shopping-online-securely' };
+
+/** Yearly dates that follow a fixed rule. Each one says its rule on the site; none needs checking against an organiser. */
+function yearlyDates(from: string, to: string): CalendarEvent[] {
+  const out: CalendarEvent[] = [];
+  for (let y = Number(from.slice(0, 4)); y <= Number(to.slice(0, 4)); y++) {
+    const blackFriday = addDays(nthWeekday(y, 11, 4, 4), 1);
+    const list: Omit<CalendarEvent, 'city' | 'category' | 'verified'>[] = [
+      { id: `valentines-day-${y}`, date: `${y}-02-14`, title: "Valentine's Day", summary: 'A busy day for retail, restaurants and florists, and a favourite theme for romance scams and fake delivery texts.', rule: 'Every year on 14 February.' },
+      { id: `mothers-day-${y}`, date: iso(addDays(easter(y), -21)), title: "Mother's Day (UK)", summary: 'Mothering Sunday: one of the busiest weekends of the year for gifts, flowers and restaurants in the UK.', rule: 'Every year three weeks before Easter Sunday.' },
+      { id: `fathers-day-${y}`, date: iso(nthWeekday(y, 6, 0, 3)), title: "Father's Day", summary: 'A gifting peak for retail and hospitality in June.', rule: 'Every year on the third Sunday of June.' },
+      { id: `halloween-${y}`, date: `${y}-10-31`, title: 'Halloween', summary: 'A seasonal peak for retail, events and hospitality.', rule: 'Every year on 31 October.' },
+      { id: `bonfire-night-${y}`, date: `${y}-11-05`, title: 'Bonfire Night', summary: 'Fireworks displays across the UK: expect busy evenings, road closures near big displays and extra pressure on emergency services.', rule: 'Every year on 5 November.' },
+      { id: `armistice-day-${y}`, date: `${y}-11-11`, time: '11:00', title: 'Armistice Day: two minutes of silence', summary: 'Many workplaces pause for two minutes of silence at 11:00. Poppies are worn in the weeks before.', rule: 'Every year on 11 November.', source: LEGION },
+      { id: `remembrance-sunday-${y}`, date: iso(nthWeekday(y, 11, 0, 2)), title: 'Remembrance Sunday', summary: 'National commemoration with services and parades in towns and cities across the UK.', rule: 'Every year on the second Sunday of November.', source: LEGION },
+      { id: `black-friday-${y}`, date: iso(blackFriday), title: 'Black Friday', summary: 'The biggest discount day of the year, and a peak for fake shops, phishing emails and payment fraud. A good moment to remind staff and customers how to spot them.', rule: 'Every year on the Friday after the fourth Thursday of November.', source: NCSC_SHOPPING },
+      { id: `cyber-monday-${y}`, date: iso(addDays(blackFriday, 3)), title: 'Cyber Monday', summary: 'Online discounts continue after Black Friday, and so do scam emails and fake delivery notices.', rule: 'Every year on the Monday after Black Friday.', source: NCSC_SHOPPING },
+    ];
+    for (const e of list) if (e.date >= from && e.date <= to) out.push({ ...e, city: 'uk', category: 'events', verified: '2026-12-16' });
+  }
+  return out;
+}
+
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function patchTuesdays(from: string, to: string): CalendarEvent[] {
   const out: CalendarEvent[] = [];
@@ -255,9 +308,27 @@ function patchTuesdays(from: string, to: string): CalendarEvent[] {
 
 export const EVENTS: CalendarEvent[] = [
   ...(curated as CalendarEvent[]),
-  ...(bankHolidays.events as CalendarEvent[]),
   ...patchTuesdays('2026-12-01', '2027-12-31'),
+  ...yearlyDates('2026-12-01', '2027-12-31'),
 ];
+
+/**
+ * Bank holidays are not a category: they show on every filter as a quiet line on the day, never as a chip
+ * (there are only eight or nine a year in each nation). Their link goes straight to GOV.UK.
+ */
+export interface Holiday {
+  id: string;
+  date: Day;
+  city: Place;
+  title: string;
+  summary: string;
+  source: Link;
+  verified: Day;
+}
+export const HOLIDAYS: Holiday[] = bankHolidays.events as Holiday[];
+const HOLIDAY_REGION: Partial<Record<Place, string>> = { 'england-wales': 'England and Wales', scotland: 'Scotland', ni: 'Northern Ireland' };
+/** "Christmas Day", or "St Andrew's Day (Scotland)" when it is not a holiday everywhere. */
+export const holidayText = (h: Holiday) => (HOLIDAY_REGION[h.city] ? `${h.title} (${HOLIDAY_REGION[h.city]})` : h.title);
 
 // Text for the notices (informative and free; the authority's date prevails; a channel for errors).
 export const CALENDAR_NOTICE =
@@ -284,12 +355,21 @@ const isDay = (f: unknown) => typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.tes
     if (!isDay(e.verified)) throw new Error(`${at}: no check date`);
     if (!(e.city in PLACES)) throw new Error(`${at}: unknown place "${e.city}"`);
     if (!(e.category in CATEGORIES)) throw new Error(`${at}: unknown category "${e.category}"`);
-    if (!e.source?.text || !allowedSource(e.source.href)) throw new Error(`${at}: source outside the allowed official domains (${e.source?.href})`);
+    if (!e.source && !e.rule) throw new Error(`${at}: no source and no yearly rule`);
+    if (e.source && (!e.source.text || !allowedSource(e.source.href))) throw new Error(`${at}: source outside the allowed official domains (${e.source.href})`);
     if (!e.title || !e.summary) throw new Error(`${at}: no title or summary`);
     if (/[—]/.test(e.title + e.summary)) throw new Error(`${at}: uses an em dash`);
     if (e.status === 'expected' && !e.basis) throw new Error(`${at}: expected without a "basis"`);
     if (e.status !== 'expected' && e.basis) throw new Error(`${at}: confirmed with a "basis"; drop the basis once it is official`);
     if (e.city === 'world' && !e.place) throw new Error(`${at}: worldwide event without a "place"`);
+  }
+  for (const h of HOLIDAYS) {
+    const at = `calendar: bank holiday "${h.id}"`;
+    if (ids.has(h.id)) throw new Error(`${at} is repeated`);
+    ids.add(h.id);
+    if (!isDay(h.date) || !isDay(h.verified)) throw new Error(`${at}: invalid date`);
+    if (!(h.city in PLACES)) throw new Error(`${at}: unknown place "${h.city}"`);
+    if (!h.title || !h.source?.text || !allowedSource(h.source.href)) throw new Error(`${at}: no title or a source outside the allowed domains`);
   }
 }
 
@@ -306,8 +386,21 @@ export function scopesOf(city: City): Place[] {
 export const matchesCity = (e: CalendarEvent, f: CityFilter) =>
   f === 'all' ? true : f === 'uk-wide' ? UK_SCOPES.includes(e.city) : f === 'worldwide' ? e.city === 'world' : scopesOf(f).includes(e.city);
 
+/** Bank holidays that apply to the chosen city filter on one day (all of them on "All cities"; none on "Worldwide"). */
+export const holidaysOn = (day: string, city: CityFilter) =>
+  HOLIDAYS.filter((h) => h.date === day && (city === 'worldwide' ? false : city === 'all' || city === 'uk-wide' ? true : scopesOf(city).includes(h.city)));
+export const holidaysIn = (month: string, city: CityFilter) =>
+  HOLIDAYS.filter((h) => monthOf(h.date) === month).filter((h) => holidaysOn(h.date, city).includes(h));
+
+/** Left out of "All": football fills every weekend, so its fixtures show only when Sport is chosen. */
+export const NOT_IN_ALL: readonly Category[] = ['sport'];
 export const filterEvents = (o: { city: CityFilter; category: Category | 'all'; month?: string }) =>
-  sorted.filter((e) => matchesCity(e, o.city) && (o.category === 'all' || e.category === o.category) && (!o.month || touchesMonth(e, o.month)));
+  sorted.filter(
+    (e) =>
+      matchesCity(e, o.city) &&
+      (o.category === 'all' ? !NOT_IN_ALL.includes(e.category) : e.category === o.category) &&
+      (!o.month || touchesMonth(e, o.month)),
+  );
 
 /** The month of the build: what the home page and /calendar/ open on. */
 export const FIRST_MONTH = new Date().toISOString().slice(0, 7);
@@ -373,7 +466,7 @@ export const iconOf = (e: CalendarEvent): IconName => e.icon ?? CATEGORY_ICON[e.
 export const isExpected = (e: CalendarEvent) => e.status === 'expected';
 export const isPast = (e: CalendarEvent, today = new Date().toISOString().slice(0, 10)) => (e.endDate ?? e.date) < today;
 export const timeText = (e: CalendarEvent) => (e.time ? `${e.time} UK time` : '');
-export const badge = (e: CalendarEvent) => (isExpected(e) ? 'Expected date' : e.by ? `According to ${e.by}` : 'Confirmed date');
+export const badge = (e: CalendarEvent) => (isExpected(e) ? 'Expected date' : e.by ? `According to ${e.by}` : e.rule ? 'Yearly date' : 'Confirmed date');
 export const categoriesWithEvents = () => (Object.keys(CATEGORIES) as Category[]).filter((c) => EVENTS.some((e) => e.category === c));
 
 /**
@@ -387,8 +480,8 @@ export const markForDay = (e: CalendarEvent, day: string, month: string): null |
   if (days <= 4) return '';
   if (day === e.date) return 'starts';
   if (day === end) return e.category === 'finance' ? 'due' : 'ends';
-  // "continues" only for spans that really run every day (deadlines, fairs, festivals); a tour with separate show days
-  // or a championship with separate match days would read as if it were on all month.
-  if (['finance', 'fairs'].includes(e.category) && monthOf(e.date) !== month && monthOf(end) !== month && day === `${month}-01`) return 'continues';
+  // "continues" only for spans that really run every day (deadlines, festivals); a championship with separate match
+  // days would read as if it were on all month.
+  if (['finance', 'events'].includes(e.category) && monthOf(e.date) !== month && monthOf(end) !== month && day === `${month}-01`) return 'continues';
   return null;
 };

@@ -1,6 +1,7 @@
 // File: src/components/ContactForm.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import { PaperAirplaneIcon, CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
+import { CONTACT_ENDPOINT, CONTACT_EMAIL } from '../data/contact';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<'IDLE' | 'SUBMITTING' | 'SUCCESS' | 'ERROR'>('IDLE');
@@ -21,15 +22,14 @@ export default function ContactForm() {
     setStatus('SUBMITTING');
 
     const form = e.currentTarget;
-    const formData = new FormData(form);
+    const body = JSON.stringify(Object.fromEntries(new FormData(form)));
 
     try {
-      const response = await fetch("https://formspree.io/f/xqaqgdoy", {
-        method: "POST",
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
+      // Our own endpoint in AWS London (infra/contact-form.yaml): the message is emailed to us, not stored.
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        body,
+        headers: { 'Content-Type': 'application/json' },
       });
 
       if (response.ok) {
@@ -37,12 +37,8 @@ export default function ContactForm() {
         form.reset();
         setTopic('');
       } else {
-        const data = await response.json();
-        if (Object.hasOwn(data, 'errors')) {
-          setErrorMessage(data["errors"].map((error: any) => error["message"]).join(", "));
-        } else {
-          setErrorMessage("There was a problem submitting the form.");
-        }
+        const data = await response.json().catch(() => ({}));
+        setErrorMessage(data.error || `There was a problem sending the form. Please email us at ${CONTACT_EMAIL}.`);
         setStatus('ERROR');
       }
     } catch (error) {
@@ -50,6 +46,22 @@ export default function ContactForm() {
       setErrorMessage("Connection error. Please check your internet and try again.");
     }
   };
+
+  // No endpoint yet: a plain email link, so no enquiry goes through a third-party service.
+  if (!CONTACT_ENDPOINT) {
+    return (
+      <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 p-10 text-center">
+        <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">Email us</h3>
+        <p className="text-zinc-600 dark:text-zinc-400">
+          Write to{' '}
+          <a className="text-olive-600 dark:text-olive-400 underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}?subject=Website%20enquiry`}>
+            {CONTACT_EMAIL}
+          </a>{' '}
+          with a few lines about what you need. We reply within two working days.
+        </p>
+      </div>
+    );
+  }
 
   if (status === 'SUCCESS') {
     return (
@@ -132,6 +144,8 @@ export default function ContactForm() {
         >
           <option value="" disabled>Select an area…</option>
           <optgroup label="Cyber Security">
+            <option value="vulnerability-review">Vulnerability review and 90-day plan</option>
+            <option value="security-retainer">Monthly security and compliance retainer</option>
             <option value="cyber-essentials-plus">Cyber Essentials / Plus preparation</option>
             <option value="penetration-testing">Penetration testing</option>
             <option value="vciso">vCISO retainer</option>
@@ -139,24 +153,12 @@ export default function ContactForm() {
             <option value="incident-response">Incident response</option>
             <option value="security-awareness">Security awareness</option>
           </optgroup>
-          <optgroup label="AI Engineering">
-            <option value="ethical-ai-sandbox">Ethical AI Sandbox / pilot</option>
-            <option value="private-rag">Private RAG</option>
-            <option value="ai-governance">AI Governance / ISO 42001</option>
-            <option value="agentic-ai">Agentic AI</option>
-            <option value="ai-act-compliance">EU AI Act compliance</option>
-          </optgroup>
-          <optgroup label="AI by Function">
-            <option value="procurement-ai">Procurement + AI</option>
-            <option value="hr-ai">HR + AI</option>
-            <option value="finance-ai">Finance + AI</option>
-            <option value="legal-ai">Legal + AI</option>
-            <option value="compliance-ai">Compliance + AI</option>
+          <optgroup label="AI">
+            <option value="sovereign-ai">Sovereign AI (private AI)</option>
           </optgroup>
           <optgroup label="GRC, ISO &amp; Compliance">
             <option value="grc">GRC programme</option>
             <option value="iso-27001">ISO 27001 implementation</option>
-            <option value="iso-42001">ISO 42001 implementation</option>
             <option value="soc-2">SOC 2 readiness</option>
             <option value="gdpr">GDPR / UK GDPR</option>
             <option value="dpo">DPO-as-a-Service</option>
@@ -166,10 +168,6 @@ export default function ContactForm() {
             <option value="dora">DORA readiness</option>
             <option value="tprm">Third-Party Risk Management</option>
             <option value="operational-resilience">UK Operational Resilience</option>
-          </optgroup>
-          <optgroup label="AI Security &amp; Local AI">
-            <option value="ai-security">AI Security / Red Teaming</option>
-            <option value="local-ai">Local AI Stack deployment</option>
           </optgroup>
           <option value="other">Other / general enquiry</option>
         </select>
@@ -187,8 +185,8 @@ export default function ContactForm() {
         ></textarea>
       </div>
 
-      <input type="hidden" name="_subject" value="New enquiry from stacksolveruk.com" />
-      <input type="text" name="_gotcha" style={{ display: 'none' }} />
+      {/* Left empty by people; bots that fill it in are ignored by the endpoint. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
 
       {status === 'ERROR' && (
         <div className="flex items-center gap-2 text-red-400 bg-red-900/20 p-4 rounded-lg border border-red-900/50">

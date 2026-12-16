@@ -118,21 +118,21 @@ const ranked = indicator
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: rgb(244 247 238 / 0.6);
+    color: rgb(var(--g-ink) / 0.6);
   }
   .mv__title {
     margin: -0.4rem 0 0;
     font-size: clamp(1.5rem, 3vw, 2.1rem);
     font-weight: 700;
     line-height: 1.15;
-    color: #ffffff;
+    color: var(--g-strong);
   }
   .mv__lead,
   .mv__cpi {
     margin: 0;
     font-size: 0.92rem;
     line-height: 1.45;
-    color: rgb(244 247 238 / 0.82);
+    color: rgb(var(--g-ink) / 0.82);
   }
   .mv__cpi {
     font-size: 0.8rem;
@@ -164,7 +164,7 @@ const ranked = indicator
     width: 1.4rem;
     height: 0.8rem;
     border-radius: 0.25rem;
-    border: 1px solid rgb(255 255 255 / 0.4);
+    border: 1px solid rgb(var(--g-tint) / 0.4);
   }
   .mv__swatch.q1 { background: rgb(155 184 74 / 0.12); }
   .mv__swatch.q2 { background: rgb(155 184 74 / 0.28); }
@@ -174,13 +174,13 @@ const ranked = indicator
   .mv__fine {
     margin: 0;
     font-size: 0.72rem;
-    color: rgb(244 247 238 / 0.6);
+    color: rgb(var(--g-ink) / 0.6);
   }
   .mv a {
-    color: #f4f7ee;
+    color: rgb(var(--g-ink));
   }
   .mv__fine a {
-    color: var(--color-olive-300);
+    color: var(--g-link);
   }
   .mv__list ul,
   .mv__list ol {
@@ -205,7 +205,7 @@ const ranked = indicator
     text-decoration: none;
   }
   .mv__list a:hover {
-    background: rgb(255 255 255 / 0.12);
+    background: rgb(var(--g-tint) / 0.12);
   }
   .mv__value {
     font-weight: 600;
