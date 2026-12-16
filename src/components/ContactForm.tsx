@@ -8,6 +8,7 @@ export default function ContactForm() {
   const [errorMessage, setErrorMessage] = useState('');
   const [topic, setTopic] = useState('');
   const topicRef = useRef<HTMLSelectElement>(null);
+  const openedAt = useRef(Date.now()); // time trap: the endpoint ignores forms sent within 3 seconds of opening
 
   // Preselect the topic from ?topic= (sent by the service guide). Only values that already exist as options are accepted.
   useEffect(() => {
@@ -22,7 +23,7 @@ export default function ContactForm() {
     setStatus('SUBMITTING');
 
     const form = e.currentTarget;
-    const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+    const body = JSON.stringify({ ...Object.fromEntries(new FormData(form)), elapsed: Date.now() - openedAt.current });
 
     try {
       // Our own endpoint in AWS London (infra/contact-form.yaml): the message is emailed to us, not stored.
@@ -65,15 +66,15 @@ export default function ContactForm() {
 
   if (status === 'SUCCESS') {
     return (
-      <div className="bg-green-900/20 border border-green-800 rounded-3xl p-12 text-center animate-in fade-in zoom-in duration-500">
-        <div className="w-16 h-16 bg-green-900/50 text-green-400 rounded-full flex items-center justify-center mx-auto mb-6">
+      <div className="bg-green-50 dark:bg-green-900/20 border border-green-300 dark:border-green-800 rounded-3xl p-12 text-center animate-in fade-in zoom-in duration-500">
+        <div className="w-16 h-16 bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircleIcon className="w-8 h-8" />
         </div>
-        <h3 className="text-2xl font-bold text-white mb-2">Message sent</h3>
-        <p className="text-zinc-400">Thank you for reaching out. Our team will review your enquiry and reply within two working days.</p>
+        <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">Message sent</h3>
+        <p className="text-zinc-600 dark:text-zinc-400">Thank you for reaching out. Our team will review your enquiry and reply within two working days.</p>
         <button
           onClick={() => setStatus('IDLE')}
-          className="mt-8 text-green-400 hover:text-green-300 text-sm font-medium underline underline-offset-4"
+          className="mt-8 text-green-700 hover:text-green-800 dark:text-green-400 dark:hover:text-green-300 text-sm font-medium underline underline-offset-4"
         >
           Send another message
         </button>
@@ -189,7 +190,7 @@ export default function ContactForm() {
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
 
       {status === 'ERROR' && (
-        <div className="flex items-center gap-2 text-red-400 bg-red-900/20 p-4 rounded-lg border border-red-900/50">
+        <div className="flex items-center gap-2 text-red-700 bg-red-50 border-red-200 dark:text-red-400 dark:bg-red-900/20 p-4 rounded-lg border dark:border-red-900/50">
           <ExclamationCircleIcon className="w-5 h-5" />
           <span className="text-sm">{errorMessage || "There was an error submitting your message."}</span>
         </div>

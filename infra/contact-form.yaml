@@ -16,6 +16,14 @@ Parameters:
     Type: String
     Default: website@stacksolveruk.com
     Description: Sender shown on the enquiry emails; replies go to the visitor.
+  DailyLimit:
+    Type: Number
+    Default: 50
+    Description: Most enquiries the form sends per day (UTC); after that it asks visitors to email us.
+  AlertAddress:
+    Type: String
+    Default: hello@stacksolveruk.com
+    Description: Mailbox that gets the burst and send-failure alerts.
   AllowedOrigins:
     Type: CommaDelimitedList
     Default: https://www.stacksolveruk.com,https://stacksolveruk.com
@@ -34,6 +42,22 @@ Resources:
     Properties:
       LogGroupName: /aws/lambda/stacksolveruk-contact
       RetentionInDays: 30
+
+  # One counter per day (no personal data), deleted automatically after two days: it enforces DailyLimit.
+  DailyCount:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: stacksolveruk-contact-daily
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: day
+          AttributeType: S
+      KeySchema:
+        - AttributeName: day
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
 
   FunctionRole:
     Type: AWS::IAM::Role
@@ -56,6 +80,9 @@ Resources:
                 Condition:
                   StringEquals: { 'ses:FromAddress': !Ref FromAddress }
               - Effect: Allow
+                Action: dynamodb:UpdateItem
+                Resource: !GetAtt DailyCount.Arn
+              - Effect: Allow
                 Action: [logs:CreateLogStream, logs:PutLogEvents]
                 Resource: !GetAtt Logs.Arn
 
@@ -74,23 +101,42 @@ Resources:
           TO_ADDRESS: !Ref ToAddress
           FROM_ADDRESS: !Sub 'StackSolver UK website <${FromAddress}>'
           ALLOWED_ORIGINS: !Join [',', !Ref AllowedOrigins]
+          TABLE: !Ref DailyCount
+          DAILY_LIMIT: !Ref DailyLimit
       Code:
         ZipFile: |
-          // Contact form: validate, then email the enquiry to our mailbox. Nothing is stored.
+          // Validate, then email the enquiry to us. Nothing is stored.
           const { SESv2Client, SendEmailCommand } = require('@aws-sdk/client-sesv2');
+          const { DynamoDBClient, UpdateItemCommand } = require('@aws-sdk/client-dynamodb');
           const ses = new SESv2Client({});
+          const db = new DynamoDBClient({});
+          // Today's count; false at DAILY_LIMIT. If the counter fails, the enquiry still goes.
+          async function underLimit() {
+            try {
+              await db.send(new UpdateItemCommand({
+                TableName: process.env.TABLE,
+                Key: { day: { S: new Date().toISOString().slice(0, 10) } },
+                UpdateExpression: 'ADD n :one SET expires = :exp',
+                ConditionExpression: 'attribute_not_exists(n) OR n < :max',
+                ExpressionAttributeValues: { ':one': { N: '1' }, ':max': { N: process.env.DAILY_LIMIT }, ':exp': { N: String((Date.now() / 1e3 | 0) + 172800) } },
+              }));
+              return true;
+            } catch (e) {
+              if (e.name === 'ConditionalCheckFailedException') return false;
+              console.error('counter failed:', e.name);
+              return true;
+            }
+          }
           const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',');
-          const LIMITS = { name: 120, organisation: 160, email: 254, phone: 40, topic: 60, message: 5000 };
+          const LIMITS = { name: 120, organisation: 160, email: 254, phone: 40, message: 5000 };
           const EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
           const TOPIC = /^[a-z0-9-]{1,60}$/;
-          // Single-line fields lose every control character (no header injection); the message keeps its line breaks.
+          // One-line fields lose all control characters (no header injection); the message keeps line breaks.
           const line = (v, n) => String(v ?? '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, n);
           const text = (v, n) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, n);
-          const reply = (statusCode, body) => ({ statusCode, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-
+          const reply = (statusCode, b) => ({ statusCode, headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
           exports.handler = async (event) => {
-            const origin = (event.headers && event.headers.origin) || '';
-            if (!ORIGINS.includes(origin)) return reply(403, { error: 'Not allowed.' });
+            if (!ORIGINS.includes(event.headers?.origin || '')) return reply(403, { error: 'Not allowed.' });
             let data;
             try {
               const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || '';
@@ -99,19 +145,23 @@ Resources:
             } catch {
               return reply(400, { error: 'Invalid request.' });
             }
-            if (data.website) return reply(200, { ok: true }); // hidden field filled in: a bot, quietly ignored
-            const f = {
-              name: line(data.name, LIMITS.name),
-              organisation: line(data.organisation, LIMITS.organisation),
-              email: line(data.email, LIMITS.email),
-              phone: line(data.phone, LIMITS.phone),
-              topic: TOPIC.test(String(data.topic || '')) ? data.topic : 'other',
-              message: text(data.message, LIMITS.message),
-            };
+            // Bots, quietly ignored: the hidden field filled in, or the form sent within 3 seconds of opening.
+            if (data.website || (typeof data.elapsed === 'number' && data.elapsed < 3000)) return reply(200, { ok: true });
+            const f = {};
+            for (const k of ['name', 'organisation', 'email', 'phone']) f[k] = line(data[k], LIMITS[k]);
+            f.topic = TOPIC.test(String(data.topic || '')) ? data.topic : 'other';
+            f.message = text(data.message, LIMITS.message);
             if (!f.name || !EMAIL.test(f.email) || !f.message) {
               return reply(400, { error: 'Please give your name, a valid email address and a message.' });
             }
+            if (!(await underLimit())) {
+              console.error('daily limit reached');
+              return reply(429, { error: 'Too many messages today. Please email hello@stacksolveruk.com.' });
+            }
             const body = [
+              'Sent through the website form. The sender is NOT verified: be careful with links and attachments,',
+              'and confirm any request for money, passwords or bank details by phone.',
+              '',
               `Name: ${f.name}`,
               `Organisation: ${f.organisation || '-'}`,
               `Email: ${f.email}`,
@@ -126,13 +176,13 @@ Resources:
                 Destination: { ToAddresses: [process.env.TO_ADDRESS] },
                 ReplyToAddresses: [f.email],
                 Content: { Simple: {
-                  Subject: { Data: `Website enquiry: ${f.topic}`, Charset: 'UTF-8' },
+                  Subject: { Data: `[Website form - unverified] ${f.topic}`, Charset: 'UTF-8' },
                   Body: { Text: { Data: body, Charset: 'UTF-8' } },
                 } },
               }));
             } catch (e) {
               console.error('send failed:', e.name);
-              return reply(502, { error: 'We could not send your message just now. Please email us instead.' });
+              return reply(502, { error: 'We could not send your message. Please email us instead.' });
             }
             console.log('sent');
             return reply(200, { ok: true });
@@ -164,6 +214,14 @@ Resources:
       RouteKey: POST /contact
       Target: !Sub integrations/${Integration}
 
+  # Security log for the form: time, IP address, status and user agent of each request, kept 30 days to investigate
+  # abuse (legitimate interest, stated in the privacy policy). The message itself is never logged.
+  AccessLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/apigateway/stacksolveruk-contact
+      RetentionInDays: 30
+
   # At most one request a second on average (bursts of 5): enough for people, a brake on scripts.
   Stage:
     Type: AWS::ApiGatewayV2::Stage
@@ -174,6 +232,63 @@ Resources:
       DefaultRouteSettings:
         ThrottlingRateLimit: 1
         ThrottlingBurstLimit: 5
+      AccessLogSettings:
+        DestinationArn: !GetAtt AccessLogs.Arn
+        Format: '{"time":"$context.requestTime","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status","agent":"$context.identity.userAgent","id":"$context.requestId"}'
+
+  # Alerts by email: a burst of requests (more than 20 in 5 minutes), the daily limit reached, or an enquiry SES failed to send.
+  # The address gets a confirmation email from AWS first; the alerts start once it is confirmed.
+  Alerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: stacksolveruk-contact-alerts
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertAddress
+
+  BurstAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: stacksolveruk-contact-burst
+      AlarmDescription: More than 20 contact form requests in 5 minutes. Check /aws/apigateway/stacksolveruk-contact.
+      Namespace: AWS/ApiGateway
+      MetricName: Count
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref Api
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 20
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alerts]
+
+  SendFailures:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: !Ref Logs
+      FilterPattern: '?"send failed" ?"daily limit"'
+      MetricTransformations:
+        - MetricNamespace: StackSolverUK/ContactForm
+          MetricName: SendFailures
+          MetricValue: '1'
+          DefaultValue: 0
+
+  SendFailureAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: stacksolveruk-contact-send-failed
+      AlarmDescription: A contact form enquiry was not sent (daily limit reached, or an SES problem). Check /aws/lambda/stacksolveruk-contact.
+      Namespace: StackSolverUK/ContactForm
+      MetricName: SendFailures
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alerts]
 
   InvokePermission:
     Type: AWS::Lambda::Permission
