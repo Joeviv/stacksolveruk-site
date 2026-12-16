@@ -1,5 +1,5 @@
 ---
-// The country row: a small outline of each country with its code below. The UK is live and opens its map; the
+// The country row: a small outline of each country with its full name. The UK is live and opens its map; the
 // European countries are shown in the same line, switched off and marked "soon", with no data yet.
 // The UK is not in the EU: the row is labelled "Europe". Outlines: Natural Earth (public domain). No JavaScript.
 import { ICONS } from '../data/map';
@@ -36,8 +36,10 @@ const uk = ICONS.UK;
               <svg viewBox={`0 0 ${ic.w} ${ic.h}`} aria-hidden="true" focusable="false">
                 <path d={ic.d} />
               </svg>
-              <span class="cr__code">{c.id}</span>
-              {!c.href && <span class="cr__soon">soon</span>}
+              <span class="cr__text">
+                <span class="cr__name">{c.name}</span>
+                {!c.href && <span class="cr__soon">soon</span>}
+              </span>
             </>
           );
           return (
@@ -45,12 +47,11 @@ const uk = ICONS.UK;
               {c.href ? (
                 <a class="cr__item cr__item--on" href={c.href} title={`${c.name}: official data by region`}>
                   {inner}
-                  <span class="cr__sr">{c.name} by region</span>
+                  <span class="cr__sr"> by region</span>
                 </a>
               ) : (
                 <span class="cr__item" title={`${c.name}: coming soon`}>
                   {inner}
-                  <span class="cr__sr">{c.name}, coming soon</span>
                 </span>
               )}
             </li>
@@ -62,6 +63,7 @@ const uk = ICONS.UK;
             <span class="cr__sr">More countries later</span>
           </span>
         </li>
+        {Astro.slots.has('extra') && <li class="cr__extra"><slot name="extra" /></li>}
       </ul>
     </nav>
   )
@@ -102,8 +104,8 @@ const uk = ICONS.UK;
     justify-items: center;
     align-content: start;
     gap: 0.15rem;
-    width: 3.1rem;
-    padding: 0.4rem 0.2rem 0.3rem;
+    min-width: 3.1rem;
+    padding: 0.4rem 0.5rem 0.3rem;
     border-radius: 0.8rem;
     border: 1px solid currentColor;
     border-color: rgb(127 127 127 / 0.3);
@@ -127,10 +129,14 @@ const uk = ICONS.UK;
   .cr__item--on:focus-visible {
     background: rgb(133 160 58 / 0.32);
   }
-  .cr__code {
+  .cr__text {
+    display: grid;
+    justify-items: center;
+  }
+  .cr__name {
     font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    white-space: nowrap;
   }
   .cr__soon {
     font-size: 0.56rem;
@@ -145,16 +151,39 @@ const uk = ICONS.UK;
     font-size: 1.2rem;
     font-weight: 600;
   }
+  /* Compact (above the calendar): one line of pills, outline then name. */
   .cr--compact .cr__item {
-    width: 2.55rem;
-    padding: 0.3rem 0.1rem 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 0.3rem 0.8rem 0.3rem 0.5rem;
+    border-radius: 999px;
   }
   .cr--compact .cr__item svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .cr--compact .cr__text {
+    justify-items: start;
+    line-height: 1.1;
+  }
+  .cr--compact .cr__name {
+    font-size: 0.8rem;
+  }
+  .cr--compact .cr__soon {
+    font-size: 0.52rem;
   }
   .cr--compact .cr__more {
-    min-height: 2.9rem;
+    min-height: 0;
+    align-self: stretch;
+    padding-inline: 0.8rem;
+  }
+  /* An extra item at the far end of the row (the calendar puts "EU AI readiness" there). */
+  .cr__extra {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
   }
   .cr__sr {
     position: absolute;

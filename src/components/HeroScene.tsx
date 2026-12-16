@@ -337,7 +337,7 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
         {/* Headline first in the DOM: what a reader, a crawler and the Tab key meet first. Painted above the scene. */}
         <div className="hero-bottom">
           <div ref={copyRef} className="hero-copy" onFocus={onCopyFocus}>
-            <p className="hero-eyebrow">StackSolver UK · Brighton · London</p>
+            <p className="hero-eyebrow">StackSolver UK · Brighton</p>
             <h1 id="hero-title" className="hero-title">
               Cyber security, handled calmly.
             </h1>

@@ -29,7 +29,7 @@ export const ORG = {
     country: 'United Kingdom',
     countryCode: 'GB',
   },
-  offices: 'Brighton · London',
+  offices: 'Brighton',
   areaServed: ['United Kingdom', 'Europe', 'United States'],
   areaServedText: 'the United Kingdom, Europe and the United States',
 };

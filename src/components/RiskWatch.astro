@@ -1,0 +1,227 @@
+---
+// Three columns shown in the calendar's place when a pill is chosen: for a sector, known risks, how to prevent them and
+// how we can help, with a link to the full figures on /threats-by-industry/; also used for "EU AI readiness".
+import type { Link } from '../data/agenda';
+import type { ServiceLink } from '../data/serviceLinks';
+import type { MatrixRow } from '../data/sectorMatrix';
+
+interface Props {
+  item: { risks: { text: string; source?: Link }[]; prevent: string[]; services: ServiceLink[]; href?: string; matrix?: MatrixRow[] };
+  titles?: [string, string, string];
+  sources?: Link[];
+}
+const { item: w, titles = ['Known risks', 'Prevent', 'How we can help'], sources = [] } = Astro.props;
+---
+
+<div class="rw">
+  <div>
+    <h4>{titles[0]}</h4>
+    <ul>
+      {
+        w.risks.map((r) => (
+          <li>
+            {r.text}
+            {r.source && (
+              <>
+                {' '}
+                <a href={r.source.href} rel="noopener noreferrer">{r.source.text}</a>
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div>
+    <h4>{titles[1]}</h4>
+    <ul>
+      {w.prevent.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+  <div>
+    <h4>{titles[2]}</h4>
+    <ul>
+      {
+        w.services.map((l) => (
+          <li>
+            <a href={l.href}>{l.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+    {w.href && <a class="rw__more" href={w.href}>Figures and sources for this sector <span aria-hidden="true">→</span></a>}
+  </div>
+</div>
+{
+  w.matrix && w.matrix.length > 0 && (
+    <div class="rwm">
+      <h4>Compliance and opportunity map</h4>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Rule or standard</th>
+            <th scope="col">What it asks</th>
+            <th scope="col">How we help</th>
+            <th scope="col">Opportunity</th>
+          </tr>
+        </thead>
+        <tbody>
+          {w.matrix.map((r) => (
+            <tr>
+              <th scope="row">
+                {r.source ? (
+                  <a href={r.source.href} rel="noopener noreferrer" title={r.source.text}>
+                    {r.rule}
+                  </a>
+                ) : (
+                  r.rule
+                )}
+              </th>
+              <td data-label="What it asks">{r.asks}</td>
+              <td data-label="How we help">
+                {r.services.map((l, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    <a href={l.href}>{l.title}</a>
+                  </>
+                ))}
+              </td>
+              <td data-label="Opportunity">{r.opportunity}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+<p class="rw__note">
+  {
+    sources.length > 0 && (
+      <>
+        Sources:{' '}
+        {sources.map((l, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={l.href} rel="noopener noreferrer">{l.text}</a>
+          </>
+        ))}
+        .{' '}
+      </>
+    )
+  }
+  General information, not advice for your organisation.
+</p>
+
+<style>
+  .rw {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+  }
+  h4 {
+    margin: 0 0 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgb(var(--g-ink) / 0.6);
+  }
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgb(var(--g-ink) / 0.86);
+  }
+  a {
+    color: var(--g-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .rw__more {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+  }
+  /* The map: a table on a wide screen, one card per rule on a phone. */
+  .rwm {
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgb(var(--g-tint) / 0.12);
+  }
+  .rwm table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .rwm thead th {
+    padding: 0 0.8rem 0.5rem 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: rgb(var(--g-ink) / 0.55);
+  }
+  .rwm tbody th,
+  .rwm td {
+    padding: 0.6rem 0.8rem 0.6rem 0;
+    vertical-align: top;
+    text-align: left;
+    border-top: 1px solid rgb(var(--g-tint) / 0.1);
+    color: rgb(var(--g-ink) / 0.86);
+  }
+  .rwm tbody th {
+    width: 22%;
+    font-weight: 600;
+    color: var(--g-strong);
+  }
+  .rwm td:nth-child(2) {
+    width: 34%;
+  }
+  .rwm td:nth-child(3) {
+    width: 20%;
+  }
+  .rw__note {
+    margin: 1.2rem 0 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: rgb(var(--g-ink) / 0.55);
+  }
+  .rw__note a {
+    color: inherit;
+  }
+  @media (max-width: 48rem) {
+    .rw {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rwm thead {
+      display: none;
+    }
+    .rwm table,
+    .rwm tbody,
+    .rwm tr,
+    .rwm tbody th,
+    .rwm td {
+      display: block;
+      width: auto !important;
+    }
+    .rwm tr {
+      padding: 0.7rem 0;
+      border-top: 1px solid rgb(var(--g-tint) / 0.12);
+    }
+    .rwm tbody th,
+    .rwm td {
+      padding: 0.15rem 0;
+      border: 0;
+    }
+    .rwm td::before {
+      content: attr(data-label) ': ';
+      font-weight: 600;
+      color: rgb(var(--g-ink) / 0.6);
+    }
+  }
+</style>

@@ -48,18 +48,18 @@ const labelOnly = variant === 'subtle' && current === options[0];
     gap: 0.45rem;
     min-height: 2rem;
     padding: 0.2rem 0.7rem 0.2rem 0.85rem;
-    border: 1px solid rgb(255 255 255 / 0.28);
+    border: 1px solid rgb(var(--g-tint) / 0.28);
     border-radius: 999px;
     cursor: pointer;
     list-style: none;
     user-select: none;
-    color: #ffffff;
+    color: var(--g-strong);
   }
   .dd__button::-webkit-details-marker {
     display: none;
   }
   .dd__button:hover {
-    background: rgb(255 255 255 / 0.12);
+    background: rgb(var(--g-tint) / 0.12);
   }
   /* The label is for screen readers only. */
   .dd__label {
@@ -82,8 +82,8 @@ const labelOnly = variant === 'subtle' && current === options[0];
     width: 0.4rem;
     height: 0.4rem;
     margin-left: auto;
-    border-right: 2px solid rgb(255 255 255 / 0.75);
-    border-bottom: 2px solid rgb(255 255 255 / 0.75);
+    border-right: 2px solid rgb(var(--g-tint) / 0.75);
+    border-bottom: 2px solid rgb(var(--g-tint) / 0.75);
     transform: translateY(-0.15rem) rotate(45deg);
     transition: transform 0.15s ease;
   }

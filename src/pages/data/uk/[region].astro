@@ -89,16 +89,16 @@ const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: rgb(244 247 238 / 0.6);
+    color: rgb(var(--g-ink) / 0.6);
   }
   .rg a {
-    color: var(--color-olive-300);
+    color: var(--g-link);
   }
   .rg__title {
     margin: 0.2rem 0 0.8rem;
     font-size: clamp(1.6rem, 3vw, 2.2rem);
     font-weight: 700;
-    color: #ffffff;
+    color: var(--g-strong);
   }
   .rg__list {
     display: grid;
@@ -110,7 +110,7 @@ const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1rem;
     padding: 0.7rem 0;
-    border-top: 1px solid rgb(255 255 255 / 0.12);
+    border-top: 1px solid rgb(var(--g-tint) / 0.12);
     scroll-margin-top: 6rem;
   }
   .rg__row:target {
@@ -118,7 +118,7 @@ const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
   }
   .rg__row dt {
     font-weight: 600;
-    color: #ffffff;
+    color: var(--g-strong);
   }
   .rg__desc,
   .rg__src,
@@ -127,7 +127,7 @@ const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
     margin-top: 0.15rem;
     font-size: 0.75rem;
     font-weight: 400;
-    color: rgb(244 247 238 / 0.65);
+    color: rgb(var(--g-ink) / 0.65);
   }
   .rg__row dd {
     margin: 0;
@@ -136,7 +136,7 @@ const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
     font-size: 1.25rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: #ffffff;
+    color: var(--g-strong);
   }
   .rg__back {
     margin: 1rem 0 0;

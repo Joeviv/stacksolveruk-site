@@ -65,6 +65,40 @@ export const SERVICES_MENU: Section[] = [
     icon: ShieldExclamationIcon,
     subsections: [
       {
+        id: 'vulnerability-review',
+        title: 'Vulnerability Review and 90-Day Plan',
+        shortDescription: 'A practical first step: we review your internet-facing systems, cloud accounts and devices and give you a ranked 90-day plan. It is not a penetration test.',
+        fullDescription: COMING_SOON_DESC,
+        techBadge: 'Signed scope · 90-day plan',
+        implementationPlan: placeholderImpl,
+        features: [
+          { title: 'Signed scope first', description: 'Nothing is scanned until you sign the scope and written authorisation (Computer Misuse Act 1990).' },
+          { title: 'What we review', description: 'Internet-facing services, Microsoft 365 or Google Workspace settings, devices, backups and admin accounts.' },
+          { title: 'A plan you can act on', description: 'Findings ranked by risk, with who fixes what in the next 90 days.' },
+          { title: 'Not a penetration test', description: 'If you need one, the review shows where it is worth the money.' }
+        ],
+        image: placeholderImage,
+      },
+      {
+        id: 'security-retainer',
+        title: 'Monthly Security and Compliance Retainer',
+        shortDescription: 'For organisations of 10 to 250 people: a named security lead, monthly checks and a one-page report, with what is included agreed in writing.',
+        fullDescription: COMING_SOON_DESC,
+        techBadge: 'Monthly · one-page report',
+        implementationPlan: placeholderImpl,
+        features: [
+          { title: 'Backups checked', description: 'We check that backups run and that they can be restored.' },
+          { title: 'Access under control', description: 'MFA on every service, leavers removed and admin rights reviewed.' },
+          { title: 'Kept up to date', description: 'Devices, network and email patched within Cyber Essentials timescales.' },
+          { title: 'Vulnerability review twice a year', description: 'With the findings tracked to closure.' },
+          { title: 'Data protection kept current', description: 'Records of processing, breach log and ICO fee renewal kept in order.' },
+          { title: 'First response to an incident', description: 'A named contact during agreed hours, and a plan to follow.' },
+          { title: 'Staff awareness', description: 'A short security session for your staff every six months.' },
+          { title: 'One-page monthly report', description: 'What we checked, what changed and what needs a decision. What is included, and what is not, is set out in the contract.' }
+        ],
+        image: placeholderImage,
+      },
+      {
         id: 'cyber-essentials-plus',
         title: 'Cyber Essentials Plus',
         shortDescription: 'We prepare you for Cyber Essentials and Cyber Essentials Plus, and keep you compliant all year.',
@@ -88,7 +122,8 @@ export const SERVICES_MENU: Section[] = [
         features: [
           { title: 'Web application testing', description: 'OWASP-aligned assessment of your web platforms and APIs.' },
           { title: 'Infrastructure testing', description: 'Internal and external network testing against modern threat models.' },
-          { title: 'Cloud security review', description: 'AWS, Azure and Google Cloud security configuration review against CIS benchmarks.' }
+          { title: 'Cloud security review', description: 'AWS, Azure and Google Cloud security configuration review against CIS benchmarks.' },
+          { title: 'Written authorisation', description: 'Every test runs under a signed scope and written authorisation (Computer Misuse Act 1990). Where a contract requires a CREST or CHECK accredited tester, we arrange one.' }
         ],
         image: placeholderImage,
       },
@@ -101,7 +136,7 @@ export const SERVICES_MENU: Section[] = [
         features: [
           { title: 'Strategic security leadership', description: 'Board-level reporting, risk register ownership, regulatory engagement.' },
           { title: 'Programme delivery', description: 'Drives the implementation of the security roadmap with our delivery team.' },
-          { title: 'Senior practitioners only', description: '15+ years of CISO and equivalent experience across regulated industries.' }
+          { title: 'A named security lead', description: 'One accountable person who owns your security roadmap and reports to your board.' }
         ],
         image: placeholderImage,
       },
@@ -120,12 +155,12 @@ export const SERVICES_MENU: Section[] = [
       {
         id: 'incident-response',
         title: 'Incident Response',
-        shortDescription: 'On-call retainer, playbook development and tabletop exercises.',
+        shortDescription: 'Incident response retainer with agreed hours, playbooks and tabletop exercises.',
         fullDescription: COMING_SOON_DESC,
         techBadge: 'NIST 800-61 · SANS',
         implementationPlan: placeholderImpl,
         features: [
-          { title: 'IR retainer', description: 'Defined SLA, named responders, regular drills.' },
+          { title: 'IR retainer', description: 'Response hours and times agreed in writing, named contacts, regular drills.' },
           { title: 'Tabletop exercises', description: 'Board, IT and business-line scenarios facilitated by senior practitioners.' }
         ],
         image: placeholderImage,
@@ -151,6 +186,21 @@ export const SERVICES_MENU: Section[] = [
     title: 'AI & All Its Flavours',
     icon: CpuChipIcon,
     subsections: [
+      {
+        id: 'sovereign-ai',
+        title: 'Sovereign AI',
+        shortDescription: 'Private AI that runs on a machine in your office or in a UK-hosted environment you control. Your documents are not sent to a public AI service.',
+        fullDescription: COMING_SOON_DESC,
+        techBadge: 'On-premises or UK-hosted · DPIA where needed',
+        implementationPlan: placeholderImpl,
+        features: [
+          { title: 'Your data stays yours', description: "Your documents are not sent to a public AI service and are not used to train anyone's models." },
+          { title: 'Access by person and team', description: 'Each person sees only what their role allows, with a usage log for your audits.' },
+          { title: 'Agreed in writing', description: 'We agree in writing which data may go where, and complete a data protection impact assessment where personal data is involved.' },
+          { title: 'Start with a pilot', description: 'One process or set of documents first, with a clear go or no-go before you scale.' }
+        ],
+        image: placeholderImage,
+      },
       {
         id: 'ethical-ai-sandbox',
         title: 'Ethical AI Sandbox',
@@ -325,10 +375,10 @@ export const SERVICES_MENU: Section[] = [
         title: 'DPO-as-a-Service',
         shortDescription: 'Outsourced Data Protection Officer aligned with UK GDPR and DPA 2018.',
         fullDescription: COMING_SOON_DESC,
-        techBadge: 'UK GDPR · DPA 2018 · CIPP/E',
+        techBadge: 'UK GDPR · DPA 2018',
         implementationPlan: placeholderImpl,
         features: [
-          { title: 'Independent oversight', description: 'CIPP/E certified DPO acting as your statutory contact.' },
+          { title: 'Independent oversight', description: 'An outsourced DPO acting as your contact point for the ICO and for the people whose data you hold.' },
           { title: 'DSAR & breach handling', description: 'Process design and operational support for data subject requests and breaches.' }
         ],
         image: placeholderImage,
@@ -340,7 +390,7 @@ export const SERVICES_MENU: Section[] = [
         fullDescription: COMING_SOON_DESC,
         implementationPlan: placeholderImpl,
         features: [
-          { title: 'Lead Auditor expertise', description: 'IRCA-certified Lead Auditors for ISO 27001 and related standards.' },
+          { title: 'Independent audit', description: 'Internal audits against ISO 27001 and related standards, run separately from the people who built the controls.' },
           { title: 'Findings management', description: 'Structured non-conformity reporting and remediation tracking.' }
         ],
         image: placeholderImage,
@@ -359,18 +409,18 @@ export const SERVICES_MENU: Section[] = [
         title: 'ISO/IEC 27001:2022',
         shortDescription: 'Information Security Management System — implementation, certification support, surveillance.',
         fullDescription: COMING_SOON_DESC,
-        techBadge: 'IRCA Lead Implementer',
+        techBadge: 'ISO/IEC 27001:2022',
         implementationPlan: placeholderImpl,
         features: [
           { title: 'Fixed-fee implementation', description: 'Predictable scope, predictable cost, predictable timeline.' },
-          { title: 'Audit body partnerships', description: 'Coordination with UKAS-accredited certification bodies.' }
+          { title: 'Certification body coordination', description: 'The certificate is issued by a UKAS-accredited certification body, not by us. We prepare you and coordinate the audit.' }
         ],
         image: placeholderImage,
       },
       {
         id: 'iso-42001',
         title: 'ISO/IEC 42001:2023 (AI Management)',
-        shortDescription: 'The new AI Management System standard — one of the few UK practices delivering this today.',
+        shortDescription: 'The AI management system standard: policies, risk assessment and controls for the AI you build or use.',
         fullDescription: COMING_SOON_DESC,
         techBadge: 'ISO 42001 · NIST AI RMF · EU AI Act',
         implementationPlan: placeholderImpl,
@@ -465,13 +515,13 @@ export const SERVICES_MENU: Section[] = [
       },
       {
         id: 'tlpt-testing',
-        title: 'TLPT (Threat-Led Penetration Testing)',
-        shortDescription: 'DORA-mandated threat-led penetration testing for significant financial entities.',
+        title: 'TLPT Readiness',
+        shortDescription: 'Preparation for DORA threat-led penetration testing: scoping, governance and remediation. The test itself is run by qualified external testers under the authority\'s oversight.',
         fullDescription: COMING_SOON_DESC,
         techBadge: 'TIBER-EU · DORA',
         implementationPlan: placeholderImpl,
         features: [
-          { title: 'TIBER-EU aligned', description: 'Methodology consistent with EU regulator expectations.' }
+          { title: 'TIBER-EU aligned preparation', description: 'Scope, control team and remediation planned the way the TIBER-EU framework expects.' }
         ],
         image: placeholderImage,
       },
@@ -709,7 +759,7 @@ export const SERVICES_MENU: Section[] = [
         implementationPlan: placeholderImpl,
         features: [
           { title: 'Payroll coordination', description: 'We work with your payroll provider so people are paid correctly and on time.' },
-          { title: 'Pensions and benefits', description: 'Auto-enrolment and benefits administration handled.' }
+          { title: 'Pensions and benefits', description: 'Auto-enrolment and benefits administration coordinated with your providers; the employer duties stay with you.' }
         ],
         image: placeholderImage,
       }

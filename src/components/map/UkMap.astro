@@ -54,8 +54,8 @@ const label = (name: string, code: string) => (indicator ? `${name}: ${format(in
     overflow: visible;
   }
   .ukmap__region {
-    fill: rgb(255 255 255 / 0.13);
-    stroke: rgb(255 255 255 / 0.6);
+    fill: rgb(var(--g-tint) / 0.13);
+    stroke: rgb(var(--g-tint) / 0.6);
     stroke-width: 0.9;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
@@ -75,10 +75,10 @@ const label = (name: string, code: string) => (indicator ? `${name}: ${format(in
     stroke-width: 1.6;
   }
   .ukmap--focus .ukmap__link:not(.ukmap__link--current) .ukmap__region {
-    fill: rgb(255 255 255 / 0.07);
-    stroke: rgb(255 255 255 / 0.3);
+    fill: rgb(var(--g-tint) / 0.07);
+    stroke: rgb(var(--g-tint) / 0.3);
   }
-  .ukmap--colour .q0 { fill: rgb(255 255 255 / 0.04); stroke-dasharray: 2 2; }
+  .ukmap--colour .q0 { fill: rgb(var(--g-tint) / 0.04); stroke-dasharray: 2 2; }
   .ukmap--colour .q1 { fill: rgb(155 184 74 / 0.12); }
   .ukmap--colour .q2 { fill: rgb(155 184 74 / 0.28); }
   .ukmap--colour .q3 { fill: rgb(155 184 74 / 0.46); }
@@ -86,7 +86,7 @@ const label = (name: string, code: string) => (indicator ? `${name}: ${format(in
   .ukmap--colour .q5 { fill: rgb(155 184 74 / 0.9); }
   .ukmap--colour .ukmap__link:hover .ukmap__region,
   .ukmap--colour .ukmap__link:focus-visible .ukmap__region {
-    fill: rgb(255 255 255 / 0.7);
+    fill: rgb(var(--g-tint) / 0.45);
   }
   .ukmap__values {
     pointer-events: none;
@@ -96,8 +96,8 @@ const label = (name: string, code: string) => (indicator ? `${name}: ${format(in
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     text-anchor: middle;
-    fill: rgb(255 255 255 / 0.95);
-    stroke: rgb(10 14 9 / 0.6);
+    fill: rgb(var(--g-tint) / 0.95);
+    stroke: rgb(var(--g-veil) / 0.6);
     stroke-width: 3px;
     stroke-linejoin: round;
     paint-order: stroke;

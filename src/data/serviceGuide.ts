@@ -59,12 +59,12 @@ export const HIDDEN_SERVICES = new Set([
 ]);
 
 export const AREAS: Area[] = [
-  { id: 'cyber', label: 'Cyber Security', hint: 'Certify, test, respond' },
+  { id: 'cyber', label: 'Cyber Security', hint: 'Prepare, test, respond' },
   { id: 'governance', label: 'Governance', hint: 'Oversight and accountability' },
   { id: 'risk', label: 'Risk', hint: 'Registers, suppliers, resilience' },
   { id: 'compliance', label: 'Compliance', hint: 'ISO, SOC 2, GDPR, NIS2' },
   { id: 'hr', label: 'HR & Recruitment', hint: 'Contracts, onboarding, payroll' },
-  { id: 'systems', label: 'Business Systems', hint: 'ERP, FileMaker, support' },
+  { id: 'systems', label: 'Business Systems', hint: 'Private AI, ERP, support' },
 ];
 
 export const NEEDS: Need[] = [
@@ -74,7 +74,12 @@ export const NEEDS: Need[] = [
     weights: { 'cyber-essentials-plus': 5, 'gap-analysis': 1 } },
   { id: 'test', area: 'cyber', label: 'We want our defences tested',
     define: 'A penetration test is an authorised, simulated attack that finds weaknesses before real attackers do.',
-    weights: { 'penetration-testing': 5, 'security-architecture': 1, 'tlpt-testing': 1 } },
+    weights: { 'penetration-testing': 5, 'vulnerability-review': 3, 'security-architecture': 1, 'tlpt-testing': 1 } },
+  { id: 'start', area: 'cyber', label: 'We do not know where to start',
+    define: 'A vulnerability review looks at what attackers can see and reach today, and turns it into a short, ranked plan.',
+    weights: { 'vulnerability-review': 5, 'cyber-essentials-plus': 2, 'security-retainer': 1 } },
+  { id: 'ongoing', area: 'cyber', label: 'We want someone to look after security every month',
+    weights: { 'security-retainer': 5, 'vciso-retainer': 2 } },
   { id: 'incident', area: 'cyber', label: 'We have had an incident, or fear one',
     weights: { 'incident-response': 5, 'security-awareness': 1, 'penetration-testing': 1 } },
   { id: 'leadership', area: 'cyber', label: 'We need senior security leadership',
@@ -146,6 +151,9 @@ export const NEEDS: Need[] = [
     weights: { 'claris-filemaker-erp': 5 } },
   { id: 'systems-support', area: 'systems', label: 'Our existing systems need support',
     weights: { 'business-systems-support': 5 } },
+  { id: 'private-ai', area: 'systems', label: 'We want AI without sending our data to public tools',
+    define: 'Sovereign AI runs on a machine you own or in a UK-hosted environment you control, so your documents stay with you.',
+    weights: { 'sovereign-ai': 5 } },
 ];
 
 export const SIZES: Choice[] = [
@@ -172,10 +180,11 @@ export const EU: Choice[] = [
 export const BOOSTS: Boost[] = [
   { when: { sector: 'finance' }, reason: 'Financial services',
     weights: { 'dora-readiness': 2, 'tlpt-testing': 2, 'operational-resilience-uk': 1 } },
-  { when: { sector: 'health' }, reason: 'Healthcare', weights: { 'gdpr-uk-gdpr': 1, 'dpo-as-service': 1 } },
+  { when: { sector: 'health' }, reason: 'Healthcare', weights: { 'gdpr-uk-gdpr': 1, 'dpo-as-service': 1, 'sovereign-ai': 1 } },
+  { when: { sector: 'professional' }, reason: 'Professional services', weights: { 'sovereign-ai': 1, 'security-retainer': 1 } },
   { when: { eu: 'yes' }, reason: 'Works in the EU', weights: { 'nis2-readiness': 2, 'gdpr-uk-gdpr': 1 } },
-  { when: { size: 'micro' }, reason: 'Team of 1–9', weights: { 'cyber-essentials-plus': 1, 'vciso-retainer': 1 } },
-  { when: { size: 'small' }, reason: 'Team of 10–49', weights: { 'cyber-essentials-plus': 1, 'vciso-retainer': 1 } },
+  { when: { size: 'micro' }, reason: 'Team of 1–9', weights: { 'cyber-essentials-plus': 1, 'vciso-retainer': 1, 'vulnerability-review': 1 } },
+  { when: { size: 'small' }, reason: 'Team of 10–49', weights: { 'cyber-essentials-plus': 1, 'vciso-retainer': 1, 'security-retainer': 1 } },
   { when: { size: 'large' }, reason: 'Team of 250+', weights: { 'internal-audit': 1 } },
   { when: { urgent: true, need: 'incident' }, reason: 'It is urgent', weights: { 'incident-response': 5 } },
 ];
@@ -185,6 +194,7 @@ export const MOTIF_BY_AREA: Record<string, Motif> = {
 };
 
 export const MOTIF_BY_SERVICE: Record<string, Motif> = {
+  'vulnerability-review': 'radar', 'security-retainer': 'pulse', 'sovereign-ai': 'neural',
   'cyber-essentials-plus': 'shield', 'penetration-testing': 'target', 'vciso-retainer': 'radar',
   'security-architecture': 'network', 'incident-response': 'pulse', 'security-awareness': 'people',
   'ethical-ai-sandbox': 'stack', 'private-rag': 'neural', 'ai-governance-iso-42001': 'seal', 'agentic-ai': 'network',
@@ -202,6 +212,7 @@ export const MOTIF_BY_SERVICE: Record<string, Motif> = {
 
 // Contact form topics (ContactForm.tsx). Services without a matching topic fall back to 'other'.
 const TOPIC_BY_SERVICE: Record<string, string> = {
+  'vulnerability-review': 'vulnerability-review', 'security-retainer': 'security-retainer', 'sovereign-ai': 'sovereign-ai',
   'cyber-essentials-plus': 'cyber-essentials-plus', 'penetration-testing': 'penetration-testing',
   'vciso-retainer': 'vciso', 'security-architecture': 'security-architecture',
   'incident-response': 'incident-response', 'security-awareness': 'security-awareness',
@@ -217,12 +228,12 @@ export function contactTopic(serviceId: string): string {
 
 // Where each service lives: exactly one area per service (the Services page anchors on it), plus related links.
 export const AREA_SERVICES: Record<string, { services: string[]; related: string[] }> = {
-  cyber: { services: ['cyber-essentials-plus', 'penetration-testing', 'vciso-retainer', 'security-architecture', 'incident-response', 'security-awareness'], related: [] },
+  cyber: { services: ['vulnerability-review', 'security-retainer', 'cyber-essentials-plus', 'penetration-testing', 'vciso-retainer', 'security-architecture', 'incident-response', 'security-awareness'], related: [] },
   governance: { services: ['gap-analysis', 'internal-audit', 'dpo-as-service'], related: ['vciso-retainer'] },
   risk: { services: ['risk-assessment', 'tprm-programme', 'dora-readiness', 'operational-resilience-uk', 'iso-22301-bcm', 'tlpt-testing'], related: [] },
   compliance: { services: ['iso-27001', 'iso-27701-privacy', 'soc-2', 'gdpr-uk-gdpr', 'nis2-readiness'], related: ['cyber-essentials-plus'] },
   hr: { services: ['hr-advisory', 'hr-onboarding', 'hr-payroll-benefits'], related: [] },
-  systems: { services: ['claris-filemaker-erp', 'erp-consulting-migration', 'business-systems-support'], related: [] },
+  systems: { services: ['sovereign-ai', 'claris-filemaker-erp', 'erp-consulting-migration', 'business-systems-support'], related: [] },
 };
 
 // What an area shows: its own services first, then the related ones.
