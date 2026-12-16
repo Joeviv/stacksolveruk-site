@@ -124,7 +124,7 @@ We may collect and process the following categories of personal data:
 - **Identity** — name, job title, employer (you provide directly).
 - **Contact** — email, phone, postal address (you provide directly).
 - **Professional** — industry, role, organisation size (you provide directly).
-- **Technical** — IP address, browser type, pages requested and time of request (automatically, in our hosting provider's server logs).
+- **Technical** — IP address, browser type, pages requested and time of request (automatically, in our hosting provider's server logs). When you use our contact form we also keep a security log of the time, your IP address and browser type, without your message, for 30 days to detect and investigate abuse (legitimate interests).
 - **Communications** — messages exchanged, meeting notes (when you communicate with us).
 - **Marketing preferences** — opt-in / opt-out status (you provide directly).
 
@@ -171,6 +171,7 @@ We retain personal data only as long as necessary for the purposes for which it 
 - Enquiry data (no engagement): 24 months from last contact.
 - Client engagement data: duration of contract + 7 years (HMRC requirement).
 - Marketing preferences: until you withdraw consent or opt out.
+- Contact form security log (time, IP address, browser type): 30 days.
 - Financial records: 7 years (Companies Act / HMRC).
 
 ## 9. Your Rights
