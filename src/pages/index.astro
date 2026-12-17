@@ -7,7 +7,7 @@ import HomeExperience from '../components/HomeExperience';
 import HeroScene, { type HeroScreen } from '../components/HeroScene';
 import { HERO_SCENE } from '../data/heroScene';
 import { SERVICES_MENU } from '../data/menuData';
-import { AREAS, HIDDEN_SERVICES, servicesForArea, validateGuide, type GuideService } from '../data/serviceGuide';
+import { AREAS, HIDDEN_SERVICES, servicesForArea, servicePath, validateGuide, type GuideService } from '../data/serviceGuide';
 import CalendarView from '../components/calendar/CalendarView.astro';
 import WhatsChanging from '../components/WhatsChanging.astro';
 import { FIRST_MONTH } from '../data/agenda';
@@ -21,7 +21,7 @@ const allServices: GuideService[] = SERVICES_MENU.flatMap((section) =>
     id: sub.id,
     title: sub.title,
     summary: sub.shortDescription,
-    href: `/services#${sub.id}`,
+    href: servicePath(sub.id),
     section: section.title,
     features: sub.features.map((f) => (typeof f === 'string' ? f : f.title)),
     plan: sub.implementationPlan.map((p) => ({ title: p.title, description: p.description })),

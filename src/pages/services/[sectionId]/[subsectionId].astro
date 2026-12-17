@@ -1,15 +1,15 @@
 ---
 // File: src/pages/services/[sectionId]/[subsectionId].astro
-// Old service pages now point to the service's card on the Services page.
+// Old service addresses (/services/<section>/<service>/) now point to the service's own page.
 import Redirect from '../../../components/Redirect.astro';
 import { SERVICES_MENU } from '../../../data/menuData';
-import { HIDDEN_SERVICES } from '../../../data/serviceGuide';
+import { HIDDEN_SERVICES, servicePath } from '../../../data/serviceGuide';
 
 export async function getStaticPaths() {
   return SERVICES_MENU.flatMap((section) =>
     section.subsections.map((sub) => ({
       params: { sectionId: section.id, subsectionId: sub.id },
-      props: { to: HIDDEN_SERVICES.has(sub.id) ? '/services' : `/services#${sub.id}` },
+      props: { to: HIDDEN_SERVICES.has(sub.id) ? '/services' : servicePath(sub.id) },
     })),
   );
 }

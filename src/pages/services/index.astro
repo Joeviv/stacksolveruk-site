@@ -1,11 +1,11 @@
 ---
 // File: src/pages/services/index.astro
-// All services on one page, grouped by the six areas. Each service has its own anchor (/services#<id>).
+// All services on one page, grouped by the six areas. Each card links to the service's own page (/services/<id>/).
 import Layout from '../../layouts/Layout.astro';
 import ServiceArt from '../../components/ServiceArt';
 import { SERVICES_MENU } from '../../data/menuData';
 import { servicesJsonLd } from '../../data/catalog';
-import { AREAS, AREA_SERVICES, MOTIF_BY_AREA, MOTIF_BY_SERVICE, contactTopic, validateGuide } from '../../data/serviceGuide';
+import { AREAS, AREA_SERVICES, MOTIF_BY_AREA, MOTIF_BY_SERVICE, contactTopic, servicePath, validateGuide } from '../../data/serviceGuide';
 
 const all = SERVICES_MENU.flatMap((section) => section.subsections);
 validateGuide(all.map((s) => s.id));
@@ -73,7 +73,7 @@ const featureText = (f: string | { title: string; description: string }) => (typ
                 />
               </div>
               <div class="flex flex-1 flex-col p-5">
-                <h3 class="text-lg font-semibold text-zinc-900 dark:text-white">{s.title}</h3>
+                <h3 class="text-lg font-semibold text-zinc-900 dark:text-white"><a href={servicePath(s.id)} class="hover:text-olive-700 dark:hover:text-olive-400 hover:underline underline-offset-4">{s.title}</a></h3>
                 <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{s.shortDescription}</p>
                 {s.features.length > 0 && (
                   <details class="mt-3 text-sm group/d">
@@ -87,7 +87,8 @@ const featureText = (f: string | { title: string; description: string }) => (typ
                     </ul>
                   </details>
                 )}
-                <div class="mt-auto pt-5">
+                <div class="mt-auto pt-5 flex flex-wrap items-center gap-3">
+                  <a href={servicePath(s.id)} class="text-sm font-medium text-zinc-700 dark:text-zinc-300 underline underline-offset-4 hover:text-zinc-900 dark:hover:text-white">Full details <span aria-hidden="true">→</span></a>
                   <a href={`/contact?topic=${encodeURIComponent(contactTopic(s.id))}`} class="inline-flex items-center gap-2 rounded-lg border border-olive-500 bg-olive-500 px-3.5 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-olive-600">
                     Discuss this with us <span aria-hidden="true">→</span>
                   </a>
