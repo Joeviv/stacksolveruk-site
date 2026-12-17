@@ -396,6 +396,9 @@ export default function HomeExperience({ services, headingLevel = 'h1' }: Props)
                         >
                           <InformationCircleIcon className="h-4 w-4" aria-hidden /> {info ? 'Less' : 'What is it?'}
                         </button>
+                        <a href={r.service.href} className="inline-flex items-center gap-1 text-sm font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white">
+                          Full details <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden />
+                        </a>
                       </div>
                     </div>
                   </article>

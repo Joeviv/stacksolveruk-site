@@ -5,7 +5,7 @@
 // Rule: state only what is true today, and change REVIEWED whenever a fact is checked or edited.
 
 import { SERVICES_MENU } from './menuData';
-import { AREAS, AREA_SERVICES } from './serviceGuide';
+import { AREAS, AREA_SERVICES, servicePath } from './serviceGuide';
 
 export const REVIEWED = '2026-11-26';
 
@@ -84,7 +84,7 @@ export function catalogServices(): CatalogArea[] {
     services: AREA_SERVICES[area.id].services.map((id) => {
       const s = byId.get(id);
       if (!s) throw new Error(`catalog: service "${id}" is listed in AREA_SERVICES but missing from menuData`);
-      return { id, title: s.title, description: s.shortDescription, url: `${SITE_URL}/services#${id}` };
+      return { id, title: s.title, description: s.shortDescription, url: `${SITE_URL}${servicePath(id)}` };
     }),
   }));
 }

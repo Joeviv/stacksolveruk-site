@@ -8,10 +8,12 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      // Exclude the private internal working document and the pages that only redirect.
+      // Exclude the private internal working document and the pages that only redirect: old section pages
+      // (/services/<section>/) and old service addresses (/services/<section>/<service>/). Service pages stay in.
       filter: (page) =>
         !page.includes('/fox4ndstack') &&
-        !/\/services\/.+/.test(page) &&
+        !/\/services\/[^/]+\/[^/]+\/?$/.test(page) &&
+        !/\/services\/(cyber|ai|areas-ai|grc|iso-compliance|risk-resilience|ai-security|local-ai|erp|hr-support)\/?$/.test(page) &&
         !/\/(trust|method|industries)\/?$/.test(page),
     })
   ],

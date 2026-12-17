@@ -1,0 +1,223 @@
+---
+// One page per visible service (/services/<id>/): what it is, what you get, how it works, the sectors and rules it
+// answers, common questions and the way to start. Built from the services menu, the full copy in serviceDetails.ts,
+// the risk watch and the sector compliance maps, so every fact here is also sourced elsewhere on the site.
+// Structured data: Service, BreadcrumbList and, where the page shows questions, FAQPage.
+import Layout from '../layouts/Layout.astro';
+import ServiceArt from './ServiceArt';
+import type { SubSection } from '../data/menuData';
+import { AREAS, AREA_SERVICES, MOTIF_BY_SERVICE, contactTopic, servicePath } from '../data/serviceGuide';
+import { detailsFor } from '../data/serviceDetails';
+import { RISK_WATCH } from '../data/riskWatch';
+import { ORG, ORG_ID, SITE_URL } from '../data/catalog';
+
+interface Props {
+  service: SubSection;
+  titles: Map<string, string>;
+}
+const { service: s, titles } = Astro.props;
+const area = AREAS.find((a) => AREA_SERVICES[a.id].services.includes(s.id))!;
+const detail = detailsFor(s.id);
+const steps = detail?.steps ?? s.implementationPlan.map((p) => ({ title: p.title, description: p.description }));
+const features = s.features.map((f) => (typeof f === 'string' ? { title: f, description: '' } : f));
+const related = [...AREA_SERVICES[area.id].services, ...AREA_SERVICES[area.id].related].filter((id) => id !== s.id).slice(0, 6);
+const sectors = RISK_WATCH.filter((w) => w.services.some((l) => l.id === s.id));
+const seen = new Set<string>();
+const rules = RISK_WATCH.flatMap((w) => w.matrix.filter((r) => r.services.some((l) => l.id === s.id)).map((r) => ({ ...r, sector: w.short })))
+  .filter((r) => (seen.has(r.rule) ? false : (seen.add(r.rule), true)));
+const url = `${SITE_URL}${servicePath(s.id)}`;
+const description = s.shortDescription;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: s.title,
+      description: detail ? `${description} ${detail.intro[0]}` : description,
+      url,
+      serviceType: area.label,
+      category: area.label,
+      provider: { '@id': ORG_ID },
+      areaServed: ORG.areaServed,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${s.title}: what is included`,
+        itemListElement: features.map((f) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: f.title, description: f.description || undefined } })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Services', item: `${SITE_URL}/services` },
+        { '@type': 'ListItem', position: 2, name: area.label, item: `${SITE_URL}/services#${area.id}` },
+        { '@type': 'ListItem', position: 3, name: s.title, item: url },
+      ],
+    },
+    ...(detail && detail.faqs.length
+      ? [{ '@type': 'FAQPage', mainEntity: detail.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+      : []),
+  ],
+};
+const contact = `/contact?topic=${encodeURIComponent(contactTopic(s.id))}`;
+---
+
+<Layout title={`${s.title} | StackSolver UK`} description={description} canonicalURL={url}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+  <section class="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black">
+    <ServiceArt
+      motif={MOTIF_BY_SERVICE[s.id] ?? 'network'}
+      seedKey={`sp-${s.id}`}
+      className="pointer-events-none absolute right-0 top-0 hidden h-full w-1/2 text-olive-600 opacity-30 dark:text-olive-400 md:block [mask-image:radial-gradient(ellipse_70%_80%_at_70%_45%,black_35%,transparent_75%)]"
+    />
+    <div class="relative max-w-4xl mx-auto px-6 lg:px-8 pt-10 pb-12 lg:pt-14">
+      <nav aria-label="Breadcrumb" class="text-sm text-zinc-500">
+        <a href="/services" class="hover:text-zinc-900 dark:hover:text-white">Services</a>
+        <span aria-hidden="true"> / </span>
+        <a href={`/services#${area.id}`} class="hover:text-zinc-900 dark:hover:text-white">{area.label}</a>
+      </nav>
+      <h1 class="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white">{s.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-300">{description}</p>
+      {s.techBadge && <p class="mt-4 inline-block rounded-full border border-olive-500/40 px-3 py-1 text-xs font-mono text-olive-700 dark:text-olive-400">{s.techBadge}</p>}
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={contact} class="inline-flex items-center gap-2 rounded-lg border border-olive-500 bg-olive-500 px-5 py-2.5 font-semibold text-zinc-900 hover:bg-olive-600">Discuss this with us <span aria-hidden="true">→</span></a>
+        <a href="/services" class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 px-5 py-2.5 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900">All services</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto px-6 lg:px-8 py-12 space-y-14">
+    {
+      detail && (
+        <section class="space-y-4 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
+          {detail.intro.map((p) => <p>{p}</p>)}
+        </section>
+      )
+    }
+
+    <section>
+      <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">What's included</h2>
+      <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+        {
+          features.map((f) => (
+            <li class="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4">
+              <p class="font-semibold text-zinc-900 dark:text-white">{f.title}</p>
+              {f.description && <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{f.description}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      detail && (
+        <section>
+          <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">What you get</h2>
+          <ul class="mt-4 space-y-2 text-zinc-700 dark:text-zinc-300">
+            {detail.deliverables.map((d) => (
+              <li class="flex items-start gap-3"><span class="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-olive-500" />{d}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section>
+      <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">How it works</h2>
+      <ol class="mt-5 grid gap-4 sm:grid-cols-2">
+        {
+          steps.map((p, i) => (
+            <li class="rounded-xl bg-zinc-50 dark:bg-zinc-950 p-4">
+              <p class="text-xs font-mono text-olive-700 dark:text-olive-400">Step {i + 1}</p>
+              <p class="mt-1 font-semibold text-zinc-900 dark:text-white">{p.title}</p>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{p.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    {
+      (sectors.length > 0 || rules.length > 0) && (
+        <section>
+          <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Who it is for</h2>
+          {sectors.length > 0 && (
+            <p class="mt-3 text-zinc-700 dark:text-zinc-300">
+              Sectors where we recommend it:{' '}
+              {sectors.map((w, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={w.href} class="underline underline-offset-4 hover:text-olive-700 dark:hover:text-olive-400">{w.name}</a>
+                </>
+              ))}
+              .
+            </p>
+          )}
+          {rules.length > 0 && (
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="text-xs uppercase tracking-wide text-zinc-500">
+                  <tr><th class="py-2 pr-4">Rule or standard</th><th class="py-2 pr-4">What it asks</th><th class="py-2">Sector</th></tr>
+                </thead>
+                <tbody>
+                  {rules.map((r) => (
+                    <tr class="border-t border-zinc-200 dark:border-zinc-800 align-top">
+                      <th scope="row" class="py-3 pr-4 font-semibold text-zinc-900 dark:text-white">
+                        {r.source ? <a href={r.source.href} rel="noopener noreferrer" class="underline underline-offset-4">{r.rule}</a> : r.rule}
+                      </th>
+                      <td class="py-3 pr-4 text-zinc-700 dark:text-zinc-300">{r.asks}</td>
+                      <td class="py-3 text-zinc-500">{r.sector}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    {
+      detail && detail.faqs.length > 0 && (
+        <section>
+          <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Common questions</h2>
+          <div class="mt-5 divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+            {detail.faqs.map((f) => (
+              <details class="group py-4">
+                <summary class="cursor-pointer list-none font-semibold text-zinc-900 dark:text-white flex justify-between gap-4">
+                  {f.q}
+                  <span aria-hidden="true" class="text-zinc-400 group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="mt-3 text-zinc-700 dark:text-zinc-300">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      related.length > 0 && (
+        <section>
+          <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Related services</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {related.map((id) => (
+              <li>
+                <a href={servicePath(id)} class="inline-block rounded-full border border-zinc-300 dark:border-zinc-700 px-4 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 hover:border-olive-500 hover:text-zinc-900 dark:hover:text-white">{titles.get(id) ?? id}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="rounded-2xl bg-olive-500/10 p-8 text-center">
+      <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Talk to us about {s.title}</h2>
+      <p class="mt-2 text-zinc-600 dark:text-zinc-400">Tell us what is happening and we will reply within two working days with a clear next step.</p>
+      <a href={contact} class="mt-6 inline-flex items-center gap-2 rounded-lg border border-olive-500 bg-olive-500 px-5 py-2.5 font-semibold text-zinc-900 hover:bg-olive-600">Discuss this with us <span aria-hidden="true">→</span></a>
+      <p class="mt-4 text-xs text-zinc-500">General information, not advice for your organisation.</p>
+    </section>
+  </div>
+</Layout>

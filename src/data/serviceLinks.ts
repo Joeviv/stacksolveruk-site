@@ -1,7 +1,7 @@
 // "How we can help": links from calendar dates, news items and cyber figures to the services that answer them.
 // Rules by id; every service id is checked against the services menu at build time (a hidden or unknown id fails).
 import { SERVICES_MENU } from './menuData';
-import { HIDDEN_SERVICES } from './serviceGuide';
+import { HIDDEN_SERVICES, servicePath } from './serviceGuide';
 import type { CalendarEvent } from './agenda';
 
 const TITLES = new Map(SERVICES_MENU.flatMap((s) => s.subsections.map((sub) => [sub.id, sub.title] as const)));
@@ -14,7 +14,7 @@ const link = (id: string): ServiceLink => {
   const title = TITLES.get(id);
   if (!title) throw new Error(`serviceLinks: unknown service "${id}"`);
   if (HIDDEN_SERVICES.has(id)) throw new Error(`serviceLinks: service "${id}" is hidden on the site`);
-  return { id, title, href: `/services#${id}` };
+  return { id, title, href: servicePath(id) };
 };
 
 // First matching rule wins. Conferences, festivals and most yearly dates get no link: they are dates, not problems.

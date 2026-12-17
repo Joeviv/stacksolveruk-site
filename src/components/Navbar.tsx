@@ -8,7 +8,7 @@ import {
   ArrowRightIcon,
 } from '@heroicons/react/24/outline';
 import { SERVICES_MENU } from '../data/menuData';
-import { AREAS, AREA_SERVICES } from '../data/serviceGuide';
+import { AREAS, AREA_SERVICES, servicePath } from '../data/serviceGuide';
 import { AREA_ICON } from './areaIcons';
 import ThemeToggle from './ThemeToggle';
 import Logo from './Logo';
@@ -101,7 +101,7 @@ export default function Navbar() {
                               </a>
                               <div className="mt-2 space-y-1.5 pl-7">
                                 {services.map((s) => (
-                                  <a key={s.id} href={`/services#${s.id}`} className="block text-sm text-zinc-500 transition-colors hover:text-olive-600 dark:text-zinc-400 dark:hover:text-olive-400">
+                                  <a key={s.id} href={servicePath(s.id)} className="block text-sm text-zinc-500 transition-colors hover:text-olive-600 dark:text-zinc-400 dark:hover:text-olive-400">
                                     {s.title}
                                   </a>
                                 ))}

@@ -1,19 +1,30 @@
 ---
 // File: src/pages/services/[sectionId]/index.astro
-// Old section pages now point to their area on the Services page.
+// Two kinds of page share this address level:
+//  - /services/<service-id>/: the page of each visible service (ServicePage.astro);
+//  - /services/<old-section-id>/: old section pages, which point to their area on the Services page.
+// Section ids and service ids never overlap; the build fails if they do.
 import Redirect from '../../../components/Redirect.astro';
-import { SERVICES_MENU } from '../../../data/menuData';
+import ServicePage from '../../../components/ServicePage.astro';
+import { SERVICES_MENU, type SubSection } from '../../../data/menuData';
 import { AREAS, AREA_SERVICES } from '../../../data/serviceGuide';
 
 export async function getStaticPaths() {
   const areaOf = new Map(AREAS.flatMap((a) => AREA_SERVICES[a.id].services.map((id) => [id, a.id] as const)));
-  return SERVICES_MENU.map((section) => {
+  const byId = new Map(SERVICES_MENU.flatMap((s) => s.subsections).map((s) => [s.id, s]));
+  const titles = new Map([...byId].map(([id, s]) => [id, s.title]));
+  const sections = SERVICES_MENU.map((section) => {
     const area = section.subsections.map((s) => areaOf.get(s.id)).find(Boolean);
     return { params: { sectionId: section.id }, props: { to: area ? `/services#${area}` : '/services' } };
   });
+  // Visible services: the ones placed in an area (hidden services are in none).
+  const services = [...areaOf.keys()].map((id) => ({ params: { sectionId: id }, props: { service: byId.get(id)!, titles } }));
+  const clash = services.filter((p) => sections.some((s) => s.params.sectionId === p.params.sectionId));
+  if (clash.length) throw new Error(`services: id used by a section and a service [${clash.map((c) => c.params.sectionId).join(', ')}]`);
+  return [...sections, ...services];
 }
 
-const { to } = Astro.props;
+const props = Astro.props as { to?: string; service?: SubSection; titles?: Map<string, string> };
 ---
 
-<Redirect to={to} />
+{props.service ? <ServicePage service={props.service} titles={props.titles!} /> : <Redirect to={props.to!} />}

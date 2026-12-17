@@ -226,6 +226,9 @@ export function contactTopic(serviceId: string): string {
   return TOPIC_BY_SERVICE[serviceId] ?? 'other';
 }
 
+/** The page of a service: /services/<id>/ (hidden services have none). */
+export const servicePath = (id: string) => `/services/${id}/`;
+
 // Where each service lives: exactly one area per service (the Services page anchors on it), plus related links.
 export const AREA_SERVICES: Record<string, { services: string[]; related: string[] }> = {
   cyber: { services: ['vulnerability-review', 'security-retainer', 'cyber-essentials-plus', 'penetration-testing', 'vciso-retainer', 'security-architecture', 'incident-response', 'security-awareness'], related: [] },
