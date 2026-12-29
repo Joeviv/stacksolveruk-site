@@ -1,22 +1,27 @@
 ---
-// The country row: a small outline of each country with its full name. The UK is live and opens its map; the
-// European countries are shown in the same line, switched off and marked "soon", with no data yet.
+// The country row: a small outline of each country with its full name. Each one opens its regional map.
 // The UK is not in the EU: the row is labelled "Europe". Outlines: Natural Earth (public domain). No JavaScript.
 import { ICONS } from '../data/map';
+import { COUNTRIES as MAPS, countryPath } from '../data/countries';
 
 interface Props {
   iconOnly?: boolean; // just the UK outline (for the button next to the city filter)
   compact?: boolean; // the small row in the calendar rail
+  current?: string; // id of the country on show (data/countries.ts)
 }
-const { iconOnly = false, compact = false } = Astro.props;
+const { iconOnly = false, compact = false, current } = Astro.props;
 const COUNTRIES = [
-  { id: 'UK', name: 'United Kingdom', href: '/data/uk/' },
-  { id: 'IE', name: 'Ireland' },
-  { id: 'FR', name: 'France' },
-  { id: 'DE', name: 'Germany' },
-  { id: 'NL', name: 'Netherlands' },
-  { id: 'ES', name: 'Spain' },
-];
+  { icon: 'UK', id: 'uk' },
+  { icon: 'IE', id: 'ireland' },
+  { icon: 'FR', id: 'france' },
+  { icon: 'DE', id: 'germany' },
+  { icon: 'NL', id: 'netherlands' },
+  { icon: 'ES', id: 'spain' },
+].map(({ icon, id }) => {
+  const c = MAPS.find((x) => x.id === id);
+  if (!c) throw new Error(`country row: no map for "${id}"`);
+  return { icon, id, name: c.name, href: countryPath(c) };
+});
 const uk = ICONS.UK;
 ---
 
@@ -30,7 +35,7 @@ const uk = ICONS.UK;
       <p class="cr__label">Europe · regional data</p>
       <ul>
         {COUNTRIES.map((c) => {
-          const ic = ICONS[c.id];
+          const ic = ICONS[c.icon];
           const inner = (
             <>
               <svg viewBox={`0 0 ${ic.w} ${ic.h}`} aria-hidden="true" focusable="false">
@@ -38,22 +43,15 @@ const uk = ICONS.UK;
               </svg>
               <span class="cr__text">
                 <span class="cr__name">{c.name}</span>
-                {!c.href && <span class="cr__soon">soon</span>}
               </span>
             </>
           );
           return (
             <li>
-              {c.href ? (
-                <a class="cr__item cr__item--on" href={c.href} title={`${c.name}: official data by region`}>
-                  {inner}
-                  <span class="cr__sr"> by region</span>
-                </a>
-              ) : (
-                <span class="cr__item" title={`${c.name}: coming soon`}>
-                  {inner}
-                </span>
-              )}
+              <a class:list={['cr__item cr__item--link', { 'cr__item--on': c.id === current }]} href={c.href} aria-current={c.id === current ? 'true' : undefined} title={`${c.name}: official data by region`}>
+                {inner}
+                <span class="cr__sr"> by region</span>
+              </a>
             </li>
           );
         })}
@@ -117,16 +115,18 @@ const uk = ICONS.UK;
     width: 1.6rem;
     height: 1.6rem;
   }
-  .cr__item--on {
+  .cr__item--link {
     opacity: 1;
+  }
+  .cr__item--on {
     border-color: var(--color-olive-500);
     background: rgb(133 160 58 / 0.18);
   }
   .cr__item--on svg path {
     fill: var(--color-olive-400);
   }
-  .cr__item--on:hover,
-  .cr__item--on:focus-visible {
+  .cr__item--link:hover,
+  .cr__item--link:focus-visible {
     background: rgb(133 160 58 / 0.32);
   }
   .cr__text {
@@ -137,11 +137,6 @@ const uk = ICONS.UK;
     font-size: 0.72rem;
     font-weight: 600;
     white-space: nowrap;
-  }
-  .cr__soon {
-    font-size: 0.56rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
   .cr__more {
     place-content: center;
@@ -170,9 +165,6 @@ const uk = ICONS.UK;
   }
   .cr--compact .cr__name {
     font-size: 0.8rem;
-  }
-  .cr--compact .cr__soon {
-    font-size: 0.52rem;
   }
   .cr--compact .cr__more {
     min-height: 0;

@@ -1,0 +1,23 @@
+---
+// /data/<country>/: a country by region, with official data.
+import Layout from '../../../layouts/Layout.astro';
+import MapView from '../../../components/map/MapView.astro';
+import { COUNTRIES, type Country } from '../../../data/countries';
+
+export function getStaticPaths() {
+  return COUNTRIES.map((country) => ({ params: { country: country.id }, props: { country } }));
+}
+const { country } = Astro.props as { country: Country };
+const uk = country.id === 'uk';
+---
+
+<Layout
+  title={`${country.heading}: official data | StackSolver UK`}
+  description={
+    uk
+      ? 'Map of the United Kingdom by nation and region with population, active enterprises, employment, unemployment, pay, claimant count and GDP. Every figure with its official source and date.'
+      : `Map of ${country.heading.replace(/^The /, 'the ')} with population, GDP per head, employment and unemployment from Eurostat. Every figure with its source and date.`
+  }
+>
+  <MapView country={country} />
+</Layout>

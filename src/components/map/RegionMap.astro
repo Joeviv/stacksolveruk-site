@@ -1,29 +1,32 @@
 ---
-// The UK by nation and region (ITL1) as SVG, with no JavaScript. Each region is a link to its page.
+// A country by region as SVG, with no JavaScript. Each region is a link to its page.
 // Colours go by class (q1…q5), never in style attributes.
-import { MAP, classOf, format, formatShort, regionPath, type Indicator } from '../../data/map';
+import { classOf, format, formatShort, type Indicator } from '../../data/map';
+import { regionPath, type Country } from '../../data/countries';
 
 interface Props {
+  country: Country;
   indicator?: Indicator; // colour the map by this indicator
   current?: string; // slug of the highlighted region (on its page)
   title?: string;
 }
-const { indicator, current, title = 'Map of the United Kingdom by nation and region' } = Astro.props;
-const id = `ukmap-${current ?? indicator?.id ?? 'base'}`;
+const { country, indicator, current, title = `Map of ${country.id === 'uk' ? 'the United Kingdom by nation and region' : `${country.name} by region`}` } = Astro.props;
+const id = `${country.id}map-${current ?? indicator?.id ?? 'base'}`;
 const label = (name: string, code: string) => (indicator ? `${name}: ${format(indicator, indicator.values[code])}` : name);
 ---
 
 <svg
   class:list={['ukmap', { 'ukmap--colour': indicator, 'ukmap--focus': current }]}
-  viewBox={`0 0 ${MAP.canvas.w} ${MAP.canvas.h}`}
+  viewBox={`0 0 ${country.canvas.w} ${country.canvas.h}`}
   role="group"
   aria-labelledby={`${id}-title`}
 >
   <title id={`${id}-title`}>{title}</title>
+  {country.frames.map(([x, y, w, h]) => <rect class="ukmap__frame" x={x} y={y} width={w} height={h} rx="6" />)}
   <g>
     {
-      MAP.regions.map((r) => (
-        <a href={regionPath(r)} class:list={['ukmap__link', { 'ukmap__link--current': r.slug === current }]} aria-current={r.slug === current ? 'page' : undefined}>
+      country.regions.map((r) => (
+        <a href={regionPath(country, r)} class:list={['ukmap__link', { 'ukmap__link--current': r.slug === current }]} aria-current={r.slug === current ? 'page' : undefined}>
           <title>{label(r.name, r.code)}</title>
           <path class:list={['ukmap__region', indicator && classOf(indicator, r.code)]} d={r.d} fill-rule="evenodd" />
         </a>
@@ -33,8 +36,8 @@ const label = (name: string, code: string) => (indicator ? `${name}: ${format(in
   {
     indicator && (
       <g class="ukmap__values" aria-hidden="true">
-        {MAP.regions
-          .filter((r) => r.code in indicator.values)
+        {country.regions
+          .filter((r) => r.code in indicator.values && r.label.radius >= country.minLabel)
           .map((r) => (
             <text class="ukmap__value" x={r.label.x} y={r.label.y + 4}>
               {formatShort(indicator, indicator.values[r.code])}
@@ -60,6 +63,11 @@ const label = (name: string, code: string) => (indicator ? `${name}: ${format(in
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
     transition: fill 0.15s ease;
+  }
+  .ukmap__frame {
+    fill: none;
+    stroke: rgb(var(--g-tint) / 0.35);
+    stroke-dasharray: 4 4;
   }
   .ukmap__link:hover .ukmap__region,
   .ukmap__link:focus-visible .ukmap__region {
