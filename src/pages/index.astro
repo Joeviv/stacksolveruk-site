@@ -4,17 +4,19 @@
 // Services listed in HIDDEN_SERVICES stay off the site.
 import Layout from '../layouts/Layout.astro';
 import HomeExperience from '../components/HomeExperience';
+import CoreCube, { type CubeBlock } from '../components/CoreCube';
+import { PRINCIPLES } from '../data/catalog';
 import HeroScene, { type HeroScreen } from '../components/HeroScene';
 import { HERO_SCENE } from '../data/heroScene';
 import { SERVICES_MENU } from '../data/menuData';
-import { AREAS, HIDDEN_SERVICES, servicesForArea, servicePath, validateGuide, type GuideService } from '../data/serviceGuide';
+import { AREAS, AREA_SERVICES, HIDDEN_SERVICES, servicesForArea, servicePath, validateGuide, type GuideService } from '../data/serviceGuide';
 import CalendarView from '../components/calendar/CalendarView.astro';
 import WhatsChanging from '../components/WhatsChanging.astro';
 import { FIRST_MONTH } from '../data/agenda';
 
 const seoTitle = "StackSolver UK | Cyber Security, Governance, Risk & Compliance Consultancy";
 const seoDescription = "Independent cyber security, governance, risk and compliance consultancy based in Brighton. Serving the United Kingdom, Europe and the United States. Senior expertise. Lean delivery. Auditable by design.";
-const seoKeywords = "Cyber Essentials Plus UK, Penetration Testing UK, vCISO UK, ISO 27001 UK, SOC 2, UK GDPR, NIS2 readiness, DORA compliance, third-party risk, business continuity, Claris FileMaker ERP, ERP consulting UK, HR support UK, Brighton consultancy";
+const seoKeywords = "Penetration Testing UK, vCISO UK, ISO 27001 UK, SOC 2, UK GDPR, NIS2 readiness, DORA compliance, third-party risk, business continuity, Claris FileMaker ERP, ERP consulting UK, HR support UK, Brighton consultancy";
 
 const allServices: GuideService[] = SERVICES_MENU.flatMap((section) =>
   section.subsections.map((sub) => ({
@@ -48,6 +50,24 @@ if (repeated.length) throw new Error(`heroScene: area on more than one screen [$
 if (!HERO_SCENE.layers.some((l) => l.id === HERO_SCENE.screenLayer)) {
   throw new Error(`heroScene: screenLayer "${HERO_SCENE.screenLayer}" is not a layer`);
 }
+// The cube section tells three of our published principles (catalog.ts); a renamed one fails the build.
+const cubeSteps = ['Cyber security at the core', 'Compliance by design', 'Fixed fees where scope is clear'].map((title) => {
+  const p = PRINCIPLES.find((x) => x.title === title);
+  if (!p) throw new Error(`home: principle "${title}" is not in the catalogue`);
+  return p;
+});
+// Each block of the cube is a page: the core is the cyber area, the other 26 are our services outside HR, area by area,
+// topped up with our own data pages when there are fewer than 26.
+const cubeOuter: CubeBlock[] = [
+  ...AREAS.filter((a) => a.id !== 'hr').flatMap((a) =>
+    AREA_SERVICES[a.id].services.map((id) => byId.get(id)).filter((s): s is GuideService => Boolean(s)).map((s) => ({ label: s.title, area: a.label, href: s.href })),
+  ),
+  { label: 'Threats by industry', area: 'Official UK figures', href: '/threats-by-industry/' },
+  { label: 'UK map by region', area: 'Official UK figures', href: '/data/uk/' },
+  { label: 'Cyber and compliance calendar', area: 'Dates', href: '/calendar/' },
+].slice(0, 26);
+if (cubeOuter.length !== 26) throw new Error(`home: the cube needs 26 outer blocks, it has ${cubeOuter.length}`);
+const cubeBlocks: CubeBlock[] = [...cubeOuter.slice(0, 13), { label: 'Cyber security at the core', area: 'Our specialty', href: '/services#cyber' }, ...cubeOuter.slice(13)];
 const columns = AREAS.map((area) => ({
   area,
   services: servicesForArea(area.id).map((id) => byId.get(id)).filter((s): s is GuideService => Boolean(s)),
@@ -61,6 +81,8 @@ const columns = AREAS.map((area) => ({
     focus={HERO_SCENE.focus}
     anchor={HERO_SCENE.anchor}
     glow={HERO_SCENE.glow}
+    flows={HERO_SCENE.flows}
+    keySpot={HERO_SCENE.key}
     layers={HERO_SCENE.layers}
     screenLayer={HERO_SCENE.screenLayer}
     screens={heroScreens}
@@ -72,6 +94,9 @@ const columns = AREAS.map((area) => ({
   <CalendarView city="all" category="all" month={FIRST_MONTH} home>
     <WhatsChanging slot="aside" />
   </CalendarView>
+
+  <!-- How we work: a cube that opens, stacks and closes as the page scrolls -->
+  <CoreCube client:visible={{ rootMargin: '400px' }} steps={cubeSteps} blocks={cubeBlocks} />
 
   <HomeExperience client:load services={homeServices} headingLevel="h2" />
 

@@ -4,8 +4,8 @@
 // Once close to the wall, its monitors switch on, one service area each; every screen is a link to that area.
 // Transform and opacity only, one requestAnimationFrame per change, passive listeners, layout read once per frame.
 // Phones and portrait tablets: scroll only, the areas as a list. Reduced motion and no JavaScript: still scene, list.
-import React, { useEffect, useRef } from 'react';
-import type { HeroBox, HeroLayer, HeroPoint } from '../data/heroScene';
+import React, { useEffect, useMemo, useRef } from 'react';
+import type { HeroBox, HeroFlow, HeroLayer, HeroPoint } from '../data/heroScene';
 import './HeroScene.css';
 
 /** A screen as the page passes it in: the area, its link, the services to show and where the glass is. */
@@ -25,6 +25,9 @@ type Props = {
   layers: HeroLayer[];
   screenLayer: string;
   glow?: HeroBox;
+  flows?: HeroFlow[];
+  /** Where the security key is, in canvas units. */
+  keySpot?: { x: number; y: number };
   screens: HeroScreen[];
 };
 
@@ -75,7 +78,62 @@ const homography = (w: number, h: number, q: number[]) => {
   return `matrix3d(${m.map((v) => +v.toFixed(6)).join(',')})`;
 };
 
-export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, glow, screens }: Props) {
+// Faint bundles of lines with pulses of light running along them, towards the monitors (heroScene.ts `flows`).
+// Inside the room's layer, so they follow the camera. CSS moves the pulses; nothing runs per frame here.
+const TONES = { olive: '#b5ca6c', gold: '#f0d48a', sky: '#9fd0dc' };
+const curve = (f: HeroFlow, k: number) => {
+  // Line k of the bundle: apart at the start, almost together at the monitor. From the key they start as one and open out.
+  const off = (k - (f.lines - 1) / 2) * f.spread;
+  const [a, b, c, d] = f.path;
+  if (f.fromKey) return `M${a[0]} ${a[1]}C${b[0] + off * 1.5} ${b[1] + off * 0.6} ${c[0] + off} ${c[1] + off} ${d[0]} ${(d[1] + off * 0.35).toFixed(1)}`;
+  return `M${a[0]} ${a[1] + off}C${b[0]} ${b[1] + off} ${c[0]} ${c[1] + off * 0.7} ${d[0]} ${(d[1] + off * 0.35).toFixed(1)}`;
+};
+const Flows = React.memo(function Flows({ aspect, flows, id, spot }: { aspect: [number, number]; flows: HeroFlow[]; id: string; spot?: { x: number; y: number } }) {
+  return (
+    <svg className={spot ? 'hero-flows hero-flows-key' : 'hero-flows'} viewBox={`0 0 ${aspect[0]} ${aspect[1]}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        {flows.map((f, i) => (
+          <linearGradient key={i} id={`hero-flow-${id}-${i}`} gradientUnits="userSpaceOnUse" x1={f.path[0][0]} y1={f.path[0][1]} x2={f.path[3][0]} y2={f.path[3][1]}>
+            <stop offset="0" stopColor={TONES[f.tone]} stopOpacity={f.fromKey ? 1 : 0} />
+            <stop offset="0.3" stopColor={TONES[f.tone]} stopOpacity={f.fromKey ? 1 : 0.55} />
+            <stop offset="1" stopColor={TONES[f.tone]} stopOpacity="1" />
+          </linearGradient>
+        ))}
+      </defs>
+      {flows.map((f, i) => (
+        <g key={i} stroke={`url(#hero-flow-${id}-${i})`} fill="none" strokeLinecap="round">
+          <path className="hero-flow-band" d={curve(f, (f.lines - 1) / 2)} strokeWidth={f.spread * f.lines * 0.55} />
+          {Array.from({ length: f.lines }, (_, k) => (
+            <React.Fragment key={k}>
+              <path className="hero-flow-line" d={curve(f, k)} />
+              {(f.fromKey ? ['hero-flow-pulse hero-flow-halo', 'hero-flow-pulse'] : ['hero-flow-pulse']).map((c) => (
+                <path
+                  key={c}
+                  className={c}
+                  d={curve(f, k)}
+                  pathLength={100}
+                  style={{ animationDuration: `${f.seconds}s`, animationDelay: `${-(f.offset + ((k * 2.618) % f.lines) * (f.seconds / f.lines)).toFixed(2)}s` }}
+                />
+              ))}
+            </React.Fragment>
+          ))}
+        </g>
+      ))}
+      {spot && (
+        <g className="hero-key">
+          <ellipse cx={spot.x} cy={spot.y} rx={26} ry={15} className="hero-key-light" />
+          <ellipse cx={spot.x} cy={spot.y} rx={30} ry={17} className="hero-key-ring" />
+          <ellipse cx={spot.x} cy={spot.y} rx={30} ry={17} className="hero-key-ring hero-key-ring-2" />
+          <ellipse cx={spot.x} cy={spot.y} rx={6.4} ry={3.6} className="hero-key-disc" />
+        </g>
+      )}
+    </svg>
+  );
+});
+
+export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, glow, flows, keySpot, screens }: Props) {
+  const cityFlows = useMemo(() => (flows ?? []).filter((f) => !f.fromKey), [flows]);
+  const keyFlows = useMemo(() => (flows ?? []).filter((f) => f.fromKey), [flows]);
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -175,6 +233,7 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
       const px = pan(z, s0, m0, g.fx, g.l, g.r, g.vw);
       const py = pan(z, s0, m0 * 0.6, g.fy, g.t, g.b, g.vh);
 
+      const near = (1 - smooth(clamp((z - 0.35) / 0.45))).toFixed(3); // the desk and the wordmark
       layers.forEach((layer, i) => {
         const el = layerRefs.current[i];
         if (!el) return;
@@ -182,7 +241,7 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
         const dx = px - cx * layer.depth * SHIFT;
         const dy = py - cy * layer.depth * SHIFT * 0.6;
         el.style.transform = `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${(s / ks[i]).toFixed(4)})`;
-        if (layer.fadeOut) el.style.opacity = (1 - smooth(clamp((z - 0.35) / 0.45))).toFixed(3);
+        if (layer.fadeOut) el.style.opacity = near;
         if (i === screenIndex && wallMode) {
           // Each screen is fitted to where this layer puts its glass now: the corners go through the same
           // zoom (around the focus), pan and mouse shift, then a homography maps the screen's own box onto them.
@@ -249,11 +308,20 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
 
     const io = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
+      root.dataset.inview = String(inView); // the pulses rest while the hero is off screen
       if (inView) schedule();
     });
     io.observe(root);
     const ro = new ResizeObserver(onResize);
     ro.observe(stage);
+
+    // The lines of light wait for the photograph: on a slow connection they would float over black.
+    const photo = layerRefs.current[0]?.querySelector('img');
+    const ready = () => {
+      root.dataset.ready = 'true';
+    };
+    if (photo) photo.decode().then(ready, ready);
+    else ready();
 
     measure();
     frame();
@@ -373,6 +441,8 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
                   fetchPriority="high"
                 />
               )}
+              {layer.id === screenLayer && cityFlows.length > 0 && <Flows id="city" aspect={aspect} flows={cityFlows} />}
+              {keySpot && i === layers.length - 1 && <Flows id="key" aspect={aspect} flows={keyFlows} spot={keySpot} />}
               {layer.id === screenLayer && glow && (
                 <div
                   className="hero-glow"

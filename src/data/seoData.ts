@@ -10,7 +10,6 @@ export const siteSEO = {
 
 		keywords: [
 			"Cyber Security Consultancy UK",
-			"Cyber Essentials Plus UK",
 			"Penetration Testing UK",
 			"Virtual CISO UK",
 			"vCISO Retainer",
@@ -61,7 +60,6 @@ export const siteSEO = {
 				"Cyber Security Consultancy UK",
 				"AI Engineering UK",
 				"GRC Consultancy UK",
-				"Cyber Essentials Plus",
 				"ISO 42001 UK",
 				"Private AI"
 			]
@@ -89,7 +87,7 @@ export const siteSEO = {
 		trust: {
 			title: "Trust Center | StackSolver UK",
 			description: "Our compliance posture, certifications, insurance and policies. We hold ourselves to what we ask of others.",
-			keywords: ["Trust Center", "Cyber Essentials Plus", "ICO Registration"]
+			keywords: ["Trust Center", "ICO Registration"]
 		}
 	}
 };
