@@ -6,7 +6,8 @@ import { LEGAL_DOCS } from '../../data/legal';
 
 <Layout
   title="Legal | StackSolver UK"
-  description="StackSolver UK Limited — public legal policies, statements and notices. Privacy, Cookies, Terms, Modern Slavery, Anti-Bribery, Whistleblowing, Equal Opportunities, Acceptable Use, ICO Registration."
+  description="Public policies and statements of StackSolver UK Limited: privacy, cookies, terms, modern slavery, anti-bribery, whistleblowing and more."
+  breadcrumbs={[{ name: 'Legal', path: '/legal/' }]}
 >
   <!-- Hero -->
   <section class="bg-white dark:bg-black">
@@ -30,7 +31,7 @@ import { LEGAL_DOCS } from '../../data/legal';
         {LEGAL_DOCS.map((d) => (
           <li>
             <a
-              href={`/legal/${d.slug}`}
+              href={`/legal/${d.slug}/`}
               class="block p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-olive-500 transition-colors"
             >
               <p class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400 mb-2">
@@ -52,7 +53,7 @@ import { LEGAL_DOCS } from '../../data/legal';
     <div class="max-w-4xl mx-auto px-6 lg:px-8 py-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
       <p>
         For our current registrations and certification status, see
-        <a href="/about#trust" class="text-olive-600 dark:text-olive-400 hover:underline">Trust</a> on our About page.
+        <a href="/about/#trust" class="text-olive-600 dark:text-olive-400 hover:underline">Trust</a> on our About page.
       </p>
       <p class="mt-4">
         For questions about any of these documents, contact

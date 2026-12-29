@@ -3,7 +3,7 @@
 import "../styles/global.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer.astro";
-import { organizationJsonLd, ORG_ID } from "../data/catalog";
+import { organizationJsonLd, websiteJsonLd, breadcrumbJsonLd, ORG, type Crumb } from "../data/catalog";
 
 interface Props {
 	title: string;
@@ -13,20 +13,30 @@ interface Props {
 	type?: "website" | "article";
 	canonicalURL?: string;
 	robots?: string;
+	/** Inner pages: the trail after Home, e.g. [{ name: "Services", path: "/services/" }]. */
+	breadcrumbs?: Crumb[];
 }
+
+// 1200 × 630 JPEG for link previews (the 1024 px PNG it replaces weighed 655 KB).
+const DEFAULT_IMAGE = "/images/og-default.jpg";
 
 const {
 	title,
-	description = "StackSolver UK Limited — independent Cyber Security, AI Engineering and Compliance consultancy. Brighton-based, serving the United Kingdom, Europe and the United States.",
-	image = "/og-image.png",
+	description = ORG.siteDescription,
+	image = DEFAULT_IMAGE,
 	keywords = "",
 	type = "website",
 	canonicalURL = Astro.url.href,
 	robots = "index, follow",
+	breadcrumbs = [],
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.href : "https://www.stacksolveruk.com";
 const socialImageURL = new URL(image, siteUrl).href;
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [organizationJsonLd(), websiteJsonLd(), ...(breadcrumbs.length ? [breadcrumbJsonLd(breadcrumbs)] : [])],
+};
 ---
 
 <!doctype html>
@@ -56,38 +66,26 @@ const socialImageURL = new URL(image, siteUrl).href;
 		<meta name="description" content={description} />
 		{keywords && <meta name="keywords" content={keywords} />}
 		<meta name="robots" content={robots} />
-		<link rel="canonical" href={canonicalURL} />
+		{/* The 404 names no canonical: /404/ is not a real address. */}
+		{!Astro.url.pathname.startsWith("/404") && <link rel="canonical" href={canonicalURL} />}
 
 		<meta property="og:type" content={type} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={socialImageURL} />
+		{image === DEFAULT_IMAGE && <meta property="og:image:width" content="1200" />}
+		{image === DEFAULT_IMAGE && <meta property="og:image:height" content="630" />}
+		<meta property="og:site_name" content="StackSolver UK" />
 		<meta property="og:locale" content="en_GB" />
 
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={canonicalURL} />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={socialImageURL} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={canonicalURL} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImageURL} />
 
-		<script
-			type="application/ld+json"
-			is:inline
-			set:html={JSON.stringify({
-				"@context": "https://schema.org",
-				"@graph": [
-					organizationJsonLd(),
-					{
-						"@type": "WebSite",
-						name: "StackSolver UK",
-						url: siteUrl,
-						description: description,
-						publisher: { "@id": ORG_ID },
-					},
-				],
-			})}
-		/>
+		<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
 	</head>
 	<body

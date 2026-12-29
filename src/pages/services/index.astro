@@ -6,6 +6,7 @@ import ServiceArt from '../../components/ServiceArt';
 import { SERVICES_MENU } from '../../data/menuData';
 import { servicesJsonLd } from '../../data/catalog';
 import { AREAS, AREA_SERVICES, MOTIF_BY_AREA, MOTIF_BY_SERVICE, contactTopic, servicePath, validateGuide } from '../../data/serviceGuide';
+import { areaPath } from '../../data/areaPages';
 
 const all = SERVICES_MENU.flatMap((section) => section.subsections);
 validateGuide(all.map((s) => s.id));
@@ -24,6 +25,7 @@ const featureText = (f: string | { title: string; description: string }) => (typ
 <Layout
   title="Services | StackSolver UK"
   description="Cyber security, governance, risk, compliance, HR and business systems for regulated UK organisations. Every service in one place."
+  breadcrumbs={[{ name: 'Services', path: '/services/' }]}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(servicesJsonLd())} />
   <section class="relative overflow-hidden bg-white dark:bg-black">
@@ -55,8 +57,8 @@ const featureText = (f: string | { title: string; description: string }) => (typ
           className="pointer-events-none absolute right-0 top-4 hidden h-48 w-80 text-olive-600 opacity-40 dark:text-olive-400 md:block [mask-image:radial-gradient(ellipse_70%_80%_at_65%_45%,black_40%,transparent_78%)]"
         />
         <p class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400">0{k + 1}</p>
-        <h2 class="mt-2 text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">{area.label}</h2>
-        <p class="mt-2 text-zinc-500">{area.hint}</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white"><a href={areaPath(area.id)} class="hover:text-olive-600 dark:hover:text-olive-400 transition-colors">{area.label}</a></h2>
+        <p class="mt-2 text-zinc-500">{area.hint} · <a href={areaPath(area.id)} class="text-zinc-700 dark:text-zinc-300 underline underline-offset-4 hover:text-olive-600">More about {area.label} <span aria-hidden="true">→</span></a></p>
 
         <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
@@ -89,7 +91,7 @@ const featureText = (f: string | { title: string; description: string }) => (typ
                 )}
                 <div class="mt-auto pt-5 flex flex-wrap items-center gap-3">
                   <a href={servicePath(s.id)} class="text-sm font-medium text-zinc-700 dark:text-zinc-300 underline underline-offset-4 hover:text-zinc-900 dark:hover:text-white">Full details <span aria-hidden="true">→</span></a>
-                  <a href={`/contact?topic=${encodeURIComponent(contactTopic(s.id))}`} class="inline-flex items-center gap-2 rounded-lg border border-olive-500 bg-olive-500 px-3.5 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-olive-600">
+                  <a href={`/contact/?topic=${encodeURIComponent(contactTopic(s.id))}`} class="inline-flex items-center gap-2 rounded-lg border border-olive-500 bg-olive-500 px-3.5 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-olive-600">
                     Discuss this with us <span aria-hidden="true">→</span>
                   </a>
                 </div>
@@ -119,7 +121,7 @@ const featureText = (f: string | { title: string; description: string }) => (typ
       <p class="mt-3 text-zinc-600 dark:text-zinc-400">Tell us what is happening and we will point you to the right place.</p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-olive-500 text-zinc-900 font-semibold border border-olive-500 hover:bg-olive-600 transition-colors">Find my starting point <span aria-hidden="true">→</span></a>
-        <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-zinc-900 dark:text-white font-medium border border-olive-500 hover:bg-olive-500/10 transition-colors">Contact us</a>
+        <a href="/contact/" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-zinc-900 dark:text-white font-medium border border-olive-500 hover:bg-olive-500/10 transition-colors">Contact us</a>
       </div>
     </div>
   </section>

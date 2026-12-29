@@ -9,6 +9,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { SERVICES_MENU } from '../data/menuData';
 import { AREAS, AREA_SERVICES, servicePath } from '../data/serviceGuide';
+import { areaPath } from '../data/areaPages';
 import { AREA_ICON } from './areaIcons';
 import ThemeToggle from './ThemeToggle';
 import Logo from './Logo';
@@ -20,8 +21,8 @@ const AREA_LINKS = AREAS.map((area) => ({
 }));
 
 const PAGES = [
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 const linkBase = 'px-3 py-2 rounded-md text-sm font-medium transition-colors';
@@ -95,7 +96,7 @@ export default function Navbar() {
                           const Icon = AREA_ICON[area.id];
                           return (
                             <div key={area.id}>
-                              <a href={`/services#${area.id}`} className="flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:text-olive-600 dark:text-white dark:hover:text-olive-400">
+                              <a href={areaPath(area.id)} className="flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:text-olive-600 dark:text-white dark:hover:text-olive-400">
                                 <Icon className="h-5 w-5 text-olive-600 dark:text-olive-400" aria-hidden="true" />
                                 {area.label}
                               </a>
@@ -110,7 +111,7 @@ export default function Navbar() {
                           );
                         })}
                       </div>
-                      <a href="/services" className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50 px-7 py-3 text-sm font-medium text-zinc-900 hover:text-olive-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:hover:text-olive-400">
+                      <a href="/services/" className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50 px-7 py-3 text-sm font-medium text-zinc-900 hover:text-olive-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:hover:text-olive-400">
                         All services <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                       </a>
                     </div>
@@ -150,12 +151,12 @@ export default function Navbar() {
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             <a href="/" className={`block px-3 py-2 rounded-md text-base font-medium ${isActive('/') ? mobileOn : mobileOff}`}>Home</a>
             <div>
-              <a href="/services" className={`block px-3 py-2 rounded-md text-base font-medium ${isActive('/services') ? mobileOn : mobileOff}`}>Services</a>
+              <a href="/services/" className={`block px-3 py-2 rounded-md text-base font-medium ${isActive('/services') ? mobileOn : mobileOff}`}>Services</a>
               <div className="ml-3 grid grid-cols-2 gap-1 border-l border-zinc-200 pl-3 dark:border-zinc-800">
                 {AREA_LINKS.map(({ area }) => {
                   const Icon = AREA_ICON[area.id];
                   return (
-                    <a key={area.id} href={`/services#${area.id}`} onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
+                    <a key={area.id} href={areaPath(area.id)} onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">
                       <Icon className="h-4 w-4 text-olive-600 dark:text-olive-400" aria-hidden="true" />
                       {area.label}
                     </a>

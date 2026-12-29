@@ -9,7 +9,7 @@ export async function getStaticPaths() {
   return SERVICES_MENU.flatMap((section) =>
     section.subsections.map((sub) => ({
       params: { sectionId: section.id, subsectionId: sub.id },
-      props: { to: HIDDEN_SERVICES.has(sub.id) ? '/services' : servicePath(sub.id) },
+      props: { to: HIDDEN_SERVICES.has(sub.id) ? '/services/' : servicePath(sub.id) },
     })),
   );
 }

@@ -127,7 +127,7 @@ const ALL_NEEDS: Need[] = [
     define: 'A UK Government-backed certification of five basic security controls. Cyber Essentials Plus adds an independent technical audit.',
     weights: { 'cyber-essentials-plus': 5, 'gap-analysis': 1 } },
   { id: 'iso27001', area: 'compliance', label: 'Customers ask for ISO 27001',
-    define: 'ISO/IEC 27001 is the international standard for an information security management system, certified by accredited bodies.',
+    define: 'ISO/IEC 27001 is the international standard for an information security management system. Certificates are issued by independent certification bodies.',
     weights: { 'iso-27001': 5, 'gap-analysis': 2, 'internal-audit': 1 } },
   { id: 'soc2', area: 'compliance', label: 'US customers ask for SOC 2',
     define: 'SOC 2 is a US attestation report on security controls, issued by a licensed CPA firm.',

@@ -1,0 +1,199 @@
+---
+// File: src/components/AreaPage.astro
+// One service area on its own page (/services/<slug>/): intro, one section per service, how we work, contact.
+// Copy lives in src/data/areaPages.ts; services, order and what is hidden come from serviceGuide.ts.
+import Layout from '../layouts/Layout.astro';
+import ServiceArt from './ServiceArt';
+import { SERVICES_MENU } from '../data/menuData';
+import { SECTORS, areaServicesJsonLd } from '../data/catalog';
+import {
+  AREAS, AREA_SERVICES, HIDDEN_SERVICES, MOTIF_BY_AREA, MOTIF_BY_SERVICE, NEEDS, contactTopic, servicePath, validateGuide,
+} from '../data/serviceGuide';
+import { AREA_METHOD, AREA_PAGES, areaPage, areaPath, validateAreaPages } from '../data/areaPages';
+import { GUIDE } from '../data/guide';
+
+interface Props { areaId: string }
+const { areaId } = Astro.props;
+
+const all = SERVICES_MENU.flatMap((section) => section.subsections);
+validateGuide(all.map((s) => s.id));
+validateAreaPages(
+  AREAS.map((a) => a.id),
+  SERVICES_MENU.map((s) => s.id),
+  (id) => (AREA_SERVICES[id]?.services ?? []).filter((sid) => !HIDDEN_SERVICES.has(sid)),
+);
+
+const area = AREAS.find((a) => a.id === areaId);
+if (!area) throw new Error(`AreaPage: unknown area "${areaId}"`);
+const page = areaPage(area.id);
+const path = areaPath(area.id);
+const byId = new Map(all.map((s) => [s.id, s]));
+const areaOf = new Map(AREAS.flatMap((a) => AREA_SERVICES[a.id].services.map((id) => [id, a] as const)));
+
+const services = AREA_SERVICES[area.id].services
+  .filter((id) => !HIDDEN_SERVICES.has(id))
+  .map((id) => ({ s: byId.get(id)!, copy: page.services[id] }));
+// Related services live on their own area's page: linked, not repeated.
+const related = AREA_SERVICES[area.id].related
+  .filter((id) => !HIDDEN_SERVICES.has(id))
+  .map((id) => ({ s: byId.get(id)!, home: areaOf.get(id)! }));
+// The needs a visitor can pick on the home page that lead mainly to each service.
+const startsFor = (id: string) => NEEDS.filter((n) => (n.weights[id] ?? 0) >= 4).map((n) => n.label);
+
+// Engagement steps: shown once when every service in the area shares them, which is the case today.
+const plans = [...new Map(services.map(({ s }) => [JSON.stringify(s.implementationPlan), s.implementationPlan])).values()];
+const plan = plans.length === 1 ? plans[0] : null;
+const others = AREA_PAGES.filter((p) => p.id !== area.id);
+const labelOf = new Map(AREAS.map((a) => [a.id, a.label]));
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  breadcrumbs={[{ name: 'Services', path: '/services/' }, { name: area.label, path }]}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(areaServicesJsonLd(area.id))} />
+
+  <!-- Intro -->
+  <section class="relative overflow-hidden bg-white dark:bg-black">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-48 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-olive-500/10 blur-3xl"></div>
+    <ServiceArt
+      motif={MOTIF_BY_AREA[area.id]}
+      seedKey={`ap-${area.id}`}
+      className="pointer-events-none absolute right-0 top-10 hidden h-80 w-[34rem] text-olive-600 opacity-40 dark:text-olive-400 lg:block [mask-image:radial-gradient(ellipse_70%_80%_at_65%_45%,black_40%,transparent_78%)]"
+    />
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-8 pt-14 pb-14 lg:pt-20">
+      <nav aria-label="Breadcrumb" class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400">
+        <a href="/services/" class="hover:underline underline-offset-4">Services</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{area.label}</span>
+      </nav>
+      <h1 class="mt-3 max-w-3xl text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white text-balance [hyphens:auto] sm:[hyphens:manual]">{page.h1}</h1>
+      <div class="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {page.intro.map((p) => <p>{p}</p>)}
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-2 text-sm" aria-label={`${area.label} services on this page`}>
+        {services.map(({ s }) => (
+          <li><a href={`#${s.id}`} class="inline-block rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-zinc-600 dark:text-zinc-400 hover:border-olive-500 hover:text-zinc-900 dark:hover:text-white transition-colors">{s.title}</a></li>
+        ))}
+      </ul>
+      {area.id === 'cyber' && (
+        <p class="mt-8 max-w-3xl rounded-xl border border-olive-500/60 bg-olive-500/5 px-4 py-3 text-sm text-zinc-700 dark:bg-olive-500/10 dark:text-zinc-300">
+          <span class="font-medium text-zinc-900 dark:text-white">Not ready to talk yet?</span> Start with our free guide,{' '}
+          <a href={GUIDE.path} class="underline underline-offset-4 hover:text-olive-600">how to protect your business from cyber attacks</a>: a checklist for UK businesses and what the National Cyber Action Plan asks of them.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <!-- One section per service -->
+  {services.map(({ s, copy }, k) => (
+    <section id={s.id} class={`scroll-mt-20 border-t border-zinc-200 dark:border-zinc-800 ${k % 2 ? 'bg-white dark:bg-black' : 'bg-zinc-50 dark:bg-zinc-950'}`}>
+      <div class="relative max-w-6xl mx-auto px-6 lg:px-8 py-14 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_18rem]">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400">0{k + 1}</p>
+          <h2 class="mt-2 text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{s.title}</h2>
+          <p class="mt-3 max-w-3xl text-zinc-600 dark:text-zinc-400 leading-relaxed">{copy.lead}</p>
+
+          <h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-zinc-900 dark:text-white">What we do</h3>
+          <ul class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {copy.what.map((w) => (
+              <li class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-black">
+                <p class="font-medium text-zinc-900 dark:text-white">{w.title}</p>
+                <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{w.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          {startsFor(s.id).length > 0 && (
+            <p class="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+              <span class="font-medium text-zinc-900 dark:text-white">A typical starting point: </span>
+              {startsFor(s.id).map((label, i, list) => <>“{label}”{i < list.length - 1 ? ' · ' : ''}</>)}
+            </p>
+          )}
+
+          {!plan && (
+            <ol class="mt-6 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+              {s.implementationPlan.map((st) => <li><span class="font-medium text-zinc-900 dark:text-white">{st.step}. {st.title}.</span> {st.description}</li>)}
+            </ol>
+          )}
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`/contact/?topic=${encodeURIComponent(contactTopic(s.id))}`} class="inline-flex items-center gap-2 rounded-lg border border-olive-500 bg-olive-500 px-4 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-olive-600">
+              Discuss this with us <span aria-hidden="true">→</span>
+            </a>
+            <a href={servicePath(s.id)} class="text-sm text-zinc-700 dark:text-zinc-300 underline underline-offset-4 hover:text-olive-600">Full details<span class="sr-only"> of {s.title}</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div aria-hidden="true" class="relative hidden h-48 lg:block">
+          <ServiceArt
+            motif={MOTIF_BY_SERVICE[s.id] ?? 'network'}
+            seedKey={`ap-${s.id}`}
+            className="pointer-events-none absolute inset-0 h-full w-full text-olive-600 opacity-50 dark:text-olive-400 [mask-image:radial-gradient(ellipse_75%_95%_at_50%_45%,black_45%,transparent_80%)]"
+          />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {related.length > 0 && (
+    <section class="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8 py-10">
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">
+          <span class="font-medium text-zinc-900 dark:text-white">Also relevant: </span>
+          {related.map(({ s, home }, i) => (
+            <>
+              <a href={servicePath(s.id)} class="text-zinc-700 dark:text-zinc-300 underline underline-offset-4 hover:text-olive-600">{s.title}</a>
+              <span> ({home.label})</span>{i < related.length - 1 ? ' · ' : ''}
+            </>
+          ))}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- How we work -->
+  <section class="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 py-16">
+      <p class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400">How we work</p>
+      <h2 class="mt-2 text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Four steps, senior people throughout.</h2>
+      <p class="mt-4 max-w-3xl text-zinc-600 dark:text-zinc-400 leading-relaxed">{AREA_METHOD}</p>
+      {plan && (
+        <ol class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {plan.map((st) => (
+            <li class="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
+              <p class="font-mono text-xs text-olive-600 dark:text-olive-400">0{st.step}</p>
+              <h3 class="mt-2 text-lg font-semibold text-zinc-900 dark:text-white">{st.title}</h3>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{st.description}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p class="mt-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <span class="font-medium text-zinc-900 dark:text-white">Who we work with: </span>
+        regulated industries across the United Kingdom, Europe and the United States, including {SECTORS.map((x) => x.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}.
+        <a href="/about/" class="ml-1 underline underline-offset-4 hover:text-olive-600">About us</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 py-16 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{page.cta.heading}</h2>
+      <p class="mt-3 text-zinc-600 dark:text-zinc-400">{page.cta.text}</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="/contact/" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-olive-500 text-zinc-900 font-semibold border border-olive-500 hover:bg-olive-600 transition-colors">Contact us <span aria-hidden="true">→</span></a>
+        <a href="/services/" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-zinc-900 dark:text-white font-medium border border-olive-500 hover:bg-olive-500/10 transition-colors">All services</a>
+      </div>
+      <p class="mt-10 text-sm text-zinc-500">
+        Other areas:{' '}
+        {others.map((p, i) => (
+          <>
+            <a href={areaPath(p.id)} class="underline underline-offset-4 hover:text-olive-600">{labelOf.get(p.id)}</a>{i < others.length - 1 ? ' · ' : ''}
+          </>
+        ))}
+      </p>
+    </div>
+  </section>
+</Layout>
