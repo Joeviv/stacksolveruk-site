@@ -54,6 +54,14 @@ const maxScale = (depth: number) => 1 / (1 - DOLLY * depth);
 // A layer is laid out at its final zoom and scaled down, so it is sharp when the camera arrives.
 // Layers that fade out on the way stay at 1 (no point paying for pixels nobody sees).
 const rasterScale = (layer: HeroLayer) => (layer.fadeOut ? 1 : maxScale(layer.depth));
+// `sizes` for a layer's srcset, from its real layout width (HeroScene.css: 106 % of the canvas × --k).
+// Wall mode: the canvas is at least the viewport width, and up to ~4 % wider on 16:10 screens, so the layer the
+// camera travels into (bg, k ≈ 1.45) asks for ~160vw and the desk (fg, fades out, k = 1) for ~110vw: desktops
+// keep the 2752 px plates and stay sharp at the end of the zoom. Phones and portrait tablets (no wall, the scene
+// sits behind the headline and the list) ask for 100vw: a phone up to 458 px wide gets the 1376 px plates even
+// at DPR 3 (129 KB instead of 287 KB); a portrait tablet at DPR 2 still gets the 2752 px ones.
+const layerSizes = (layer: HeroLayer) =>
+  `${WALL_MODE} ${Math.round(106 * rasterScale(layer) * 1.04)}vw, 100vw`;
 
 // Size of a screen's own box: its glass measured on a DESIGN_PX-wide canvas (mean of opposite edges).
 const designBox = (c: HeroScreen['corners'], aspect: [number, number]) => {
@@ -394,10 +402,10 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
               organisations across the United Kingdom, Europe and the United States.
             </p>
             <div className="hero-actions">
-              <a href="/services" className="hero-btn hero-btn-primary">
+              <a href="/services/" className="hero-btn hero-btn-primary">
                 Explore our services <span aria-hidden="true">→</span>
               </a>
-              <a href="/contact" className="hero-btn hero-btn-ghost">
+              <a href="/contact/" className="hero-btn hero-btn-ghost">
                 Contact us
               </a>
             </div>
@@ -436,7 +444,7 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
                 <img
                   src={layer.src}
                   srcSet={layer.srcSet}
-                  sizes={layer.srcSet ? '(min-width: 768px) 150vw, 300vw' : undefined}
+                  sizes={layer.srcSet ? layerSizes(layer) : undefined}
                   alt=""
                   aria-hidden="true"
                   draggable={false}

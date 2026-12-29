@@ -40,3 +40,21 @@ customHeaders:
       # this build does not inline its fonts as data URIs, so the stricter value holds.
       - key: 'Content-Security-Policy'
         value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ginotxppqc.execute-api.eu-west-2.amazonaws.com; frame-src https://player.vimeo.com; form-action 'self'"
+
+  # Caching (2026-12-10). These blocks only ADD Cache-Control; the security headers above come from the '**'
+  # pattern, which matches these paths too. Verify after publishing that both arrive on an asset:
+  #   curl -sI https://www.stacksolveruk.com/fonts/JetBrainsMono-400.woff2 | grep -iE 'cache-control|nosniff|content-security'
+  # /_astro/ files carry a content hash in their name: a change gets a new name, so they never go stale.
+  - pattern: '/_astro/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=31536000, immutable'
+  # Fonts and images keep their names when replaced, so a week, not a year.
+  - pattern: '/fonts/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=604800'
+  - pattern: '/images/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=604800'

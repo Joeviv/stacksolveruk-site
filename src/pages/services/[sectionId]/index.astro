@@ -2,13 +2,14 @@
 // File: src/pages/services/[sectionId]/index.astro
 // Two kinds of page share this address level:
 //  - /services/<service-id>/: the page of each visible service (ServicePage.astro);
-//  - /services/<old-section-id>/: old section pages, which point to their area on the Services page.
-// Section ids and service ids never overlap; the build fails if they do.
+//  - /services/<old-section-id>/: old section pages, which point to their area's own page (/services/<slug>/).
+// Section ids, service ids and the six area slugs (areaPages.ts) never overlap; the build fails if they do.
 import Redirect from '../../../components/Redirect.astro';
 import ServicePage from '../../../components/ServicePage.astro';
 import { SERVICES_MENU, type SubSection } from '../../../data/menuData';
 import { AREAS, AREA_SERVICES } from '../../../data/serviceGuide';
 import { PAUSED_SERVICES } from '../../../data/paused';
+import { AREA_PAGES, areaPath } from '../../../data/areaPages';
 
 export async function getStaticPaths() {
   const areaOf = new Map(AREAS.flatMap((a) => AREA_SERVICES[a.id].services.map((id) => [id, a.id] as const)));
@@ -16,14 +17,16 @@ export async function getStaticPaths() {
   const titles = new Map([...byId].map(([id, s]) => [id, s.title]));
   const sections = SERVICES_MENU.map((section) => {
     const area = section.subsections.map((s) => areaOf.get(s.id)).find(Boolean);
-    return { params: { sectionId: section.id }, props: { to: area ? `/services#${area}` : '/services' } };
+    return { params: { sectionId: section.id }, props: { to: area ? areaPath(area) : '/services/' } };
   });
   // Visible services: the ones placed in an area (hidden services are in none).
   const services = [...areaOf.keys()].map((id) => ({ params: { sectionId: id }, props: { service: byId.get(id)!, titles } }));
   const clash = services.filter((p) => sections.some((s) => s.params.sectionId === p.params.sectionId));
   if (clash.length) throw new Error(`services: id used by a section and a service [${clash.map((c) => c.params.sectionId).join(', ')}]`);
+  const areaClash = [...sections, ...services].filter((p) => AREA_PAGES.some((a) => a.slug === p.params.sectionId));
+  if (areaClash.length) throw new Error(`services: address used by an area page too [${areaClash.map((c) => c.params.sectionId).join(', ')}]`);
   // A paused service keeps its address, sent to the Services page.
-  const paused = [...PAUSED_SERVICES].map((id) => ({ params: { sectionId: id }, props: { to: '/services' } }));
+  const paused = [...PAUSED_SERVICES].map((id) => ({ params: { sectionId: id }, props: { to: '/services/' } }));
   return [...sections, ...services, ...paused];
 }
 
