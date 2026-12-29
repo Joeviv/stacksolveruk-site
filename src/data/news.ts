@@ -1,11 +1,9 @@
-// "What's changing for your business" (home page side panel): reference rates and hand-picked news.
-// Rules: no party politics, no domestic sport, no religion, no violence or wars. Every item with an official source.
+// "What's changing for your business" (home page side panel): hand-picked regulatory changes.
+// Rules: regulation and compliance only (no exchange rates or market data). No party politics, no domestic sport, no religion, no violence or wars. Every item with an official source.
 // Guards:
 //   - at build time: an item without an https source on an allowed domain, without a date, too long, or touching a banned
 //     topic breaks the build;
-//   - before publishing (scripts/verify.mjs): rates older than 7 days or news reviewed more than 21 days ago block it.
-// Rates live in rates.json, written by scripts/rates.mjs.
-import rates from './rates.json';
+//   - before publishing (scripts/verify.mjs): news reviewed more than 21 days ago block it.
 
 export interface NewsItem {
   id: string;
@@ -18,22 +16,10 @@ export interface NewsItem {
   source: { text: string; href: string };
 }
 
-export interface Rate {
-  id: 'gbpusd' | 'eurgbp' | 'btcgbp';
-  name: string;
-  value: number;
-  unit: '$' | '£';
-  date: string;
-  note: string;
-  source: { text: string; href: string };
-}
-
-export const RATES = rates as { updated: string; list: Rate[] };
-
 /** When the news was last reviewed (scripts/verify.mjs reads this line). */
 export const NEWS_REVIEWED = '2026-12-16';
 
-export const NEWS_DOMAINS = ['gov.uk', 'legislation.gov.uk', 'parliament.uk', 'bankofengland.co.uk', 'ico.org.uk', 'europa.eu', 'ecb.europa.eu', 'coinbase.com'] as const;
+export const NEWS_DOMAINS = ['gov.uk', 'legislation.gov.uk', 'parliament.uk', 'bankofengland.co.uk', 'ico.org.uk', 'europa.eu'] as const;
 const allowed = (href: string) => {
   try {
     const u = new URL(href);
@@ -89,17 +75,6 @@ export const NEWS: NewsItem[] = [
     "source": {
       "text": "GOV.UK: Find out if and when you need to use Making Tax Digital for Income Tax",
       "href": "https://www.gov.uk/guidance/check-when-to-sign-up-for-making-tax-digital-for-income-tax"
-    }
-  },
-  {
-    "id": "bank-rate-4-percent",
-    "scope": "uk",
-    "title": "Bank Rate at 4% after November rise; next decision 17 December 2026",
-    "summary": "The Bank of England raised Bank Rate from 3.75% to 4% on 5 November 2026, its first rise since 2023. Review variable-rate borrowing and cash flow. Further decisions follow on 17 December and 4 February 2027.",
-    "date": "2026-11-05",
-    "source": {
-      "text": "Bank of England: Monetary Policy Summary, November 2026",
-      "href": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
     }
   },
   {
@@ -165,5 +140,4 @@ const BANNED = /\b(election|labour party|conservative|tory|reform uk|lib dem|war
     if (BANNED.test(`${n.title} ${n.summary}`)) throw new Error(`${at}: touches a topic the panel leaves out`);
     if (/[—]/.test(n.title + n.summary)) throw new Error(`${at}: uses an em dash`);
   }
-  for (const r of RATES.list) if (!allowed(r.source.href)) throw new Error(`rates: "${r.id}" source outside the allowed domains`);
 }

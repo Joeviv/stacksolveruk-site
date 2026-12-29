@@ -55,10 +55,6 @@ const columns = AREAS.map((area) => ({
 ---
 
 <Layout title={seoTitle} description={seoDescription} keywords={seoKeywords} image="/images/hero/scene-og.jpg">
-  <!-- Business calendar, right under the menu and before the hero: liquid glass, no JavaScript. -->
-  <CalendarView city="all" category="all" month={FIRST_MONTH} home>
-    <WhatsChanging slot="aside" />
-  </CalendarView>
   <HeroScene
     client:load
     aspect={HERO_SCENE.aspect}
@@ -71,6 +67,11 @@ const columns = AREAS.map((area) => ({
   />
   <!-- Without JavaScript the hero is a still scene with the areas as a list. -->
   <noscript><style is:inline>.hero{height:auto!important}.hero-stage{position:relative!important;top:0!important}.hero-list{display:flex!important}.hero-screens,.hero-cue{display:none!important}</style></noscript>
+
+  <!-- Business calendar, right below the hero: liquid glass, no JavaScript. -->
+  <CalendarView city="all" category="all" month={FIRST_MONTH} home>
+    <WhatsChanging slot="aside" />
+  </CalendarView>
 
   <HomeExperience client:load services={homeServices} headingLevel="h2" />
 

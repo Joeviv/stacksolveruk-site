@@ -1,34 +1,14 @@
 ---
 // "What's changing for your business": the content of the last pill under the home page calendar (the pill panel
-// gives the heading). Today's reference rates and a few verified changes, each with its source. No JavaScript.
-import { NEWS, RATES } from '../data/news';
+// gives the heading). A few verified regulatory changes, each with its source. No JavaScript.
+import { NEWS } from '../data/news';
 import { longDate } from '../data/agenda';
 import ServiceLinks from './ServiceLinks.astro';
 import { servicesForNews } from '../data/serviceLinks';
 
-const fmt = (v: number, unit: string, id: string) =>
-  id === 'btcgbp'
-    ? `£${Math.round(v).toLocaleString('en-GB')}`
-    : `${unit}${v.toLocaleString('en-GB', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`;
-const ratesDate = RATES.list.find((r) => r.id === 'eurgbp')?.date ?? RATES.updated;
 ---
 
 <div class="wc">
-  <ul class="wc__rates" aria-label="Reference rates">
-    {
-      RATES.list.map((r) => (
-        <li>
-          <span class="wc__rate-name">{r.name}</span>
-          <span class="wc__rate-value">{fmt(r.value, r.unit, r.id)}</span>
-        </li>
-      ))
-    }
-  </ul>
-  <p class="wc__fine">
-    {longDate(ratesDate)} · <a href={RATES.list[0].source.href} rel="noopener noreferrer">ECB reference rates</a>; bitcoin is a{' '}
-    <a href={RATES.list[2].source.href} rel="noopener noreferrer">reference price</a>, not an official rate.
-  </p>
-
   <ol class="wc__news">
     {
       NEWS.map((n) => (
@@ -54,32 +34,6 @@ const ratesDate = RATES.list.find((r) => r.id === 'eurgbp')?.date ?? RATES.updat
   .wc {
     display: grid;
     gap: 0.7rem;
-  }
-  .wc__rates {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 30rem;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .wc__rates li {
-    display: grid;
-    gap: 0.1rem;
-    padding: 0.45rem 0.5rem;
-    border-radius: 0.8rem;
-    background: rgb(var(--g-tint) / 0.08);
-  }
-  .wc__rate-name {
-    font-size: 0.66rem;
-    color: rgb(var(--g-ink) / 0.65);
-  }
-  .wc__rate-value {
-    font-size: 0.88rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--g-strong);
   }
   .wc__fine {
     margin: 0;

@@ -9,8 +9,6 @@ import {
   CATEGORIES,
   CATEGORY_ICON,
   EXPECTED_NOTICE,
-  FOOTBALL_NOTICE,
-  isFootball,
   badge,
   categoriesWithEvents,
   categoryPath,
@@ -101,7 +99,6 @@ const cat = CATEGORIES[category];
           ))
         }
       </ol>
-      {events.some(isFootball) && <p class="mt-6 text-xs text-zinc-500 dark:text-zinc-400">{FOOTBALL_NOTICE}</p>}
       <p class="mt-6 text-xs text-zinc-500 dark:text-zinc-400">
         {CALENDAR_NOTICE} <a class="text-olive-700 dark:text-olive-300 underline" href="mailto:hello@stacksolveruk.com">hello@stacksolveruk.com</a>.
       </p>

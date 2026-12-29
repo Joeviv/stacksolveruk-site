@@ -4,7 +4,7 @@
 // Once close to the wall, its monitors switch on, one service area each; every screen is a link to that area.
 // Transform and opacity only, one requestAnimationFrame per change, passive listeners, layout read once per frame.
 // Phones and portrait tablets: scroll only, the areas as a list. Reduced motion and no JavaScript: still scene, list.
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { HeroBox, HeroLayer, HeroPoint } from '../data/heroScene';
 import './HeroScene.css';
 
@@ -75,14 +75,6 @@ const homography = (w: number, h: number, q: number[]) => {
   return `matrix3d(${m.map((v) => +v.toFixed(6)).join(',')})`;
 };
 
-const timeFormat = () => {
-  try {
-    return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
-  } catch {
-    return null;
-  }
-};
-
 export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, glow, screens }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -92,21 +84,6 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
   const screenRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progress = useRef(0);
-  const [time, setTime] = useState<string | null>(null);
-
-  // London local time (decorative). Rendered after mount, so server and browser HTML match.
-  useEffect(() => {
-    const fmt = timeFormat();
-    if (!fmt) return;
-    let timer = 0;
-    const tick = () => {
-      const now = new Date();
-      setTime(fmt.format(now));
-      timer = window.setTimeout(tick, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
-    };
-    tick();
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -443,13 +420,6 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
         </div>
 
         <div className="hero-scrim" aria-hidden="true" />
-
-        <div className="hero-hud" aria-hidden="true">
-          <span className="hero-hud-dot" />
-          <span>London{time ? ` ${time}` : ''}</span>
-          <span className="hero-hud-sep">·</span>
-          <span className="hero-hud-status">Monitoring · all systems normal</span>
-        </div>
 
         <div ref={cueRef} className="hero-cue" aria-hidden="true">
           <span>Scroll to step inside</span>

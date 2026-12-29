@@ -5,7 +5,7 @@
 //      last year, and the catalogue size.
 // Both are public US Government data. Writes src/data/cyber-feeds.json; stops if anything looks wrong.
 //   node scripts/cyber-feeds.mjs [--dry]
-// It needs the network: run it together with scripts/rates.mjs. Without an API key the NVD allows about
+// It needs the network. Without an API key the NVD allows about
 // 5 requests in 30 seconds, so the script waits between requests.
 import { writeFileSync } from 'node:fs';
 

@@ -14,7 +14,8 @@ export default defineConfig({
         !page.includes('/fox4ndstack') &&
         !/\/services\/[^/]+\/[^/]+\/?$/.test(page) &&
         !/\/services\/(cyber|ai|areas-ai|grc|iso-compliance|risk-resilience|ai-security|local-ai|erp|hr-support)\/?$/.test(page) &&
-        !/\/(trust|method|industries)\/?$/.test(page),
+        !/\/(trust|method|industries)\/?$/.test(page) &&
+        !/\/calendar\/category\/(tech|events|sport)\/?$/.test(page),
     })
   ],
   vite: {

@@ -97,7 +97,7 @@ This statement is reviewed annually and updated as appropriate. It is approved b
     title: 'Privacy Policy',
     shortTitle: 'Privacy',
     category: 'Policy',
-    reviewDate: '16 December 2026',
+    reviewDate: '29 December 2026',
     nextReview: NEXT_REVIEW_ANNUAL,
     body: `## 1. About this Privacy Policy
 
@@ -112,7 +112,7 @@ The data controller responsible for your personal data is:
 **StackSolver UK Limited**
 215 Ditchling Road, Brighton, BN1 6JD, United Kingdom
 Company Number: 16227080
-ICO Registration: pending — to be added once registered
+ICO Registration: ZC332416
 Email: office@stacksolveruk.com
 
 If you have any question about this policy or about how we process your personal data, you may contact us at the address above.
@@ -155,7 +155,7 @@ We use personal data for the following purposes:
 
 We do not sell personal data. We may share your data with:
 
-- **Cloud and software providers** acting as data processors on our behalf: Google Workspace (email) and Amazon Web Services (website hosting, and our contact form, which runs in AWS's London region and emails your message to us without storing it). All such processors are bound by Article 28 data processing terms.
+- **Cloud and software providers** acting as data processors on our behalf: Zoho Mail (email, hosted in Zoho's EU data centres) and Amazon Web Services (website hosting, and our contact form, which runs in AWS's London region and emails your message to us without storing it). All such processors are bound by Article 28 data processing terms.
 - **Professional advisors** (legal, accounting, insurance) where necessary.
 - **Regulators and law enforcement** where required by law.
 - **Subcontractors** engaged on a specific client project, only to the extent strictly necessary.
@@ -503,18 +503,17 @@ We may update this AUP from time to time. The current version is always availabl
     title: 'ICO Registration',
     shortTitle: 'ICO Registration',
     category: 'Notice',
-    reviewDate: LAST_REVIEWED,
+    reviewDate: '29 December 2026',
     nextReview: NEXT_REVIEW_ANNUAL,
     body: `## Status
 
-StackSolver UK Limited is in the process of completing its registration with the United Kingdom Information Commissioner's Office (ICO) as a data controller under the Data Protection (Charges and Information) Regulations 2018.
+StackSolver UK Limited is registered with the United Kingdom Information Commissioner's Office (ICO) as a data controller under the Data Protection (Charges and Information) Regulations 2018.
 
-Once registration is complete, this page will publish:
-
-- **ICO Registration Number** (format: ZA######)
-- **Date of registration**
-- **Tier** (Tier 1, 2 or 3 — based on size and turnover)
-- **Public listing** — link to the entry on the ICO Register of Fee Payers
+- **ICO registration number:** ZC332416
+- **Date registered:** 17 December 2026
+- **Registration expires:** 16 December 2027 (renewed every year)
+- **Payment tier:** Tier 1
+- **Public listing:** https://ico.org.uk/ESDWebPages/Entry/ZC332416
 
 ## Why we publish this notice
 
