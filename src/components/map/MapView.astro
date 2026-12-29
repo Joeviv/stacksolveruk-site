@@ -1,22 +1,26 @@
 ---
-// /data/uk/ and /data/uk/colour/<indicator>/: the map in one glass panel and, beside it, "Colour by", the legend and
-// the list of regions. No JavaScript: every colouring is a page built in advance.
-import UkMap from './UkMap.astro';
+// /data/<country>/ and /data/<country>/colour/<indicator>/: the map in one glass panel and, beside it, "Colour by", the
+// legend and the list of regions. No JavaScript: every colouring is a page built in advance.
+import RegionMap from './RegionMap.astro';
 import MapSources from './MapSources.astro';
 import Dropdown from '../calendar/Dropdown.astro';
 import CountryRow from '../CountryRow.astro';
-import { COLOURABLE, CPI, MAP, breaks, colourPath, format, periodText, regionPath, type Indicator } from '../../data/map';
+import { CPI, breaks, format, periodText, type Indicator } from '../../data/map';
+import { colourPath, colourableOf, countryPath, regionPath, type Country } from '../../data/countries';
 
 interface Props {
+  country: Country;
   indicator?: Indicator;
 }
-const { indicator } = Astro.props;
+const { country, indicator } = Astro.props;
 const options = [
-  { href: '/data/uk/', text: 'No colour', current: !indicator },
-  ...COLOURABLE.map((i) => ({ href: colourPath(i), text: i.short, current: i.id === indicator?.id })),
+  { href: countryPath(country), text: 'No colour', current: !indicator },
+  ...colourableOf(country).map((i) => ({ href: colourPath(country, i), text: i.short, current: i.id === indicator?.id })),
 ];
+const short = country.id === 'uk' ? 'the UK' : country.name;
+const notes = country.regions.filter((r) => r.note);
 const b = indicator ? breaks(indicator) : [];
-const list = [...MAP.regions].sort((a, c) => a.name.localeCompare(c.name, 'en-GB'));
+const list = [...country.regions].sort((a, c) => a.name.localeCompare(c.name, 'en-GB'));
 const ranked = indicator
   ? list.map((r) => ({ r, v: indicator.values[r.code] })).sort((a, c) => (a.v === undefined ? 1 : c.v === undefined ? -1 : c.v - a.v))
   : [];
@@ -25,14 +29,15 @@ const ranked = indicator
 <section class="glass-stage mv" aria-labelledby="mv-h1">
   <div class="mv__grid">
     <div class="glass mv__panel">
-      <UkMap indicator={indicator} title={indicator ? `Map of the UK: ${indicator.name}` : undefined} />
+      <RegionMap country={country} indicator={indicator} title={indicator ? `Map of ${short}: ${indicator.name}` : undefined} />
+      {notes.map((r) => <p class="mv__fine">{r.name}: {r.note}</p>)}
     </div>
     <div class="glass mv__panel mv__side">
-      <CountryRow />
-      <p class="mv__eyebrow">United Kingdom · official data</p>
-      <h1 id="mv-h1" class="mv__title">The UK by nation and region</h1>
+      <CountryRow current={country.id} />
+      <p class="mv__eyebrow">{country.name} · official data</p>
+      <h1 id="mv-h1" class="mv__title">{country.heading}</h1>
       <p class="mv__lead">
-        Tap a nation or region to see its population, businesses, jobs, pay and output. Every figure comes with its source and date.
+        {country.lead}
       </p>
       <div class="mv__colour">
         <span class="mv__eyebrow">Colour by</span>
@@ -60,10 +65,10 @@ const ranked = indicator
         indicator ? (
           <nav class="mv__list mv__list--ranked" aria-label={`Regions by ${indicator.name.toLowerCase()}`}>
             <p class="mv__eyebrow">Highest to lowest</p>
-            <ol>
+            <ol style={`--rows:${Math.ceil(ranked.length / 2)}`}>
               {ranked.map(({ r, v }) => (
                 <li>
-                  <a href={`${regionPath(r)}#${indicator.id}`}>
+                  <a href={`${regionPath(country, r)}#${indicator.id}`}>
                     <span>{r.name}</span>
                     <span class="mv__value">{format(indicator, v)}</span>
                   </a>
@@ -72,26 +77,28 @@ const ranked = indicator
             </ol>
           </nav>
         ) : (
-          <nav class="mv__list" aria-label="Nations and regions">
-            <p class="mv__eyebrow">Nations and regions</p>
+          <nav class="mv__list" aria-label={country.listTitle}>
+            <p class="mv__eyebrow">{country.listTitle}</p>
             <ul>
               {list.map((r) => (
                 <li>
-                  <a href={regionPath(r)}>{r.name}</a>
+                  <a href={regionPath(country, r)}>{r.name}</a>
                 </li>
               ))}
             </ul>
           </nav>
         )
       }
-      <p class="mv__cpi">
-        <strong>UK inflation:</strong> {CPI.value}% (CPI, 12 months to {CPI.period}). {CPI.note}
-      </p>
+      {country.provider === 'ons' && (
+        <p class="mv__cpi">
+          <strong>UK inflation:</strong> {CPI.value}% (CPI, 12 months to {CPI.period}). {CPI.note}
+        </p>
+      )}
     </div>
   </div>
 </section>
 
-<MapSources />
+<MapSources country={country} />
 
 <style>
   .mv {
@@ -193,7 +200,7 @@ const ranked = indicator
     font-size: 0.86rem;
   }
   .mv__list--ranked ol {
-    grid-template-rows: repeat(6, auto);
+    grid-template-rows: repeat(var(--rows, 6), auto);
     grid-auto-flow: column;
   }
   .mv__list a {

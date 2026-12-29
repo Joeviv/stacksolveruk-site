@@ -4,7 +4,8 @@
 //   node scripts/verify.mjs --publish  → also exits 1 if anything blocks publication
 // Blocks: a third-party script in the built site; a link that is not https; news reviewed more
 // than 21 days ago; a calendar date in the next 60 days checked more than 45 days ago; an expected date less than 15 days
-// away; a monthly map figure (or the CPI) published more than 45 days ago.
+// away; a monthly map figure (or the CPI) published more than 45 days ago; Eurostat
+// figures retrieved more than 200 days ago.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -71,6 +72,10 @@ for (const i of ind.indicators)
     blocks.push(`map: "${i.id}" is monthly and was published ${daysSince(i.published)} days ago (cap 45): run map-fetch and map-build`);
 if (daysSince(ind.uk.cpi.published) > 45) blocks.push(`map: CPI published ${daysSince(ind.uk.cpi.published)} days ago (cap 45)`);
 ok.push(`map: ${ind.indicators.length} indicators, data retrieved ${ind.generated}`);
+// Europe: annual figures, revised by Eurostat through the year.
+const eu = json('src/data/map/europe.json');
+if (daysSince(eu.generated) > 200) blocks.push(`map: Eurostat figures retrieved ${daysSince(eu.generated)} days ago (cap 200): run europe-fetch and europe-build`);
+else ok.push(`map: ${eu.countries.length} European countries, data retrieved ${eu.generated}`);
 
 ok.forEach((m) => console.log(`  ok  ${m}`));
 blocks.forEach((m) => console.log(`  BLOCKS  ${m}`));

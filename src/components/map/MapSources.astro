@@ -1,10 +1,45 @@
 ---
-// Where every map figure comes from, with the Open Government Licence attribution and the Ordnance Survey notice
-// that the ONS boundaries require.
+// Where every map figure comes from. UK: Open Government Licence attribution and the Ordnance Survey notice that the ONS
+// boundaries require. Europe: Eurostat's acknowledgement and what its flags mean.
 import { CPI, DATA_GENERATED, INDICATORS, MAP, dayText, periodText } from '../../data/map';
+import { EUROPE_GENERATED, type Country } from '../../data/countries';
+
+interface Props {
+  country: Country;
+}
+const { country } = Astro.props;
 const year = DATA_GENERATED.slice(0, 4);
+const link = 'underline hover:text-olive-600';
 ---
 
+{country.provider === 'eurostat' ? (
+  <section class="bg-white dark:bg-black border-t border-zinc-200 dark:border-zinc-800" aria-labelledby="map-sources">
+    <div class="max-w-5xl mx-auto px-6 lg:px-8 py-12 text-zinc-700 dark:text-zinc-300">
+      <p class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400">Sources</p>
+      <h2 id="map-sources" class="mt-2 text-2xl font-bold text-zinc-900 dark:text-white">Where each figure comes from</h2>
+      <p class="mt-3 text-sm">
+        Data retrieved on {dayText(EUROPE_GENERATED)}. Every figure is Eurostat's own, unchanged, for the latest year with data for every region. Where Eurostat marks a
+        figure as provisional, estimated, less reliable or based on a different definition, the page of the region says so.
+      </p>
+      <ul class="mt-5 space-y-2 text-sm list-disc pl-5">
+        {country.indicators.map((i) => (
+          <li>
+            <strong class="text-zinc-900 dark:text-white">{i.name}</strong> · {i.period} ·{' '}
+            <a class={link} href={i.source.href} rel="noopener noreferrer">{i.source.text}</a> ({i.source.dataset}) ·{' '}
+            <a class={link} href={i.file} rel="noopener noreferrer">data file</a> · updated {dayText(i.published)}
+          </li>
+        ))}
+        <li>
+          <strong class="text-zinc-900 dark:text-white">Outlines</strong> · Natural Earth 1:10m (public domain), joined by region and simplified for the web. For orientation only, not legal boundaries.
+        </li>
+      </ul>
+      <p class="mt-5 text-sm">Source: Eurostat, European Union. The simplification and the presentation are ours.</p>
+      <p class="mt-3 text-sm text-zinc-500">
+        Reference information only: check the figure at the source before you make a decision. The UK map uses ONS figures with other age bands and currency, so do not compare the two directly.
+      </p>
+    </div>
+  </section>
+) : (
 <section class="bg-white dark:bg-black border-t border-zinc-200 dark:border-zinc-800" aria-labelledby="map-sources">
   <div class="max-w-5xl mx-auto px-6 lg:px-8 py-12 text-zinc-700 dark:text-zinc-300">
     <p class="text-xs font-mono uppercase tracking-widest text-olive-600 dark:text-olive-400">Sources</p>
@@ -45,7 +80,8 @@ const year = DATA_GENERATED.slice(0, 4);
       Contains OS data © Crown copyright and database right {year}.
     </p>
     <p class="mt-3 text-sm text-zinc-500">
-      Reference information only: check the figure at the source before you make a decision. Regional figures for Europe will follow.
+      Reference information only: check the figure at the source before you make a decision.
     </p>
   </div>
 </section>
+)}

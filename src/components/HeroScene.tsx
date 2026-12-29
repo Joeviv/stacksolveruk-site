@@ -6,14 +6,17 @@
 // Phones and portrait tablets: scroll only, the areas as a list. Reduced motion and no JavaScript: still scene, list.
 import React, { useEffect, useMemo, useRef } from 'react';
 import type { HeroBox, HeroFlow, HeroLayer, HeroPoint } from '../data/heroScene';
+import type { Motif } from '../data/serviceGuide';
+import ServiceArt from './ServiceArt';
 import './HeroScene.css';
 
-/** A screen as the page passes it in: the area, its link, the services to show and where the glass is. */
+/** A screen as the page passes it in: the area, its link, its one-line hint, its drawing and where the glass is. */
 export type HeroScreen = {
   id: string;
   href: string;
   label: string;
-  services: string[];
+  hint: string;
+  motif: Motif;
   corners: [HeroPoint, HeroPoint, HeroPoint, HeroPoint];
   clip?: string;
 };
@@ -462,25 +465,19 @@ export default function HeroScene({ aspect, focus, anchor, layers, screenLayer, 
                       screenRefs.current[j] = el;
                     }}
                     href={sc.href}
-                    aria-label={`${sc.label}: ${sc.services.join(', ')}`}
+                    aria-label={`${sc.label}: ${sc.hint}`}
                     className="hero-screen"
                     data-size={box.w < 200 ? 's' : box.h > 220 ? 'l' : 'm'}
                     data-clipped={sc.clip ? '' : undefined}
-                    style={{ width: `${box.w.toFixed(1)}px`, height: `${box.h.toFixed(1)}px`, clipPath: sc.clip }}
+                    style={{ width: `${box.w.toFixed(1)}px`, height: `${box.h.toFixed(1)}px`, clipPath: sc.clip, '--j': j } as React.CSSProperties}
                     onFocus={onScreenFocus}
                     onClick={selectArea(sc.id)}
                   >
+                    {/* The same card as "What do you need to solve?" below: title, one line, the area's drawing. */}
                     <span className="hero-screen-ui">
-                      <span className="hero-screen-eyebrow" aria-hidden="true">
-                        <span>{String(j + 1).padStart(2, '0')} · Area</span>
-                        <span className="hero-screen-dot" />
-                      </span>
+                      <ServiceArt motif={sc.motif} seedKey={`hero-${sc.id}`} className="hero-screen-art" />
                       <span className="hero-screen-title">{sc.label}</span>
-                      <span className="hero-screen-lines">
-                        {sc.services.map((t) => (
-                          <span key={t}>{t}</span>
-                        ))}
-                      </span>
+                      <span className="hero-screen-hint">{sc.hint}</span>
                     </span>
                   </a>
                 </li>

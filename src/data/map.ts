@@ -9,11 +9,12 @@ type Day = string;
 
 export interface Region {
   code: string; // ITL1 code
-  gss: string; // GSS code (Nomis)
+  gss?: string; // GSS code (Nomis), UK only
   name: string;
   slug: string;
   d: string; // SVG path on the map canvas
   label: { x: number; y: number; radius: number };
+  note?: string; // when the map does not show it where or as it is
 }
 
 export interface Indicator {
@@ -21,7 +22,7 @@ export interface Indicator {
   name: string;
   short: string;
   description: string;
-  unit: 'people' | 'enterprises' | 'percent' | 'pounds' | 'pounds-m';
+  unit: 'people' | 'enterprises' | 'percent' | 'pounds' | 'pounds-m' | 'euros';
   decimals: number;
   frequency: 'monthly' | 'quarterly' | 'annual';
   period: string;
@@ -29,10 +30,11 @@ export interface Indicator {
   retrieved: Day;
   source: { text: string; href: string; dataset?: string };
   file: string;
-  licence: 'ogl-3.0';
+  licence: 'ogl-3.0' | 'eurostat';
   colourable: boolean;
   derived?: boolean;
   values: Record<string, number>;
+  flags?: Record<string, string>; // Eurostat's notes on a value (countries.ts puts them in words)
 }
 
 export const MAP = regionsJson as {
@@ -82,8 +84,6 @@ const isDay = (f: unknown) => typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.tes
   if (!allowed(CPI.source.href) || !allowed(CPI.file)) throw new Error('map: CPI link outside the allowed domains');
 }
 
-export const COLOURABLE = INDICATORS.filter((i) => i.colourable);
-export const regionBySlug = (slug: string) => MAP.regions.find((r) => r.slug === slug);
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -104,6 +104,8 @@ export function format(i: Indicator, v: number | undefined): string {
       return `${n0(v, i.decimals)}%`;
     case 'pounds':
       return `£${n0(v, i.decimals)}`;
+    case 'euros':
+      return `€${n0(v, i.decimals)}`;
     case 'pounds-m':
       return v >= 1000 ? `£${n0(v / 1000, 1)}bn` : `£${n0(v)}m`;
     default:
@@ -114,6 +116,7 @@ export function format(i: Indicator, v: number | undefined): string {
 export function formatShort(i: Indicator, v: number): string {
   if (i.unit === 'people' || i.unit === 'enterprises') return v >= 1e6 ? `${n0(v / 1e6, 1)}m` : `${n0(v / 1000, 0)}k`;
   if (i.unit === 'pounds' && v >= 10000) return `£${n0(v / 1000, 1)}k`;
+  if (i.unit === 'euros' && v >= 10000) return `€${n0(v / 1000, 1)}k`;
   if (i.unit === 'pounds-m') return `£${n0(v / 1000, 0)}bn`;
   return format(i, v);
 }
@@ -130,5 +133,3 @@ export function breaks(i: Indicator): number[] {
   const sorted = Object.values(i.values).sort((a, b) => a - b);
   return [0, 1, 2, 3, 4, 5].map((k) => sorted[Math.min(sorted.length - 1, Math.round((k / 5) * (sorted.length - 1)))]);
 }
-export const colourPath = (i: Indicator) => `/data/uk/colour/${i.id}/`;
-export const regionPath = (r: Region) => `/data/uk/${r.slug}/`;

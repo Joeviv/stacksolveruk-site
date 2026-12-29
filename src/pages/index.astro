@@ -9,7 +9,7 @@ import { PRINCIPLES } from '../data/catalog';
 import HeroScene, { type HeroScreen } from '../components/HeroScene';
 import { HERO_SCENE } from '../data/heroScene';
 import { SERVICES_MENU } from '../data/menuData';
-import { AREAS, AREA_SERVICES, HIDDEN_SERVICES, servicesForArea, servicePath, validateGuide, type GuideService } from '../data/serviceGuide';
+import { AREAS, AREA_SERVICES, HIDDEN_SERVICES, MOTIF_BY_AREA, servicesForArea, servicePath, validateGuide, type GuideService } from '../data/serviceGuide';
 import CalendarView from '../components/calendar/CalendarView.astro';
 import WhatsChanging from '../components/WhatsChanging.astro';
 import { FIRST_MONTH } from '../data/agenda';
@@ -32,18 +32,13 @@ const allServices: GuideService[] = SERVICES_MENU.flatMap((section) =>
 validateGuide(allServices.map((s) => s.id));
 const homeServices = allServices.filter((s) => !HIDDEN_SERVICES.has(s.id));
 const byId = new Map(homeServices.map((s) => [s.id, s]));
-// Hero screens: one per area, showing the first services the home already lists for it.
+// Hero screens: one per area, with the same hint and drawing as its card on this page.
 // A wrong, repeated or unknown area id, or a screen with nothing to show, fails the build instead of linking nowhere.
 const heroScreens: HeroScreen[] = HERO_SCENE.screens.map((sc) => {
   const area = AREAS.find((x) => x.id === sc.area);
   if (!area) throw new Error(`heroScene: unknown area "${sc.area}"`);
-  const services = servicesForArea(area.id)
-    .map((id) => byId.get(id))
-    .filter((s): s is GuideService => Boolean(s))
-    .slice(0, sc.lines)
-    .map((s) => s.title);
-  if (services.length === 0) throw new Error(`heroScene: area "${sc.area}" has no visible services`);
-  return { id: area.id, href: `/#area-${area.id}`, label: area.label, services, corners: sc.corners, clip: sc.clip };
+  if (!servicesForArea(area.id).some((id) => byId.has(id))) throw new Error(`heroScene: area "${sc.area}" has no visible services`);
+  return { id: area.id, href: `/#area-${area.id}`, label: area.label, hint: area.hint, motif: MOTIF_BY_AREA[area.id], corners: sc.corners, clip: sc.clip };
 });
 const repeated = heroScreens.map((s) => s.id).filter((id, i, all) => all.indexOf(id) !== i);
 if (repeated.length) throw new Error(`heroScene: area on more than one screen [${repeated.join(', ')}]`);

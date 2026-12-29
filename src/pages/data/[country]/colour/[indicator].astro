@@ -1,0 +1,24 @@
+---
+// /data/<country>/colour/<indicator>/: the same map coloured by one indicator (a page per indicator, no JavaScript).
+import Layout from '../../../../layouts/Layout.astro';
+import MapView from '../../../../components/map/MapView.astro';
+import type { Indicator } from '../../../../data/map';
+import { COUNTRIES, colourableOf, type Country } from '../../../../data/countries';
+
+export function getStaticPaths() {
+  return COUNTRIES.flatMap((country) => colourableOf(country).map((indicator) => ({ params: { country: country.id, indicator: indicator.id }, props: { country, indicator } })));
+}
+const { country, indicator } = Astro.props as { country: Country; indicator: Indicator };
+const uk = country.id === 'uk';
+---
+
+<Layout
+  title={uk ? `${indicator.name} by UK nation and region | StackSolver UK` : `${indicator.name}: ${country.heading.replace(/^The /, 'the ')} | StackSolver UK`}
+  description={
+    uk
+      ? `${indicator.name} across the 12 UK nations and regions, from official ONS data, with source and date.`
+      : `${indicator.name} in ${country.heading.replace(/^The /, 'the ')}, from Eurostat, with source and date.`
+  }
+>
+  <MapView country={country} indicator={indicator} />
+</Layout>

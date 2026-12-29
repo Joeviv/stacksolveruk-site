@@ -1,39 +1,45 @@
 ---
-// /data/uk/<region>/: one nation or region with every indicator, its UK rank, source and date.
+// /data/<country>/<region>/: one region with every indicator, its rank in the country, source and date.
 import Layout from '../../../layouts/Layout.astro';
-import UkMap from '../../../components/map/UkMap.astro';
+import RegionMap from '../../../components/map/RegionMap.astro';
 import MapSources from '../../../components/map/MapSources.astro';
-import { CPI, INDICATORS, MAP, dayText, format, periodText, type Region } from '../../../data/map';
+import { CPI, dayText, format, periodText, type Region } from '../../../data/map';
+import { COUNTRIES, countryPath, flagText, type Country } from '../../../data/countries';
 
 export function getStaticPaths() {
-  return MAP.regions.map((region) => ({ params: { region: region.slug }, props: { region } }));
+  return COUNTRIES.flatMap((country) => country.regions.map((region) => ({ params: { country: country.id, region: region.slug }, props: { country, region } })));
 }
-const { region } = Astro.props as { region: Region };
-const rows = INDICATORS.map((i) => {
+const { country, region } = Astro.props as { country: Country; region: Region };
+const uk = country.id === 'uk';
+const rows = country.indicators.map((i) => {
   const v = i.values[region.code];
   const sorted = Object.values(i.values).sort((a, b) => b - a);
   const rank = v === undefined ? null : sorted.indexOf(v) + 1;
-  return { i, v, rank, of: sorted.length };
+  return { i, v, rank, of: sorted.length, flag: flagText(i, region.code) };
 });
 const ord = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
-const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
 ---
 
 <Layout
-  title={`${region.name}: official data | StackSolver UK`}
-  description={`${region.name} in figures: population, active enterprises, employment, pay, claimant count and GDP, from official ONS sources with dates.`}
+  title={`${region.name}${uk ? '' : `, ${country.name}`}: official data | StackSolver UK`}
+  description={
+    uk
+      ? `${region.name} in figures: population, active enterprises, employment, pay, claimant count and GDP, from official ONS sources with dates.`
+      : `${region.name}, ${country.kind(region)}, in figures: population, GDP per head, employment and unemployment, from Eurostat with dates.`
+  }
 >
   <section class="glass-stage rg" aria-labelledby="rg-h1">
     <div class="rg__grid">
       <div class="glass rg__panel">
-        <UkMap current={region.slug} title={`Map of the UK with ${region.name} highlighted`} />
+        <RegionMap country={country} current={region.slug} title={`Map of ${uk ? 'the UK' : country.name} with ${region.name} highlighted`} />
+        {region.note && <p class="rg__desc">{region.name}: {region.note}</p>}
       </div>
       <div class="glass rg__panel">
-        <p class="rg__eyebrow"><a href="/data/uk/">United Kingdom</a> · {isNation ? 'nation' : 'region of England'}</p>
+        <p class="rg__eyebrow"><a href={countryPath(country)}>{country.name}</a> · {country.kind(region)}</p>
         <h1 id="rg-h1" class="rg__title">{region.name}</h1>
         <dl class="rg__list">
           {
-            rows.map(({ i, v, rank, of }) => (
+            rows.map(({ i, v, rank, of, flag }) => (
               <div id={i.id} class="rg__row">
                 <dt>
                   {i.name}
@@ -44,13 +50,14 @@ const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
                   {rank && <span class="rg__rank">{ord(rank)} of {of}</span>}
                   <span class="rg__src">
                     {periodText(i.period)} · <a href={i.source.href} rel="noopener noreferrer">{i.source.text}</a>
-                    {i.published && <> · published {dayText(i.published)}</>}
+                    {i.published && <> · {uk ? 'published' : 'updated'} {dayText(i.published)}</>}
+                    {flag && <> · marked by Eurostat: {flag}</>}
                   </span>
                 </dd>
               </div>
             ))
           }
-          <div class="rg__row">
+          {uk && <div class="rg__row">
             <dt>
               {CPI.name}
               <span class="rg__desc">{CPI.note}</span>
@@ -59,13 +66,13 @@ const isNation = ['TLL', 'TLM', 'TLN'].includes(region.code);
               <span class="rg__value">{CPI.value}%</span>
               <span class="rg__src">{CPI.period} · <a href={CPI.source.href} rel="noopener noreferrer">{CPI.source.text}</a></span>
             </dd>
-          </div>
+          </div>}
         </dl>
-        <p class="rg__back"><a href="/data/uk/">← All nations and regions</a></p>
+        <p class="rg__back"><a href={countryPath(country)}>← All {country.listTitle.toLowerCase()}</a></p>
       </div>
     </div>
   </section>
-  <MapSources />
+  <MapSources country={country} />
 </Layout>
 
 <style>

@@ -31,8 +31,6 @@ export type HeroScreenConfig = {
   area: string;
   /** The monitor's glass, in % of the canvas, clockwise from top left: [TL, TR, BR, BL]. Measured on the 2752 px plate. */
   corners: [HeroPoint, HeroPoint, HeroPoint, HeroPoint];
-  /** How many of the area's services fit on this screen (2 or 3). */
-  lines: number;
   /** Optional CSS clip-path, in the screen's own box, for a corner hidden behind something in front of it. */
   clip?: string;
 };
@@ -110,18 +108,18 @@ export const HERO_SCENE = {
       Corners measured on fondo_sin_escritorio_2x.jpg (2752 × 1535) at the inner edge of the bezel. */
   screens: [
     // The big centre screen of the wall (its lowest strip is behind the desk monitors, so it stops above them).
-    { area: 'cyber', lines: 3, corners: [[22.64, 22.35], [33.29, 24.3], [33.29, 40.2], [22.64, 40.2]] },
+    { area: 'cyber', corners: [[22.64, 22.35], [33.29, 24.3], [33.29, 40.2], [22.64, 40.2]] },
     // Wall, left column.
-    { area: 'governance', lines: 3, corners: [[12.83, 20.2], [22.17, 22.02], [22.17, 31.14], [12.83, 30.16]] },
+    { area: 'governance', corners: [[12.83, 20.2], [22.17, 22.02], [22.17, 31.14], [12.83, 30.16]] },
     // Its bottom right corner is behind the desk monitors.
-    { area: 'risk', lines: 3, corners: [[12.83, 31.47], [22.2, 32.12], [22.2, 41.5], [12.83, 41.5]],
+    { area: 'risk', corners: [[12.83, 31.47], [22.2, 32.12], [22.2, 41.5], [12.83, 41.5]],
       clip: 'polygon(0 0, 100% 0, 100% 86%, 67% 86%, 67% 100%, 0 100%)' },
     // Wall, right column.
-    { area: 'compliance', lines: 2, corners: [[33.58, 24.56], [39.32, 25.6], [39.32, 32.77], [33.58, 32.25]] },
+    { area: 'compliance', corners: [[33.58, 24.56], [39.32, 25.6], [39.32, 32.77], [33.58, 32.25]] },
     // Its bottom left corner is behind a desk monitor.
-    { area: 'hr', lines: 2, corners: [[33.54, 33.42], [39.32, 33.68], [39.32, 41.24], [33.54, 41.24]],
+    { area: 'hr', corners: [[33.54, 33.42], [39.32, 33.68], [39.32, 41.24], [33.54, 41.24]],
       clip: 'polygon(0 0, 100% 0, 100% 100%, 22% 100%, 22% 86%, 0 86%)' },
     // The left one of the dual monitors on the desk in front of the wall.
-    { area: 'systems', lines: 2, corners: [[19.4, 40.65], [24.42, 40.59], [24.24, 47.75], [19.22, 47.69]] },
+    { area: 'systems', corners: [[19.4, 40.65], [24.42, 40.59], [24.24, 47.75], [19.22, 47.69]] },
   ] as HeroScreenConfig[],
 };
