@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PaperAirplaneIcon, CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
 import { CONTACT_ENDPOINT, CONTACT_EMAIL } from '../data/contact';
+import { PAUSED_SERVICES } from '../data/paused';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<'IDLE' | 'SUBMITTING' | 'SUCCESS' | 'ERROR'>('IDLE');
@@ -147,7 +148,7 @@ export default function ContactForm() {
           <optgroup label="Cyber Security">
             <option value="vulnerability-review">Vulnerability review and 90-day plan</option>
             <option value="security-retainer">Monthly security and compliance retainer</option>
-            <option value="cyber-essentials-plus">Cyber Essentials / Plus preparation</option>
+            {!PAUSED_SERVICES.has('cyber-essentials-plus') && <option value="cyber-essentials-plus">Cyber Essentials / Plus preparation</option>}
             <option value="penetration-testing">Penetration testing</option>
             <option value="vciso">vCISO retainer</option>
             <option value="security-architecture">Security architecture</option>

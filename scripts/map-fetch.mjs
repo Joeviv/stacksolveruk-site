@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// UK regional data map and home page calendar, step 1 of 2: FETCH. This is the only step that uses the network
-// (apart from scripts/rates.mjs, the daily exchange rates).
+// UK regional data map and home page calendar, step 1 of 2: FETCH. This is the only step that uses the network.
 // A fixed script with no dependencies and no AI. It downloads the raw official files into
 // scripts/.map-raw/<YYYY-MM-DD>/ and writes a manifest there (url, status, size, sha256, Last-Modified).
 // It never touches src/ and never publishes anything. Step 2 (scripts/map-build.mjs) reads that folder

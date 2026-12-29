@@ -5,6 +5,7 @@
 // The FAQs are also published as FAQPage structured data on the same page, so they must stay visible there.
 import { SERVICES_MENU } from './menuData';
 import { HIDDEN_SERVICES } from './serviceGuide';
+import { PAUSED_SERVICES } from './paused';
 
 export interface ServiceDetail {
   intro: string[];
@@ -666,7 +667,7 @@ const DETAILS: Record<string, ServiceDetail> = {
 const known = new Set(SERVICES_MENU.flatMap((s) => s.subsections.map((sub) => sub.id)));
 for (const id of Object.keys(DETAILS)) {
   if (!known.has(id)) throw new Error(`serviceDetails: unknown service "${id}"`);
-  if (HIDDEN_SERVICES.has(id)) throw new Error(`serviceDetails: service "${id}" is hidden`);
+  if (HIDDEN_SERVICES.has(id) && !PAUSED_SERVICES.has(id)) throw new Error(`serviceDetails: service "${id}" is hidden`);
 }
 
 export const detailsFor = (id: string): ServiceDetail | undefined => DETAILS[id];

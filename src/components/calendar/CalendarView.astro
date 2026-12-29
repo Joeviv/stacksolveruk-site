@@ -4,11 +4,9 @@
 // Tapping an event opens its category page at that entry.
 import {
   CALENDAR_NOTICE,
-  isFootball,
   CATEGORIES,
   CATEGORY_ICON,
   CITY_FILTERS,
-  PLACES,
   MONTHS,
   categoriesWithEvents,
   filterEvents,
@@ -33,7 +31,6 @@ import {
 import Dropdown from './Dropdown.astro';
 import Icon from './Icon.astro';
 import CountryRow from '../CountryRow.astro';
-import { weatherFor, weatherCity, moonPhases, moonPath, PHASE_TEXT, SKY_ICON, SKY_TEXT, WEATHER_ISSUED, WEATHER_SOURCE, WEATHER_LICENCE } from '../../data/sky';
 import RiskWatch from '../RiskWatch.astro';
 import SectorIcon from '../SectorIcon.astro';
 import { RISK_WATCH } from '../../data/riskWatch';
@@ -78,13 +75,7 @@ const viewCss = views
       `#cv-${v.id}:focus-visible~* [for="cv-${v.id}"]{outline:2px solid var(--g-link);outline-offset:2px}`,
   )
   .join('');
-const hasFootball = events.some(isFootball);
 const holidays = holidaysIn(month, city);
-const wx = weatherFor(city);
-const wxCity = weatherCity(city);
-const wxShown = [...wx.keys()].some((d) => d.startsWith(month));
-const moons = new Map(moonPhases(`${month}-01`, `${month}-31`).map((m) => [m.day, m]));
-const issuedText = WEATHER_ISSUED.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' });
 
 const dayText = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 const markText = { starts: 'starts', due: 'due', ends: 'ends', continues: 'continues' } as const;
@@ -181,22 +172,7 @@ const markText = { starts: 'starts', due: 'due', ends: 'ends', continues: 'conti
                   const hols = holidaysOn(day, city);
                   return (
                     <td class:list={['calgrid__day', { 'calgrid__day--today': today, 'calgrid__day--holiday': hols.length > 0 }]}>
-                      <span class="calgrid__top">
-                        <span class="calgrid__num">{d}</span>
-                        {moons.get(day) && (
-                          <span class={`moon moon--${moons.get(day)!.phase}`} title={`${PHASE_TEXT[moons.get(day)!.phase]} ${moons.get(day)!.time}`}>
-                            <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" class="moon__ring" /><path class="moon__lit" d={moonPath(moons.get(day)!.phase)} /></svg>
-                            <span class="cal__sr">{PHASE_TEXT[moons.get(day)!.phase]} at {moons.get(day)!.time}</span>
-                          </span>
-                        )}
-                      </span>
-                      {wx.get(day) && (
-                        <span class="wx" title={`${wxCity ? PLACES[wxCity] : ''}: ${wx.get(day)!.low}° to ${wx.get(day)!.high}°C, ${SKY_TEXT[wx.get(day)!.sky]}${wx.get(day)!.mm >= 1 ? `, about ${Math.round(wx.get(day)!.mm)} mm` : ''} (estimate)`}>
-                          <svg viewBox="0 0 24 24" aria-hidden="true">{SKY_ICON[wx.get(day)!.sky].map((d) => <path d={d} />)}</svg>
-                          <span class="cal__sr">Weather estimate: {SKY_TEXT[wx.get(day)!.sky]}, </span>
-                          {wx.get(day)!.low}–{wx.get(day)!.high}°
-                        </span>
-                      )}
+                      <span class="calgrid__num">{d}</span>
                       {hols.length > 0 && (
                         <span class="calgrid__holiday" title={`Bank holiday: ${hols.map(holidayText).join(', ')}`}>
                           <span class="cal__sr">Bank holiday: </span>
@@ -236,13 +212,6 @@ const markText = { starts: 'starts', due: 'due', ends: 'ends', continues: 'conti
       <div class="cal__foot">
         <p class="cal__fine">
           <span class="cal__swatch" aria-hidden="true"></span>Dashed: expected date.
-          {wxShown && wxCity && (
-            <>
-              {' '}Weather for {PLACES[wxCity]} is an estimate (issued {issuedText}, refreshed Sundays), from{' '}
-              <a href={WEATHER_SOURCE.href} rel="noopener noreferrer">MET Norway</a> data (<a href={WEATHER_LICENCE.href} rel="noopener noreferrer">{WEATHER_LICENCE.text}</a>).
-            </>
-          )}
-          {hasFootball && ' Kick-off times can change for TV; not affiliated with the Premier League or UEFA.'}
         </p>
         {home && <p class="cal__all"><a href={filterPath('all', 'all', month)}>Open the full calendar <span aria-hidden="true">→</span></a></p>}
       </div>
@@ -434,6 +403,7 @@ const markText = { starts: 'starts', due: 'due', ends: 'ends', continues: 'conti
   /* Every view sits in the same cell: the box keeps the size of the tallest (the calendar) and only the chosen one shows. */
   .cal__main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* never wider than the screen: the category row scrolls instead */
   }
   .cal__main > * {
     grid-area: 1 / 1;
@@ -899,47 +869,6 @@ const markText = { starts: 'starts', due: 'due', ends: 'ends', continues: 'conti
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 2px;
-  }
-  /* Weather estimate and moon: quiet, no colour. */
-  .calgrid__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.25rem;
-  }
-  .moon svg {
-    display: block;
-    width: 0.7rem;
-    height: 0.7rem;
-  }
-  .moon__ring {
-    fill: none;
-    stroke: rgb(var(--g-ink) / 0.55);
-    stroke-width: 0.9;
-  }
-  .moon__lit {
-    fill: rgb(var(--g-ink) / 0.7);
-  }
-  .wx {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    margin-top: 0.05rem;
-    font-size: 0.62rem;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    color: rgb(var(--g-ink) / 0.62);
-    white-space: nowrap;
-  }
-  .wx svg {
-    flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   .cal__fine a {
     color: inherit;

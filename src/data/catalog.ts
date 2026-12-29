@@ -7,7 +7,7 @@
 import { SERVICES_MENU } from './menuData';
 import { AREAS, AREA_SERVICES, servicePath } from './serviceGuide';
 
-export const REVIEWED = '2026-11-26';
+export const REVIEWED = '2026-12-29';
 
 export const SITE_URL = 'https://www.stacksolveruk.com';
 
@@ -21,6 +21,8 @@ export const ORG = {
   email: 'hello@stacksolveruk.com',
   companyNumber: '16227080',
   jurisdiction: 'England and Wales',
+  icoNumber: 'ZC332416', // ICO register of fee payers, checked 29 Dec 2026; expires 16 Dec 2027
+  icoUrl: 'https://ico.org.uk/ESDWebPages/Entry/ZC332416',
   registryUrl: 'https://find-and-update.company-information.service.gov.uk/company/16227080',
   address: {
     street: '215 Ditchling Road',
@@ -63,10 +65,10 @@ export const CREDENTIALS = [
   },
   {
     name: 'ICO registration',
-    status: 'In progress',
-    detail: 'Registration as a data controller. Number published once issued.',
-    link: '/legal/ico-registration',
-    linkLabel: 'See notice',
+    status: 'Active',
+    detail: `Registered data controller · No. ${ORG.icoNumber}`,
+    link: ORG.icoUrl,
+    linkLabel: 'Public register',
   },
 ];
 

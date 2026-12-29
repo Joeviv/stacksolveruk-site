@@ -29,16 +29,16 @@ const MATRIX: Record<string, Row[]> = {
   retail: [
     { rule: 'PCI DSS', source: { text: 'PCI Security Standards Council', href: 'https://www.pcisecuritystandards.org/' }, asks: 'Protect card data and pass the yearly check your bank asks for: a self-assessment or an audit.', services: ['gap-analysis', 'penetration-testing'], opportunity: 'Keep card payments and bank terms in good standing.' },
     { rule: 'UK GDPR and PECR', source: PECR, asks: 'Lawful handling of customer data, and consent rules for marketing emails and texts.', services: ['gdpr-uk-gdpr', 'dpo-as-service'], opportunity: 'Marketing lists you can use with confidence.' },
-    { rule: 'Cyber Essentials', source: CE, asks: 'Five basic controls checked by an IASME-licensed body; Plus adds a technical audit.', services: ['cyber-essentials-plus'], opportunity: 'Qualify for supply contracts and public tenders that require it.' },
+    { rule: 'Cyber Essentials', source: CE, asks: 'Five basic controls checked by an IASME-licensed body; Plus adds a technical audit.', services: ['cyber-essentials-plus', 'gap-analysis'], opportunity: 'Qualify for supply contracts and public tenders that require it.' },
   ],
   healthcare: [
     { rule: 'NHS Data Security and Protection Toolkit', source: { text: 'NHS DSPT', href: 'https://www.dsptoolkit.nhs.uk/' }, asks: 'A yearly self-assessment if you have access to NHS patient data or systems, aligned to the NCSC Cyber Assessment Framework.', services: ['gap-analysis', 'risk-assessment'], opportunity: 'Keep access to NHS contracts and data.' },
     { rule: 'UK GDPR: health data', source: { text: 'ICO: personal data breaches', href: 'https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/' }, asks: 'Extra care for special category data, and notifiable breaches reported to the ICO within 72 hours.', services: ['gdpr-uk-gdpr', 'dpo-as-service', 'incident-response'], opportunity: 'Patients and partners trust how you handle records.' },
-    { rule: 'Cyber Essentials Plus', source: CE, asks: 'An independent technical check of basic controls, which many healthcare buyers ask for.', services: ['cyber-essentials-plus'], opportunity: 'Stand out in NHS and care-sector procurement.' },
+    { rule: 'Cyber Essentials Plus', source: CE, asks: 'An independent technical check of basic controls, which many healthcare buyers ask for.', services: ['cyber-essentials-plus', 'gap-analysis'], opportunity: 'Stand out in NHS and care-sector procurement.' },
   ],
   'professional-services': [
     { rule: 'SRA rules for law firms', source: { text: 'SRA: information and cyber security', href: 'https://www.sra.org.uk/risk/outlook/priority-risks/information-cyber-security/' }, asks: 'Protect client money and information, and report serious cyber incidents.', services: ['security-awareness', 'incident-response'], opportunity: 'Answer client and insurer security questionnaires with evidence.' },
-    { rule: 'Cyber Essentials', source: CE, asks: 'Basic controls checked independently, often asked for by clients and in public tenders.', services: ['cyber-essentials-plus'], opportunity: 'Meet the bar set in tenders and panel reviews.' },
+    { rule: 'Cyber Essentials', source: CE, asks: 'Basic controls checked independently, often asked for by clients and in public tenders.', services: ['cyber-essentials-plus', 'gap-analysis'], opportunity: 'Meet the bar set in tenders and panel reviews.' },
     { rule: 'UK GDPR', source: UKGDPR, asks: 'Lawful, secure handling of client and staff personal data.', services: ['gdpr-uk-gdpr', 'iso-27001'], opportunity: 'Clear answers when a client asks how you handle their data.' },
   ],
   manufacturing: [

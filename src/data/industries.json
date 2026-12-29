@@ -182,7 +182,7 @@
      }
     }
    ],
-   "help": "We prepare you for Cyber Essentials Plus, harden remote access and backups against ransomware, and help you handle patient data in line with UK GDPR.",
+   "help": "We harden remote access and backups against ransomware, and help you handle patient data in line with UK GDPR.",
    "services": [
     "cyber-essentials-plus",
     "incident-response",
@@ -384,7 +384,7 @@
      }
     }
    ],
-   "help": "We lock down the accounts and suppliers that move money and personal data, and prepare you for contracts that require Cyber Essentials.",
+   "help": "We lock down the accounts and suppliers that move money and personal data, and show you the gaps to close before a client or contract asks for proof.",
    "services": [
     "cyber-essentials-plus",
     "tprm-programme",
@@ -593,7 +593,7 @@
      }
     }
    ],
-   "help": "We prepare you for the DfE standards and Cyber Essentials, train staff and students against phishing, and write the response plan your cover needs.",
+   "help": "We check you against the DfE standards, train staff and students against phishing, and write the response plan your cover needs.",
    "services": [
     "cyber-essentials-plus",
     "security-awareness",
@@ -658,7 +658,7 @@
      }
     }
    ],
-   "help": "We give trustees a clear picture of the risk, prepare for Cyber Essentials on a small budget, and train staff and volunteers.",
+   "help": "We give trustees a clear picture of the risk, set priorities that fit a small budget, and train staff and volunteers.",
    "services": [
     "cyber-essentials-plus",
     "security-awareness",

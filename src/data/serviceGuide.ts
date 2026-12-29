@@ -3,6 +3,8 @@
 // validateGuide() fails the build if a rule points at a service that does not exist, at a service hidden
 // from the home page, or if a service or area has no wireframe.
 
+import { PAUSED_SERVICES, leadsToPaused, notPaused, weightsNotPaused } from './paused';
+
 export type GuideService = {
   id: string;
   title: string;
@@ -56,6 +58,7 @@ export const HIDDEN_SERVICES = new Set([
   'procurement-ai', 'hr-ai', 'finance-ai', 'legal-ai', 'compliance-ai', 'iso-42001',
   'ai-system-assessment', 'ai-red-teaming', 'rag-security-review', 'agentic-ai-security',
   'lean-tier-mac-studio', 'production-tier-gpu', 'enterprise-tier-cluster', 'private-cloud-bedrock',
+  ...PAUSED_SERVICES,
 ]);
 
 export const AREAS: Area[] = [
@@ -67,7 +70,7 @@ export const AREAS: Area[] = [
   { id: 'systems', label: 'Business Systems', hint: 'Private AI, ERP, support' },
 ];
 
-export const NEEDS: Need[] = [
+const ALL_NEEDS: Need[] = [
   // Cyber Security
   { id: 'tender', area: 'cyber', label: 'A client or tender asks for Cyber Essentials',
     define: 'A UK Government-backed certification of five basic security controls. Cyber Essentials Plus adds an independent technical audit.',
@@ -155,6 +158,8 @@ export const NEEDS: Need[] = [
     define: 'Sovereign AI runs on a machine you own or in a UK-hosted environment you control, so your documents stay with you.',
     weights: { 'sovereign-ai': 5 } },
 ];
+// A question whose main answer is a paused service is not asked.
+export const NEEDS: Need[] = ALL_NEEDS.filter((n) => !leadsToPaused(n.weights)).map((n) => ({ ...n, weights: weightsNotPaused(n.weights) }));
 
 export const SIZES: Choice[] = [
   { id: 'micro', label: '1–9' },
@@ -177,7 +182,7 @@ export const EU: Choice[] = [
 ];
 
 // Boosts only adjust services the visitor's need already selected: they never add unrelated ones.
-export const BOOSTS: Boost[] = [
+const ALL_BOOSTS: Boost[] = [
   { when: { sector: 'finance' }, reason: 'Financial services',
     weights: { 'dora-readiness': 2, 'tlpt-testing': 2, 'operational-resilience-uk': 1 } },
   { when: { sector: 'health' }, reason: 'Healthcare', weights: { 'gdpr-uk-gdpr': 1, 'dpo-as-service': 1, 'sovereign-ai': 1 } },
@@ -188,6 +193,7 @@ export const BOOSTS: Boost[] = [
   { when: { size: 'large' }, reason: 'Team of 250+', weights: { 'internal-audit': 1 } },
   { when: { urgent: true, need: 'incident' }, reason: 'It is urgent', weights: { 'incident-response': 5 } },
 ];
+export const BOOSTS: Boost[] = ALL_BOOSTS.map((b) => ({ ...b, weights: weightsNotPaused(b.weights) }));
 
 export const MOTIF_BY_AREA: Record<string, Motif> = {
   cyber: 'shield', governance: 'radar', risk: 'matrix', compliance: 'seal', hr: 'people', systems: 'stack',
@@ -230,7 +236,7 @@ export function contactTopic(serviceId: string): string {
 export const servicePath = (id: string) => `/services/${id}/`;
 
 // Where each service lives: exactly one area per service (the Services page anchors on it), plus related links.
-export const AREA_SERVICES: Record<string, { services: string[]; related: string[] }> = {
+const ALL_AREA_SERVICES: Record<string, { services: string[]; related: string[] }> = {
   cyber: { services: ['vulnerability-review', 'security-retainer', 'cyber-essentials-plus', 'penetration-testing', 'vciso-retainer', 'security-architecture', 'incident-response', 'security-awareness'], related: [] },
   governance: { services: ['gap-analysis', 'internal-audit', 'dpo-as-service'], related: ['vciso-retainer'] },
   risk: { services: ['risk-assessment', 'tprm-programme', 'dora-readiness', 'operational-resilience-uk', 'iso-22301-bcm', 'tlpt-testing'], related: [] },
@@ -238,6 +244,10 @@ export const AREA_SERVICES: Record<string, { services: string[]; related: string
   hr: { services: ['hr-advisory', 'hr-onboarding', 'hr-payroll-benefits'], related: [] },
   systems: { services: ['sovereign-ai', 'claris-filemaker-erp', 'erp-consulting-migration', 'business-systems-support'], related: [] },
 };
+
+export const AREA_SERVICES: Record<string, { services: string[]; related: string[] }> = Object.fromEntries(
+  Object.entries(ALL_AREA_SERVICES).map(([area, a]) => [area, { services: notPaused(a.services), related: notPaused(a.related) }]),
+);
 
 // What an area shows: its own services first, then the related ones.
 export function servicesForArea(areaId: string): string[] {
@@ -288,7 +298,7 @@ export function validateGuide(serviceIds: string[]): void {
   const referenced = new Set<string>();
   for (const n of NEEDS) Object.keys(n.weights).forEach((id) => referenced.add(id));
   for (const b of BOOSTS) Object.keys(b.weights).forEach((id) => referenced.add(id));
-  Object.keys(TOPIC_BY_SERVICE).forEach((id) => referenced.add(id));
+  notPaused(Object.keys(TOPIC_BY_SERVICE)).forEach((id) => referenced.add(id));
   Object.values(AREA_SERVICES).forEach((x) => [...x.services, ...x.related].forEach((id) => referenced.add(id)));
   const missing = [...referenced].filter((id) => !known.has(id));
   const hidden = [...referenced].filter((id) => HIDDEN_SERVICES.has(id));

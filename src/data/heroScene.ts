@@ -40,6 +40,22 @@ export type HeroScreenConfig = {
 /** A box on the canvas, in % (0–100). */
 export type HeroBox = { x: number; y: number; w: number; h: number };
 
+/**
+ * A bundle of faint lines that carries light into one monitor, in the canvas's own units (aspect: 1376 × 768).
+ * `path` = start, two control points, end (at the monitor). `spread` = gap between lines at the start; they close up at the end.
+ */
+export type HeroFlow = {
+  path: [HeroPoint, HeroPoint, HeroPoint, HeroPoint];
+  lines: number;
+  spread: number;
+  tone: 'olive' | 'gold' | 'sky';
+  /** Seconds a pulse takes to travel the line, and its head start. */
+  seconds: number;
+  offset: number;
+  /** Starts at the security key plugged into the laptop: the main stream, drawn on the desk's layer, in front of the laptop. */
+  fromKey?: boolean;
+};
+
 export const HERO_SCENE = {
   /** Canvas size of every layer, in pixels (only the ratio matters). */
   aspect: [1376, 768] as [number, number],
@@ -70,6 +86,26 @@ export const HERO_SCENE = {
   screenLayer: 'bg',
   /** Soft light drawn in code over the monitor wall (no image). */
   glow: { x: 12.7, y: 19.9, w: 26.6, h: 21.8 } as HeroBox,
+  /** The gold contact of the security key, in canvas units: it glows, and the main stream starts here. */
+  key: { x: 735.5, y: 639 },
+  /** Data in motion: from the city, through the windows, into the monitor wall. Decorative and quiet. */
+  flows: [
+    // Tower Bridge and the river → the top right monitor.
+    { path: [[1376, 262], [1080, 330], [800, 120], [541, 212]], lines: 5, spread: 7, tone: 'gold', seconds: 11, offset: 0 },
+    // The Shard → the bottom right monitor.
+    { path: [[1010, 300], [850, 330], [700, 270], [541, 286]], lines: 4, spread: 5, tone: 'sky', seconds: 9, offset: 3 },
+    // High over the city, along the ceiling → the big centre screen, from above.
+    { path: [[1376, 96], [980, 150], [520, 30], [392, 176]], lines: 5, spread: 8, tone: 'olive', seconds: 13, offset: 5 },
+    // Same way, further → the top left monitor.
+    { path: [[1376, 40], [900, 96], [300, 10], [246, 158]], lines: 3, spread: 7, tone: 'sky', seconds: 15, offset: 9 },
+    // From the left of the room → the bottom left monitor.
+    { path: [[-20, 420], [70, 410], [90, 285], [176, 282]], lines: 4, spread: 6, tone: 'olive', seconds: 8, offset: 2 },
+    // From the security key → centre, bottom right, top right and top left monitors.
+    { path: [[735.5, 639], [600, 560], [560, 330], [392, 236]], lines: 5, spread: 9, tone: 'olive', seconds: 6, offset: 0, fromKey: true },
+    { path: [[735.5, 639], [660, 520], [690, 360], [541, 288]], lines: 3, spread: 8, tone: 'sky', seconds: 5, offset: 2, fromKey: true },
+    { path: [[735.5, 639], [800, 420], [730, 170], [541, 214]], lines: 5, spread: 9, tone: 'gold', seconds: 7, offset: 4, fromKey: true },
+    { path: [[735.5, 639], [560, 600], [470, 60], [246, 172]], lines: 3, spread: 8, tone: 'sky', seconds: 8, offset: 1, fromKey: true },
+  ] as HeroFlow[],
   /** When the camera arrives, each monitor switches on as one service area. Order = keyboard order.
       Corners measured on fondo_sin_escritorio_2x.jpg (2752 × 1535) at the inner edge of the bezel. */
   screens: [

@@ -8,6 +8,7 @@ import Redirect from '../../../components/Redirect.astro';
 import ServicePage from '../../../components/ServicePage.astro';
 import { SERVICES_MENU, type SubSection } from '../../../data/menuData';
 import { AREAS, AREA_SERVICES } from '../../../data/serviceGuide';
+import { PAUSED_SERVICES } from '../../../data/paused';
 
 export async function getStaticPaths() {
   const areaOf = new Map(AREAS.flatMap((a) => AREA_SERVICES[a.id].services.map((id) => [id, a.id] as const)));
@@ -21,7 +22,9 @@ export async function getStaticPaths() {
   const services = [...areaOf.keys()].map((id) => ({ params: { sectionId: id }, props: { service: byId.get(id)!, titles } }));
   const clash = services.filter((p) => sections.some((s) => s.params.sectionId === p.params.sectionId));
   if (clash.length) throw new Error(`services: id used by a section and a service [${clash.map((c) => c.params.sectionId).join(', ')}]`);
-  return [...sections, ...services];
+  // A paused service keeps its address, sent to the Services page.
+  const paused = [...PAUSED_SERVICES].map((id) => ({ params: { sectionId: id }, props: { to: '/services' } }));
+  return [...sections, ...services, ...paused];
 }
 
 const props = Astro.props as { to?: string; service?: SubSection; titles?: Map<string, string> };

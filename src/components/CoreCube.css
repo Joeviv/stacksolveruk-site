@@ -1,0 +1,169 @@
+/* File: src/components/CoreCube.css
+   "How we work" on the home page: three steps on the left, the cube on the right. The stage stays put while the
+   page scrolls along the section (its runway). Reduced motion and very short screens: no runway. */
+.cube {
+  --ink: #18181b;
+  --soft: #52525b;
+  --rail: rgb(24 24 27 / 0.14);
+  --accent: #6d8530;
+  position: relative;
+  height: calc(100svh - 4rem + 170svh);
+  background: #fff;
+  color: var(--ink);
+  border-top: 1px solid rgb(24 24 27 / 0.1);
+}
+.dark .cube {
+  --ink: #fff;
+  --soft: #a1a1aa;
+  --rail: rgb(255 255 255 / 0.18);
+  --accent: #b5ca6c;
+  background: #000;
+  border-color: rgb(255 255 255 / 0.12);
+}
+.cube-stage {
+  position: sticky;
+  top: 4rem;
+  height: calc(100svh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 4svh, 3rem);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+.cube-head { text-align: center; }
+.cube-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cube-head h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.cube-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 3rem;
+  align-items: center;
+}
+/* The rail on the left fills with the scroll. */
+.cube-steps {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+}
+.cube-steps::before,
+.cube-steps::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rail);
+}
+.cube-steps::after {
+  background: linear-gradient(to bottom, #85a03a, #b5ca6c);
+  transform: scaleY(var(--p, 0));
+  transform-origin: top;
+}
+.cube-step {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+}
+.cube-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cube-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--soft); }
+.cube-name { font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; color: var(--soft); transition: color 300ms ease; }
+.cube-text { font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.cube-step:hover .cube-name,
+.cube-step[aria-current] .cube-name { color: var(--ink); }
+.cube-step[aria-current] .cube-num { color: var(--accent); }
+
+.cube-card {
+  position: relative;
+  height: min(58svh, 34rem);
+  border: 1px solid var(--rail);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(133 160 58 / 0.14), rgb(133 160 58 / 0.02) 70%);
+}
+.cube-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.cube-canvas:active { cursor: grabbing; }
+.cube-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--soft);
+  pointer-events: none;
+}
+
+/* The name of the block under the pointer. With a mouse the block itself is the button; on touch, this is. */
+.cube-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: min(17rem, 80%);
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.7rem;
+  background: #18181b;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+.dark .cube-tag { background: #f4f7e9; color: #18181b; }
+.cube-tag[data-on] { opacity: 1; }
+.cube-tag-area { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: #b5ca6c; }
+.dark .cube-tag-area { color: #556a26; }
+.cube-tag-go { color: #b5ca6c; }
+.dark .cube-tag-go { color: #556a26; }
+@media (hover: none) { .cube-tag[data-on] { pointer-events: auto; } }
+
+/* Phones and portrait tablets: the cube on top, the steps below. */
+@media (max-width: 860px) {
+  .cube-stage { gap: 0.75rem; padding: 1rem; }
+  .cube-body { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .cube-card { order: -1; height: 38svh; }
+  .cube-steps { gap: 0.15rem; padding-left: 0.75rem; }
+  .cube-step { padding: 0.4rem 0.5rem; }
+  .cube-num { display: none; }
+  .cube-text { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+  .cube { height: auto; }
+  .cube-stage { position: relative; top: 0; height: auto; padding-block: 3rem; }
+  .cube-card { height: 22rem; }
+  .cube-steps::after { display: none; }
+}
